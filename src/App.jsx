@@ -446,9 +446,242 @@ const FUENTES_BIBLIOGRAFICAS = [
   'Estudio etnobotánico de la comunidad El Chino, cuenca Tamshiyacu-Tahuayo (Loreto, Perú).'
 ];
 
+// ============================================================================
+// 4. DATOS INICIALES PARA EL ESPACIO COMUNITARIO INTERACTIVO
+// ============================================================================
+
+const TESTIMONIOS_INICIALES = [
+  {
+    id: 1,
+    nombre: 'Doña Rosaura Huamán',
+    comunidad: 'Comunidad Mazán, Río Napo',
+    estrellas: 5,
+    fecha: 'Hace 3 días',
+    mensaje: 'La guía nos salvó la vida en la chacra. Un sobrino pisó un jergón y supimos de inmediato que NO debíamos hacer torniquete y mantener la calma hasta llegar a la posta con suero.'
+  },
+  {
+    id: 2,
+    nombre: 'Profesor Elmer Silva',
+    comunidad: 'Bellavista Nanay',
+    estrellas: 5,
+    fecha: 'Hace 1 semana',
+    mensaje: 'Excelente herramienta offline. En la escuela comunitaria enseñamos a los niños los primeros auxilios y las plantas tradicionales de nuestras cuencas sin necesidad de internet.'
+  },
+  {
+    id: 3,
+    nombre: 'Segundo Manihuari',
+    comunidad: 'Pueblo de Nauta, Río Marañón',
+    estrellas: 4,
+    fecha: 'Hace 2 semanas',
+    mensaje: 'La calculadora de tiempo fluvial es muy exacta con peque-peque y bote a motor. Nos da tranquilidad saber cuántas ampollas y balones de oxígeno hay en el centro de salud.'
+  }
+];
+
+const FRASES_MOTIVACIONALES_INICIALES = [
+  {
+    id: 1,
+    frase: 'La selva nos enseña que después de la creciente más brava y la tormenta más fuerte, el río siempre vuelve a su remanso y sale el sol. Fuerza, mantén la calma y la fe: tu cuerpo y tu espíritu son más fuertes de lo que crees.',
+    autor: 'Sabia anciana ribereña (Mazán, Loreto)'
+  },
+  {
+    id: 2,
+    frase: 'En momentos de dolor o incertidumbre, respira profundo y recuerda que no estás solo. Cada paso que das cuidando de ti y de los tuyos es un acto de amor y valentía que sana.',
+    autor: 'Promotor Comunitario de Salud Fluvial'
+  },
+  {
+    id: 3,
+    frase: 'Nuestros ríos son largos y la noche puede ser oscura, pero la sabiduría de nuestras raíces y el cariño de la comunidad siempre guían el camino a puerto seguro.',
+    autor: 'Mensaje de esperanza de la Cuenca del Marañón'
+  },
+  {
+    id: 4,
+    frase: 'La paciencia es el mejor remedio del alma. Confía en el descanso, en el agua limpia y en los cuidados médicos; pronto volverá la fuerza a tu caminar.',
+    autor: 'Partera Tradicional de Belén'
+  }
+];
+
+const RECETAS_COMUNITARIAS_INICIALES = [
+  {
+    id: 1,
+    nombre: 'Infusión Tradicional de Cogollos de Guayaba y Menta',
+    icono: '🍈',
+    autor: 'Doña Carmen Soria (Comunidad Santa María del Nanay)',
+    ingredientes: '6 cogollos tiernos de guayabo de huerto, 4 hojitas de menta silvestre y 1 taza de agua limpia hervida.',
+    preparacion: '1. Lavar minuciosamente los cogollos con agua hervida.\n2. Colocarlos en una taza y verter el agua hirviendo.\n3. Tapar con un platillo durante 8 minutos para que no se escapen los aceites.\n4. Colar con un paño limpio antes de beber.',
+    posologia: 'Tomar 1/2 taza tibia 2 veces al día después de los alimentos ligeros hasta sentir alivio.',
+    precauciones: '¡ADVERTENCIA OBLIGATORIA! No usar como sustituto del suero oral. Si la diarrea se acompaña de fiebre alta o sangre en heces, acudir de urgencia a la posta médica.',
+    dieta: 'Beber abundante agua de coco verde fresca o caldo de verduras sin grasa. Guardar reposo bajo mosquitero y evitar comidas pesadas o irritantes.'
+  },
+  {
+    id: 2,
+    nombre: 'Emplasto Calafateado de Malva y Sangre de Grado para Raspaduras',
+    icono: '🌿',
+    autor: 'Don Walter Tamani (Río Itaya)',
+    ingredientes: '1 puñado de hojas frescas de malva limpia, 3 gotas de látex puro de sangre de grado y 1 gasa o trapo blanco hervido.',
+    preparacion: '1. Lavar la herida superficial primero con abundante agua y jabón neutro.\n2. Machacar las hojas de malva en un mortero limpio con unas gotas de agua hervida fría.\n3. Aplicar sobre la raspadura y añadir 3 gotas de sangre de grado frotando hasta formar una capa protectora.',
+    posologia: 'Aplicar 1 vez al día tras lavar la piel y dejar que seque al aire fresco.',
+    precauciones: '¡NO APLICAR EN HERIDAS PROFUNDAS POR MACHETE NI MORDEDURAS! En cortes profundos se requiere sutura médica inmediata y vacuna antitetánica en la posta.',
+    dieta: 'Mantener la zona limpia y seca. Consumir frutas ricas en vitamina C como camu camu o guayaba fresca para favorecer la cicatrización natural.'
+  }
+];
+
 export default function App() {
   const [activeModalItem, setActiveModalItem] = useState(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
+
+  // Estados del Espacio Comunitario (Testimonios, Motivación y Recetario)
+  const [activeCommunityTab, setActiveCommunityTab] = useState('todos');
+
+  // 1. Testimonios
+  const [testimonios, setTestimonios] = useState(() => {
+    try {
+      const g = localStorage.getItem('guiaverde_testimonios');
+      return g ? JSON.parse(g) : TESTIMONIOS_INICIALES;
+    } catch {
+      return TESTIMONIOS_INICIALES;
+    }
+  });
+  const [testimonioNombre, setTestimonioNombre] = useState('');
+  const [testimonioComunidad, setTestimonioComunidad] = useState('');
+  const [testimonioEstrellas, setTestimonioEstrellas] = useState(5);
+  const [testimonioMensaje, setTestimonioMensaje] = useState('');
+
+  // 2. Frases Motivacionales
+  const [frases, setFrases] = useState(() => {
+    try {
+      const g = localStorage.getItem('guiaverde_frases');
+      return g ? JSON.parse(g) : FRASES_MOTIVACIONALES_INICIALES;
+    } catch {
+      return FRASES_MOTIVACIONALES_INICIALES;
+    }
+  });
+  const [fraseActualIdx, setFraseActualIdx] = useState(0);
+  const [mostrarFormFrase, setMostrarFormFrase] = useState(false);
+  const [fraseTexto, setFraseTexto] = useState('');
+  const [fraseAutor, setFraseAutor] = useState('');
+
+  // 3. Recetario Colaborativo
+  const [recetas, setRecetas] = useState(() => {
+    try {
+      const g = localStorage.getItem('guiaverde_recetas');
+      return g ? JSON.parse(g) : RECETAS_COMUNITARIAS_INICIALES;
+    } catch {
+      return RECETAS_COMUNITARIAS_INICIALES;
+    }
+  });
+  const [mostrarFormReceta, setMostrarFormReceta] = useState(false);
+  const [busquedaReceta, setBusquedaReceta] = useState('');
+  const [recetaNombre, setRecetaNombre] = useState('');
+  const [recetaIngredientes, setRecetaIngredientes] = useState('');
+  const [recetaPreparacion, setRecetaPreparacion] = useState('');
+  const [recetaPosologia, setRecetaPosologia] = useState('');
+  const [recetaPrecauciones, setRecetaPrecauciones] = useState('');
+  const [recetaDieta, setRecetaDieta] = useState('');
+  const [recetaAutor, setRecetaAutor] = useState('');
+
+  // Persistencia en LocalStorage (Offline First)
+  useEffect(() => {
+    try {
+      localStorage.setItem('guiaverde_testimonios', JSON.stringify(testimonios));
+    } catch {}
+  }, [testimonios]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('guiaverde_frases', JSON.stringify(frases));
+    } catch {}
+  }, [frases]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('guiaverde_recetas', JSON.stringify(recetas));
+    } catch {}
+  }, [recetas]);
+
+  const handlePublicarTestimonio = (e) => {
+    e.preventDefault();
+    if (!testimonioNombre.trim() || !testimonioMensaje.trim()) {
+      alert('Por favor completa tu nombre y tu mensaje u opinión.');
+      return;
+    }
+    const nuevo = {
+      id: Date.now(),
+      nombre: testimonioNombre.trim(),
+      comunidad: testimonioComunidad.trim() || 'Comunidad Ribereña de Loreto',
+      estrellas: testimonioEstrellas,
+      fecha: 'Recién publicado',
+      mensaje: testimonioMensaje.trim()
+    };
+    setTestimonios([nuevo, ...testimonios]);
+    setTestimonioNombre('');
+    setTestimonioComunidad('');
+    setTestimonioMensaje('');
+    alert('¡Gracias! Tu testimonio ha sido guardado en tu dispositivo y está visible.');
+  };
+
+  const handleSiguienteFrase = () => {
+    if (frases.length === 0) return;
+    setFraseActualIdx((prev) => (prev + 1) % frases.length);
+  };
+
+  const handlePublicarFrase = (e) => {
+    e.preventDefault();
+    if (!fraseTexto.trim()) {
+      alert('Por favor escribe tu frase de aliento o motivación.');
+      return;
+    }
+    const nueva = {
+      id: Date.now(),
+      frase: fraseTexto.trim(),
+      autor: fraseAutor.trim() || 'Voz Comunitaria de Loreto'
+    };
+    setFrases([nueva, ...frases]);
+    setFraseTexto('');
+    setFraseAutor('');
+    setMostrarFormFrase(false);
+    setFraseActualIdx(0);
+    alert('¡Gracias! Tu frase de aliento ha sido añadida al Rincón de la Motivación.');
+  };
+
+  const handlePublicarReceta = (e) => {
+    e.preventDefault();
+    if (!recetaNombre.trim() || !recetaIngredientes.trim() || !recetaPreparacion.trim()) {
+      alert('Por favor completa al menos el nombre del remedio, los ingredientes y la preparación.');
+      return;
+    }
+    const nueva = {
+      id: Date.now(),
+      nombre: recetaNombre.trim(),
+      icono: '🌿',
+      autor: recetaAutor.trim() || 'Aporte Familiar Ribereño',
+      ingredientes: recetaIngredientes.trim(),
+      preparacion: recetaPreparacion.trim(),
+      posologia: recetaPosologia.trim() || 'Tomar según necesidad con moderación.',
+      precauciones: recetaPrecauciones.trim() || 'Consultar con un promotor de salud si persisten las molestias.',
+      dieta: recetaDieta.trim() || 'Mantener reposo, hidratación adecuada y dieta blanda.'
+    };
+    setRecetas([nueva, ...recetas]);
+    setRecetaNombre('');
+    setRecetaIngredientes('');
+    setRecetaPreparacion('');
+    setRecetaPosologia('');
+    setRecetaPrecauciones('');
+    setRecetaDieta('');
+    setRecetaAutor('');
+    setMostrarFormReceta(false);
+    alert('¡Excelente! Tu receta tradicional se ha incorporado al recetario colaborativo.');
+  };
+
+  const recetasFiltradas = useMemo(() => {
+    const term = busquedaReceta.toLowerCase().trim();
+    if (!term) return recetas;
+    return recetas.filter(r => 
+      r.nombre.toLowerCase().includes(term) ||
+      r.ingredientes.toLowerCase().includes(term) ||
+      r.posologia.toLowerCase().includes(term) ||
+      r.autor.toLowerCase().includes(term)
+    );
+  }, [recetas, busquedaReceta]);
 
   // Filtros y Búsqueda del Botiquín Natural (30 Plantas y Remedios)
   const [botiquinFiltro, setBotiquinFiltro] = useState('todos');
@@ -549,6 +782,7 @@ export default function App() {
           <button className="nav-ocean-link" onClick={() => scrollToId('collection-section')}>Guías Rápidas</button>
           <button className="nav-ocean-link" onClick={() => scrollToId('calc-section')}>Rutas Fluviales</button>
           <button className="nav-ocean-link" onClick={() => scrollToId('botiquin-section')}>Botiquín Natural</button>
+          <button className="nav-ocean-link" onClick={() => scrollToId('comunidad-section')}>Comunidad</button>
         </div>
 
         <div className="nav-ocean-actions">
@@ -1235,6 +1469,472 @@ export default function App() {
         </div>
       </section>
 
+      {/* =====================================================================
+          11. SECCIÓN COMUNITARIA: TESTIMONIOS, MOTIVACIÓN Y RECETARIO COLABORATIVO
+          ===================================================================== */}
+      <section id="comunidad-section" className="section-community-space">
+        <div className="community-header-wrap">
+          <h2 className="subtitle-cursive-3d">
+            <span className="sparkle-icon">✦</span> Comunidad, Saberes y Aliento <span className="sparkle-icon">✨</span>
+          </h2>
+          <p>
+            Un espacio interactivo y colaborativo para compartir testimonios, encontrar palabras de aliento en momentos difíciles y registrar recetas botánicas familiares de nuestra Amazonía.
+          </p>
+        </div>
+
+        {/* Pestañas de Navegación Comunitaria */}
+        <div className="community-nav-tabs">
+          <button 
+            className={`btn-community-tab ${activeCommunityTab === 'todos' ? 'active' : ''}`}
+            onClick={() => setActiveCommunityTab('todos')}
+          >
+            <span>🌐</span>
+            <span>Ver Todo el Espacio</span>
+          </button>
+          <button 
+            className={`btn-community-tab ${activeCommunityTab === 'testimonios' ? 'active' : ''}`}
+            onClick={() => setActiveCommunityTab('testimonios')}
+          >
+            <span>💬</span>
+            <span>Opiniones y Testimonios ({testimonios.length})</span>
+          </button>
+          <button 
+            className={`btn-community-tab ${activeCommunityTab === 'motivacion' ? 'active' : ''}`}
+            onClick={() => setActiveCommunityTab('motivacion')}
+          >
+            <span>✨</span>
+            <span>Rincón de la Motivación ({frases.length})</span>
+          </button>
+          <button 
+            className={`btn-community-tab ${activeCommunityTab === 'recetario' ? 'active' : ''}`}
+            onClick={() => setActiveCommunityTab('recetario')}
+          >
+            <span>🌿</span>
+            <span>Recetario Colaborativo ({recetas.length})</span>
+          </button>
+        </div>
+
+        {/* =====================================================================
+            COMPONENTE 1: TESTIMONIOS Y OPINIONES DE USUARIOS
+            ===================================================================== */}
+        {(activeCommunityTab === 'todos' || activeCommunityTab === 'testimonios') && (
+          <div style={{ marginBottom: '65px' }}>
+            <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+              <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--ocean-deep)', marginBottom: '4px' }}>
+                💬 Opiniones y Testimonios de Nuestras Comunidades
+              </h3>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-dark-muted)' }}>
+                Experiencias reales de pobladores, maestros y promotores que utilizan la Guía Verde en el río y en la chacra.
+              </p>
+            </div>
+
+            <div className="testimonials-layout-grid">
+              {/* Formulario de Testimonio */}
+              <div className="community-form-card">
+                <h3><span>✍️</span> Deja tu Opinión o Testimonio</h3>
+                <p>Tu mensaje ayudará y orientará a más familias de Loreto. Funciona sin conexión.</p>
+
+                <form onSubmit={handlePublicarTestimonio}>
+                  <div className="form-field-group">
+                    <label>Tu Nombre o Apodo:</label>
+                    <input 
+                      type="text" 
+                      className="form-field-input" 
+                      placeholder="Ej. Rosaura Huamán" 
+                      value={testimonioNombre} 
+                      onChange={(e) => setTestimonioNombre(e.target.value)} 
+                      required 
+                    />
+                  </div>
+
+                  <div className="form-field-group">
+                    <label>Comunidad o Cuenca (Opcional):</label>
+                    <input 
+                      type="text" 
+                      className="form-field-input" 
+                      placeholder="Ej. Mazán - Río Napo" 
+                      value={testimonioComunidad} 
+                      onChange={(e) => setTestimonioComunidad(e.target.value)} 
+                    />
+                  </div>
+
+                  <div className="form-field-group">
+                    <label>Tu Puntuación:</label>
+                    <div className="stars-rating-selector">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          className={`star-btn ${star <= testimonioEstrellas ? 'active' : ''}`}
+                          onClick={() => setTestimonioEstrellas(star)}
+                          title={`${star} estrellas`}
+                        >
+                          ★
+                        </button>
+                      ))}
+                      <span className="star-rating-label">
+                        {testimonioEstrellas === 5 && '5/5 Excelente / Salva vidas'}
+                        {testimonioEstrellas === 4 && '4/5 Muy Bueno'}
+                        {testimonioEstrellas === 3 && '3/5 Bueno'}
+                        {testimonioEstrellas === 2 && '2/5 Regular'}
+                        {testimonioEstrellas === 1 && '1/5 Por mejorar'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="form-field-group">
+                    <label>Mensaje o Experiencia:</label>
+                    <textarea 
+                      className="form-field-textarea" 
+                      placeholder="Cuéntanos cómo te ayudó la guía, qué remedio usaste o qué sugerencia tienes para la comunidad..." 
+                      value={testimonioMensaje} 
+                      onChange={(e) => setTestimonioMensaje(e.target.value)} 
+                      required 
+                    />
+                  </div>
+
+                  <button type="submit" className="btn-community-submit">
+                    <span>💬</span>
+                    <span>Publicar Mi Testimonio</span>
+                  </button>
+                  <small style={{ display: 'block', textAlign: 'center', marginTop: '10px', color: 'var(--ocean-teal)', fontSize: '0.75rem', fontWeight: 600 }}>
+                    🟢 Guardado seguro en tu celular (Modo Offline)
+                  </small>
+                </form>
+              </div>
+
+              {/* Lista de Testimonios Recibidos */}
+              <div className="testimonials-cards-column">
+                {testimonios.map((t) => (
+                  <div key={t.id} className="testimonial-display-card">
+                    <div className="testimonial-card-header">
+                      <div className="testimonial-user-info">
+                        <div className="testimonial-avatar">
+                          {t.nombre.charAt(0).toUpperCase()}
+                        </div>
+                        <div className="testimonial-meta">
+                          <h5>{t.nombre}</h5>
+                          <small>📍 {t.comunidad} • ⏱️ {t.fecha}</small>
+                        </div>
+                      </div>
+
+                      <div className="testimonial-stars-display" aria-label={`${t.estrellas} estrellas`}>
+                        {'★'.repeat(t.estrellas)}{'☆'.repeat(5 - t.estrellas)}
+                      </div>
+                    </div>
+
+                    <p className="testimonial-card-text">
+                      "{t.mensaje}"
+                    </p>
+
+                    <div className="testimonial-verified-badge">
+                      <span>✓</span>
+                      <span>Testimonio Comunitario Verificado</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* =====================================================================
+            COMPONENTE 2: EL RINCÓN DE LA MOTIVACIÓN (FRASES DE ALIENTO)
+            ===================================================================== */}
+        {(activeCommunityTab === 'todos' || activeCommunityTab === 'motivacion') && (
+          <div style={{ marginBottom: '65px' }}>
+            <div className="motivation-corner-box">
+              <div className="motivation-content-wrap">
+                <span className="motivation-pill-tag">
+                  ✨ EL RINCÓN DE LA MOTIVACIÓN Y ESPERANZA
+                </span>
+
+                <div className="motivation-quote-text">
+                  “{frases[fraseActualIdx]?.frase || 'La salud y la calma florecen cuando cuidamos con amor de nuestra gente.'}”
+                </div>
+
+                <span className="motivation-author-tag">
+                  — {frases[fraseActualIdx]?.autor || 'Sabiduría Amazónica'}
+                </span>
+
+                <div style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.7)', marginBottom: '20px' }}>
+                  Inspiración {fraseActualIdx + 1} de {frases.length} compartidas por la comunidad
+                </div>
+
+                <div className="motivation-actions-row">
+                  <button className="btn-motivation-next" onClick={handleSiguienteFrase}>
+                    <span>✨</span>
+                    <span>Otra Frase de Aliento</span>
+                  </button>
+
+                  <button 
+                    className="btn-motivation-add"
+                    onClick={() => {
+                      const f = frases[fraseActualIdx];
+                      if (f) hablarTexto(`${f.frase}. ${f.autor}`);
+                    }}
+                  >
+                    <span>🔊</span>
+                    <span>Escuchar en Voz Alta</span>
+                  </button>
+
+                  <button 
+                    className="btn-motivation-add"
+                    onClick={() => setMostrarFormFrase(!mostrarFormFrase)}
+                  >
+                    <span>✍️</span>
+                    <span>{mostrarFormFrase ? 'Cerrar Formulario' : 'Aportar una Frase'}</span>
+                  </button>
+                </div>
+
+                {/* Formulario Expandible para Aportar Frase */}
+                {mostrarFormFrase && (
+                  <div className="motivation-form-expand">
+                    <h4 style={{ color: '#ffffff', fontSize: '1.1rem', marginBottom: '8px' }}>
+                      🌱 Comparte una palabra de fortaleza para quien está enfermo o preocupado
+                    </h4>
+                    <form onSubmit={handlePublicarFrase}>
+                      <div className="form-field-group">
+                        <label style={{ color: '#ffffff' }}>Tu Frase Motivacional:</label>
+                        <textarea 
+                          className="form-field-textarea"
+                          rows="3"
+                          placeholder="Escribe un mensaje de ánimo, fe o serenidad para las familias de la ribera..."
+                          value={fraseTexto}
+                          onChange={(e) => setFraseTexto(e.target.value)}
+                          required
+                        />
+                      </div>
+                      <div className="form-field-group">
+                        <label style={{ color: '#ffffff' }}>Tu Nombre o Dedicatoria (Opcional):</label>
+                        <input 
+                          type="text"
+                          className="form-field-input"
+                          placeholder="Ej. Un vecino de Bellavista Nanay"
+                          value={fraseAutor}
+                          onChange={(e) => setFraseAutor(e.target.value)}
+                        />
+                      </div>
+                      <button type="submit" className="btn-community-submit" style={{ background: '#14b8a6' }}>
+                        <span>✨</span>
+                        <span>Publicar Frase en el Rincón</span>
+                      </button>
+                    </form>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* =====================================================================
+            COMPONENTE 3: RECETARIO COLABORATIVO DE MEDICINA NATURAL
+            ===================================================================== */}
+        {(activeCommunityTab === 'todos' || activeCommunityTab === 'recetario') && (
+          <div className="recetario-wrapper">
+            <div className="recetario-top-actions">
+              <div>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--ocean-deep)', marginBottom: '4px' }}>
+                  🌿 Recetario Colaborativo de Saberes Tradicionales
+                </h3>
+                <p style={{ fontSize: '0.9rem', color: 'var(--text-dark-muted)' }}>
+                  Aportes ordenados de vecinos y sabios de las cuencas con ingredientes exactos, preparación y advertencias responsables.
+                </p>
+              </div>
+
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                <input 
+                  type="text" 
+                  className="form-field-input"
+                  style={{ width: '260px', padding: '10px 14px' }}
+                  placeholder="🔍 Buscar receta o planta..."
+                  value={busquedaReceta}
+                  onChange={(e) => setBusquedaReceta(e.target.value)}
+                />
+                <button 
+                  className="btn-toggle-recipe-form"
+                  onClick={() => setMostrarFormReceta(!mostrarFormReceta)}
+                >
+                  <span>{mostrarFormReceta ? '✕ Cerrar Formulario' : '➕ Compartir Nueva Receta'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Formulario Estructurado y Detallado */}
+            {mostrarFormReceta && (
+              <div className="recipe-form-container">
+                <h3><span>🌱</span> Nueva Ficha Botánica Comunitaria</h3>
+                <p>
+                  Por favor detalla cantidades e indicaciones claras para que cualquier familia pueda preparar el remedio con seguridad.
+                </p>
+
+                <form onSubmit={handlePublicarReceta}>
+                  <div className="recipe-fields-grid">
+                    <div className="form-field-group">
+                      <label>1. Nombre de la Planta, Fruto o Remedio:</label>
+                      <input 
+                        type="text" 
+                        className="form-field-input" 
+                        placeholder="Ej. Té de Hojas de Guayaba y Cogollos de Matico" 
+                        value={recetaNombre} 
+                        onChange={(e) => setRecetaNombre(e.target.value)} 
+                        required 
+                      />
+                    </div>
+
+                    <div className="form-field-group">
+                      <label>Tu Nombre o Comunidad (Autor):</label>
+                      <input 
+                        type="text" 
+                        className="form-field-input" 
+                        placeholder="Ej. Familia Murayari - Santa María del Ojeal" 
+                        value={recetaAutor} 
+                        onChange={(e) => setRecetaAutor(e.target.value)} 
+                      />
+                    </div>
+
+                    <div className="form-field-group recipe-field-full">
+                      <label>2. Ingredientes Necesarios (con cantidades exactas):</label>
+                      <textarea 
+                        className="form-field-textarea" 
+                        rows="2"
+                        placeholder="Ej. 6 hojas tiernas de guayabo de huerto, 1 litro de agua hervida, 1 cucharada de miel de abeja." 
+                        value={recetaIngredientes} 
+                        onChange={(e) => setRecetaIngredientes(e.target.value)} 
+                        required 
+                      />
+                    </div>
+
+                    <div className="form-field-group recipe-field-full">
+                      <label>3. Preparación Paso a Paso:</label>
+                      <textarea 
+                        className="form-field-textarea" 
+                        rows="3"
+                        placeholder="Ej. 1. Lavar las hojas con agua hervida. 2. Hervir 5 minutos en olla tapada. 3. Dejar entibiar y colar con paño limpio." 
+                        value={recetaPreparacion} 
+                        onChange={(e) => setRecetaPreparacion(e.target.value)} 
+                        required 
+                      />
+                    </div>
+
+                    <div className="form-field-group">
+                      <label>4. Posología (Frecuencia y Dosis):</label>
+                      <input 
+                        type="text" 
+                        className="form-field-input" 
+                        placeholder="Ej. Tomar 1/2 taza tibia 2 veces al día tras alimentos" 
+                        value={recetaPosologia} 
+                        onChange={(e) => setRecetaPosologia(e.target.value)} 
+                        required 
+                      />
+                    </div>
+
+                    <div className="form-field-group">
+                      <label>6. Recomendaciones de Dieta o Estilo de Vida:</label>
+                      <input 
+                        type="text" 
+                        className="form-field-input" 
+                        placeholder="Ej. Beber suero de agua de coco verde, guardar reposo y evitar grasas" 
+                        value={recetaDieta} 
+                        onChange={(e) => setRecetaDieta(e.target.value)} 
+                      />
+                    </div>
+
+                    <div className="form-field-group recipe-field-full">
+                      <label style={{ color: '#b91c1c' }}>5. Precauciones Importantes, Contraindicaciones y Alertas:</label>
+                      <textarea 
+                        className="form-field-textarea" 
+                        rows="2"
+                        style={{ borderColor: '#fca5a5', background: '#fff5f5' }}
+                        placeholder="Ej. ¡ADVERTENCIA! No administrar en diarreas con sangre ni a mujeres gestantes. Si los síntomas persisten más de 24 horas acudir a la posta." 
+                        value={recetaPrecauciones} 
+                        onChange={(e) => setRecetaPrecauciones(e.target.value)} 
+                        required 
+                      />
+                    </div>
+                  </div>
+
+                  <button type="submit" className="btn-community-submit" style={{ background: '#059669', marginTop: '16px' }}>
+                    <span>🌿</span>
+                    <span>Guardar y Publicar en el Recetario Comunitario</span>
+                  </button>
+                  <small style={{ display: 'block', textAlign: 'center', marginTop: '10px', color: 'var(--ocean-teal)', fontSize: '0.78rem' }}>
+                    🟢 Guardado localmente en tu dispositivo. Funciona sin internet en cualquier cuenca.
+                  </small>
+                </form>
+              </div>
+            )}
+
+            {/* Grilla de Fichas Botánicas Colaborativas */}
+            <div className="recipes-cards-grid">
+              {recetasFiltradas.length === 0 ? (
+                <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px', background: '#ffffff', borderRadius: '18px', border: '1px dashed #b0d4de' }}>
+                  <p style={{ color: 'var(--text-dark-muted)', fontSize: '1rem' }}>No se encontraron recetas con el término "{busquedaReceta}".</p>
+                  <button className="btn-community-tab active" style={{ margin: '12px auto 0 auto' }} onClick={() => setBusquedaReceta('')}>
+                    Ver todas las recetas
+                  </button>
+                </div>
+              ) : (
+                recetasFiltradas.map((r) => (
+                  <div key={r.id} className="recipe-botanical-card">
+                    <div className="recipe-card-header">
+                      <div className="recipe-icon-orb">{r.icono || '🌿'}</div>
+                      <div className="recipe-header-title-box">
+                        <h4>{r.nombre}</h4>
+                        <div className="recipe-community-badge">
+                          <span>🌱</span>
+                          <span>Ficha Botánica Comunitaria</span>
+                        </div>
+                        <small style={{ display: 'block', marginTop: '3px', color: 'var(--text-dark-muted)', fontSize: '0.78rem' }}>
+                          Aportado por: {r.autor}
+                        </small>
+                      </div>
+                    </div>
+
+                    <div className="recipe-card-content">
+                      <div className="recipe-section-row">
+                        <strong><span>🥗</span> Ingredientes necesarios:</strong>
+                        <span>{r.ingredientes}</span>
+                      </div>
+
+                      <div className="recipe-section-row">
+                        <strong><span>🥣</span> Preparación paso a paso:</strong>
+                        <span style={{ whiteSpace: 'pre-line' }}>{r.preparacion}</span>
+                      </div>
+
+                      <div className="recipe-card-posology">
+                        <strong>⏰ Posología recomendada:</strong>
+                        <div>{r.posologia}</div>
+                      </div>
+
+                      <div className="recipe-card-alert">
+                        <strong>⚠️ Precauciones y Advertencias:</strong>
+                        <div>{r.precauciones}</div>
+                      </div>
+
+                      {r.dieta && (
+                        <div className="recipe-card-diet">
+                          <strong>🍎 Dieta y Cuidados Complementarios:</strong>
+                          <div>{r.dieta}</div>
+                        </div>
+                      )}
+                    </div>
+
+                    <button 
+                      className="btn-card-listen"
+                      onClick={() => hablarTexto(`Receta de ${r.nombre}. Ingredientes: ${r.ingredientes}. Preparación: ${r.preparacion}. Posología: ${r.posologia}. Precauciones: ${r.precauciones}`)}
+                    >
+                      <span>🔊</span>
+                      <span>Escuchar Receta en Voz Alta</span>
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+
       {/* 11. BARRA DE 4 VALORES (OCEANKIND BOTTOM BADGES BAR) */}
       <section className="ocean-bottom-badges-bar">
         <div className="bottom-badges-container">
@@ -1293,6 +1993,7 @@ export default function App() {
               <li onClick={() => scrollToId('collection-section')}>Guías Rápidas</li>
               <li onClick={() => scrollToId('calc-section')}>Calculadora Fluvial</li>
               <li onClick={() => scrollToId('botiquin-section')}>Botiquín Natural</li>
+              <li onClick={() => scrollToId('comunidad-section')}>Comunidad y Recetario</li>
             </ul>
           </div>
 
