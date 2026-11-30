@@ -2210,7 +2210,445 @@
 
     <!-- Grilla de Fichas Botánicas (20 elementos) -->
     <div class="botiquin-cards-grid" id="gridBotiquin">
-      <!-- Inyectado por JS -->
+      <!-- 1. Jengibre -->
+      <div class="botanical-card" onclick="abrirModalBotanico(1)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Tos, Gripe y Garganta</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#1</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🫚</div>
+          <div class="botanical-title-wrap">
+            <h4>Jengibre (Kion)</h4>
+            <small>Zingiber officinale</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Jengibre fresco, agua limpia, jugo de limón criollo y miel de abeja.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Cocinar pequeños trozos de jengibre en agua hirviendo; dejar entibiar y añadir jugo de limón y miel pura.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Alivio de molestias de garganta, irritación y tos húmeda.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> Evitar consumo en personas con gastritis erosiva severa o en dosis excesivas en hipertensos.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Jengibre (Kion). Uso: Alivio de molestias de garganta y tos.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 2. Cebolla con Ajo -->
+      <div class="botanical-card" onclick="abrirModalBotanico(2)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Tos, Gripe y Garganta</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#2</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🧅</div>
+          <div class="botanical-title-wrap">
+            <h4>Cebolla con Ajo</h4>
+            <small>Allium cepa & Allium sativum</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Cebolla morada, 3 dientes de ajo y agua potable.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Preparación tradicional Ticuna: cortar una cebolla en cuatro partes y cocinarla durante cinco minutos con tres dientes de ajo machacados.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Tos rebelde y malestar febril.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> Si la fiebre persiste por más de 24 horas o se acompaña de dolor retroocular (sospecha de dengue), acudir urgente a la posta médica.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Cebolla con Ajo. Uso: Tos rebelde y fiebre.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 3. Limón con Miel y Ajo -->
+      <div class="botanical-card" onclick="abrirModalBotanico(3)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Tos, Gripe y Garganta</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#3</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🍋</div>
+          <div class="botanical-title-wrap">
+            <h4>Limón con Miel y Ajo</h4>
+            <small>Citrus aurantiifolia & Miel</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Jugo de limón criollo, miel pura de monte y ajo machacado.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Mezclar el jugo fresco de 2 limones con 2 cucharadas de miel y un diente de ajo machacado. Tomar por cucharaditas.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Molestias de garganta, inflamación y tos seca.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> NUNCA administrar miel de abeja a niños menores de 1 año por riesgo de botulismo infantil.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Limón con Miel y Ajo. Uso: Molestias de garganta y tos.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 4. Matico -->
+      <div class="botanical-card" onclick="abrirModalBotanico(4)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Tos, Gripe y Garganta</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#4</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🍃</div>
+          <div class="botanical-title-wrap">
+            <h4>Matico Amazónico</h4>
+            <small>Piper aduncum</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas frescas y limpias de matico y agua.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Preparación tradicional documentada: cocinar las hojas en agua limpia durante 5 minutos y dejar entibiar antes de tomar o hacer gárgaras.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Fiebre, dolor corporal y afecciones respiratorias leves.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> Confirmar la especie botánica; en la selva existen diferentes plantas llamadas matico. No sustituye la atención médica en neumonía.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Matico Amazónico. Uso: Fiebre, dolor corporal y afecciones respiratorias.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 5. Ajo Sacha -->
+      <div class="botanical-card" onclick="abrirModalBotanico(5)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Tos, Gripe y Garganta</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#5</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🌿</div>
+          <div class="botanical-title-wrap">
+            <h4>Ajo Sacha</h4>
+            <small>Mansoa alliacea</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas de ajo sacha y cáscara de limón.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Cocinar las hojas con la cáscara de limón para realizar prácticas tradicionales de vaporización o baños tibios.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Tos seca y fiebre mediante vahos y prácticas tradicionales de vapor.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> Evitar inhalar vapor de agua hirviendo muy cerca por riesgo grave de quemaduras en vías respiratorias.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Ajo Sacha. Uso: Tos seca y fiebre mediante vapor.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 6. Mucura -->
+      <div class="botanical-card" onclick="abrirModalBotanico(6)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Tos, Gripe y Garganta</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#6</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">☘️</div>
+          <div class="botanical-title-wrap">
+            <h4>Mucura</h4>
+            <small>Petiveria alliacea (Anamú)</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas frescas de mucura y agua fresca de río.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Preparación tradicional Ticuna: estrujar las hojas en agua fresca para preparar un baño tradicional en la cabeza y cuerpo.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Refrescar la cabeza y aliviar la sensación intensa de fiebre.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> NO ingerir preparados caseros concentrados sin evaluación de seguridad. Contraindicado en mujeres embarazadas.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Mucura. Uso: Refrescar la cabeza y aliviar la fiebre.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 7. Sacha Culantro -->
+      <div class="botanical-card" onclick="abrirModalBotanico(7)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Tos, Gripe y Garganta</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#7</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🌱</div>
+          <div class="botanical-title-wrap">
+            <h4>Sacha Culantro</h4>
+            <small>Eryngium foetidum</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas, tallos, raíces y agua hervida.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Cocinar la planta completa en agua hervida durante 5 minutos.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Fiebre y dolor de cabeza.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> No automedicarse ante fiebres altas con dolor abdominal severo; puede ser dengue hemorrágico.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Sacha Culantro. Uso: Fiebre y dolor de cabeza.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 8. Menta Tradicional -->
+      <div class="botanical-card" onclick="abrirModalBotanico(8)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Tos, Gripe y Garganta</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#8</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🌿</div>
+          <div class="botanical-title-wrap">
+            <h4>Menta Tradicional Amazónica</h4>
+            <small>Lantana sp. local</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas identificadas de menta local y agua hervida.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Infusión de 3 a 4 hojas en agua hervida caliente reposada durante 8 minutos.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Molestias de estómago, dolor de cabeza y fiebre leve.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> La investigación botánica identifica Lantana sp. como menta local; no es la menta comercial. No ingerir concentrados ni dar a niños.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Menta Tradicional Amazónica. Uso: Molestias de estómago y fiebre leve.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 9. Hojas de Casho -->
+      <div class="botanical-card" onclick="abrirModalBotanico(9)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Estómago y Digestión</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#9</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🌳</div>
+          <div class="botanical-title-wrap">
+            <h4>Hojas de Casho</h4>
+            <small>Anacardium occidentale</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas tiernas de casho (marañón) y agua.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Preparación documentada: cocimiento de hojas limpias durante cinco minutos a fuego lento.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Molestias de garganta y diarrea acuosa leve.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> NUNCA utilizar como sustituto del suero de rehidratación oral. En niños con diarrea, la rehidratación es obligatoria e inmediata.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Hojas de Casho. Uso: Molestias de garganta y diarrea.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 10. Basuri -->
+      <div class="botanical-card" onclick="abrirModalBotanico(10)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Estómago y Digestión</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#10</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🌾</div>
+          <div class="botanical-title-wrap">
+            <h4>Basuri o Ñucño Pichana</h4>
+            <small>Scoparia dulcis</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas, ramitas tiernas y agua limpia.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Preparación tradicional: estrujar suavemente las hojas en agua hervida fría y colar con lienzo limpio.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Alivio de tos seca y malestar digestivo.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> Confirmar la identificación botánica con sabios de la comunidad antes de cualquier uso medicinal.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Basuri o Ñucño Pichana. Uso: Alivio de tos seca y malestar digestivo.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 11. Guayaba -->
+      <div class="botanical-card" onclick="abrirModalBotanico(11)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Estómago y Digestión</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#11</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🍈</div>
+          <div class="botanical-title-wrap">
+            <h4>Guayaba</h4>
+            <small>Psidium guajava</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Cogollos y hojas tiernas de guayabo con agua.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Infusión de 4 a 6 hojas en 1 litro de agua hervida; dejar reposar 10 minutos y beber tibio.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Molestias digestivas, retortijones y diarrea leve.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> La diarrea con moco o sangre requiere atención médica inmediata en la posta, especialmente en lactantes y niños pequeños.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Guayaba. Uso: Molestias digestivas y diarrea leve.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 12. Hierba Luisa -->
+      <div class="botanical-card" onclick="abrirModalBotanico(12)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Estómago y Digestión</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#12</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🌾</div>
+          <div class="botanical-title-wrap">
+            <h4>Hierba Luisa</h4>
+            <small>Cymbopogon citratus</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas frescas aromáticas de hierba luisa y agua caliente.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Infusión aromática de hojas frescas reposadas durante 5 minutos en agua hervida.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Molestias digestivas, cólicos leves, gases y digestión pesada.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> Si el dolor abdominal es agudo o localizado en el lado derecho, no tomar líquidos y acudir a la posta para descartar apendicitis.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Hierba Luisa. Uso: Molestias digestivas y cólicos leves.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 13. Paico -->
+      <div class="botanical-card" onclick="abrirModalBotanico(13)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Estómago y Digestión</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#13</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🌿</div>
+          <div class="botanical-title-wrap">
+            <h4>Paico</h4>
+            <small>Dysphania ambrosioides</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas y tallos tiernos (uso extremadamente controlado).</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Preparación registrada en medicina tradicional: infusión muy suave de pocas hojas.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Cólicos leves y expulsión tradicional de parásitos intestinales.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> ¡PRECAUCIÓN CRÍTICA! Puede ser tóxico por su contenido de ascaridol. NO administrar a niños ni gestantes.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Paico. Uso tradicional muy controlado: Cólicos leves.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 14. Sangre de Grado -->
+      <div class="botanical-card" onclick="abrirModalBotanico(14)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Cortezas y Frutos Amazónicos</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#14</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🩸</div>
+          <div class="botanical-title-wrap">
+            <h4>Sangre de Grado</h4>
+            <small>Croton lechleri</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Látex rojizo puro del tronco del árbol.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Recolección del látex mediante incisión diagonal en la corteza; aplicación externa directa frotando hasta hacer película blanca.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Cuidado externo de la piel, raspaduras y heridas superficiales limpias (cicatrizante natural).</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> NO aplicar en heridas profundas que requieran sutura ni consumir por vía oral sin indicación profesional.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Sangre de Grado. Uso: Cicatrizante externo en heridas superficiales.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 15. Copaiba -->
+      <div class="botanical-card" onclick="abrirModalBotanico(15)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Cortezas y Frutos Amazónicos</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#15</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🪵</div>
+          <div class="botanical-title-wrap">
+            <h4>Copaiba</h4>
+            <small>Copaifera reticulata / paupera</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Oleorresina translúcida del corazón del tronco.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Extracción tradicional mediante orificio cuidadoso en el tronco y recolección limpia.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Cuidado dérmico externo, molestias inflamatorias y picaduras de insectos.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> NO ingerir directamente ni aplicar pura sobre mucosas o heridas abiertas sin orientación sanitaria.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Copaiba. Uso: Cuidado dérmico externo y molestias inflamatorias.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 16. Uña de Gato -->
+      <div class="botanical-card" onclick="abrirModalBotanico(16)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Cortezas y Frutos Amazónicos</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#16</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🐾</div>
+          <div class="botanical-title-wrap">
+            <h4>Uña de Gato</h4>
+            <small>Uncaria tomentosa</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Corteza interna fibrosa de la liana.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Cocimiento: hervir 15 a 20 gramos de corteza en 1 litro de agua a fuego lento durante 20 minutos. Tomar colado.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Molestias articulares, dolores reumáticos y procesos inflamatorios.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> Puede interactuar con fármacos inmunosupresores y antihipertensivos. Contraindicado en gestación y lactancia.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Uña de Gato. Uso: Molestias articulares e inflamatorias.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 17. Chuchuhuasi -->
+      <div class="botanical-card" onclick="abrirModalBotanico(17)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Cortezas y Frutos Amazónicos</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#17</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🌳</div>
+          <div class="botanical-title-wrap">
+            <h4>Chuchuhuasi</h4>
+            <small>Maytenus macrocarpa</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Corteza gruesa del tronco.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Cocimientos tradicionales de la corteza en agua a fuego moderado.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Molestias musculares, dolor lumbar y fatiga física.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> NO se recomiendan macerados alcohólicos caseros ni su consumo medicinal en personas con hipertensión o úlcera activa.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Chuchuhuasi. Uso: Molestias musculares y fatiga física.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 18. Achiote -->
+      <div class="botanical-card" onclick="abrirModalBotanico(18)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Cortezas y Frutos Amazónicos</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#18</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🔴</div>
+          <div class="botanical-title-wrap">
+            <h4>Achiote</h4>
+            <small>Bixa orellana</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas secas y semillas con pigmento rojo (bixina).</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Infusión tradicional de hojas secas o cataplasmas tópicos con las semillas molidas.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Cuidado de la piel, molestias inflamatorias y bienestar prostático tradicional.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> No está demostrado científicamente que cure infecciones bacterianas graves. Acudir al médico si hay síntomas urinarios.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Achiote. Uso: Cuidado de la piel y molestias inflamatorias.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 19. Bolsa Mullaca -->
+      <div class="botanical-card" onclick="abrirModalBotanico(19)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Cortezas y Frutos Amazónicos</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#19</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🏮</div>
+          <div class="botanical-title-wrap">
+            <h4>Bolsa Mullaca</h4>
+            <small>Physalis angulata</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas y frutos protegidos en vesícula membranosa.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Infusión de hojas o consumo moderado del fruto fresco cuando está completamente maduro.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Molestias inflamatorias, afecciones dérmicas y vías urinarias.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> NO consumir hojas ni frutos verdes sin identificación botánica segura por presencia de alcaloides potencialmente irritantes.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Bolsa Mullaca. Uso: Molestias inflamatorias y vías urinarias.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
+
+      <!-- 20. Amasisa -->
+      <div class="botanical-card" onclick="abrirModalBotanico(20)">
+        <div class="card-top-meta">
+          <span class="card-cat-badge">Cortezas y Frutos Amazónicos</span>
+          <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#20</span>
+        </div>
+        <div class="botanical-card-header">
+          <div class="botanical-icon-orb">🌺</div>
+          <div class="botanical-title-wrap">
+            <h4>Amasisa</h4>
+            <small>Erythrina fusca</small>
+          </div>
+        </div>
+        <div class="botanical-details-list">
+          <div class="botanical-detail-row"><strong>Ingredientes / Parte:</strong><span>Hojas y corteza según la práctica etnobotánica ribereña.</span></div>
+          <div class="botanical-detail-row"><strong>Preparación tradicional:</strong><span>Emplastos y baños externos documentados en medicina popular amazónica.</span></div>
+          <div class="botanical-detail-row"><strong>Uso popular reportado:</strong><span>Distintos malestares corporales, inflamaciones externas y golpes en faenas de monte.</span></div>
+        </div>
+        <div class="botanical-alert-box"><strong>⚠️ Precaución:</strong> NO se recomienda preparar para consumo interno sin identificar con precisión la especie y validar su seguridad toxicológica.</div>
+        <button class="btn-card-listen" onclick="event.stopPropagation(); hablarTextoCard('Amasisa. Uso: Emplastos y baños para contusiones e inflamaciones.')"><span>🔊</span><span>Escuchar Ficha</span></button>
+      </div>
     </div>
 
     <!-- Tabla de Especies Adicionales de Loreto (Elementos 21 al 30) -->
@@ -2227,14 +2665,62 @@
         <table class="plantas-loreto-table">
           <thead>
             <tr>
-              <th style="width: 8%;">N.º</th>
-              <th style="width: 25%;">Nombre Popular</th>
-              <th style="width: 25%;">Parte Vegetal</th>
-              <th style="width: 42%;">Uso Tradicional Registrado</th>
+              <th style="width: 28%;">Nombre Popular</th>
+              <th style="width: 28%;">Parte Vegetal</th>
+              <th style="width: 44%;">Uso Tradicional Registrado</th>
             </tr>
           </thead>
           <tbody id="tbodyEspecies">
-            <!-- Inyectado por JS -->
+            <tr>
+              <td><strong style="color: var(--ocean-deep);">Malva</strong></td>
+              <td>Hojas</td>
+              <td>Refrescante en fiebres leves y lavados dérmicos.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--ocean-deep);">Amor seco</strong></td>
+              <td>Hojas y partes aéreas</td>
+              <td>Inflamaciones leves y molestias urinarias tradicionales.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--ocean-deep);">Abuta</strong></td>
+              <td>Corteza y raíces</td>
+              <td>Cólicos menstruales y dolores de espalda en el bosque.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--ocean-deep);">Clavo huasca</strong></td>
+              <td>Corteza</td>
+              <td>Macerados tradicionales vigorizantes y dolor muscular.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--ocean-deep);">Amasisa</strong></td>
+              <td>Corteza y hojas</td>
+              <td>Baños corporales externos y cicatrización de contusiones.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--ocean-deep);">Ayahuma</strong></td>
+              <td>Fruto</td>
+              <td>Emplastos tradicionales y baños contra dolores reumáticos.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--ocean-deep);">Huito (Jagua)</strong></td>
+              <td>Fruto</td>
+              <td>Tinte protector contra zancudos y cuidado dérmico y capilar.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--ocean-deep);">Azúcar huayo</strong></td>
+              <td>Corteza</td>
+              <td>Afecciones bronquiales y debilidad física general.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--ocean-deep);">Achira</strong></td>
+              <td>Rizoma</td>
+              <td>Emplastos emolientes en quemaduras superficiales y llagas.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--ocean-deep);">Algodón</strong></td>
+              <td>Hojas y semillas</td>
+              <td>Emplastos tradicionales en picaduras y afecciones de oídos.</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -2281,8 +2767,14 @@
         <span>Fuentes Bibliográficas e Investigaciones Científicas</span>
       </h4>
       <ol class="sources-ol" id="olFuentes">
-        <!-- Inyectado por JS -->
+        <li>Instituto de Investigaciones de la Amazonía Peruana (IIAP) – Plantas medicinales de uso popular en la Amazonía peruana.</li>
+        <li>Estudio etnobotánico de plantas medicinales utilizadas por dos comunidades Ticuna de Loreto.</li>
+        <li>Conocimiento tradicional de plantas medicinales del pueblo Shawi (Alto Amazonas, Loreto).</li>
+        <li>Estudio etnobotánico de la comunidad El Chino, cuenca Tamshiyacu-Tahuayo (Loreto, Perú).</li>
       </ol>
+      <div style="margin-top: 18px; padding: 14px 18px; background: rgba(8, 97, 113, 0.08); border-radius: 12px; border-left: 4px solid var(--ocean-teal); font-size: 0.88rem; color: var(--ocean-deep); line-height: 1.5;">
+        <strong>💡 Recomendación científica de la Guía Verde:</strong> En este catálogo cada remedio tradicional cuenta con ficha individualizada, ingredientes, preparación documentada, uso popular y advertencias clínicas para un uso ordenado, responsable y seguro, sin presentar los remedios caseros como sustitutos de la atención médica de urgencia.
+      </div>
     </div>
   </section>
 
@@ -2768,16 +3260,16 @@
     ];
 
     const ESPECIES_LORETO_TABLA = [
-      { num: 21, nombre: 'Malva', parte: 'Hojas', uso: 'Refrescante en fiebres leves y lavados dérmicos.' },
-      { num: 22, nombre: 'Amor seco', parte: 'Hojas y partes aéreas', uso: 'Inflamaciones leves y molestias urinarias tradicionales.' },
-      { num: 23, nombre: 'Abuta', parte: 'Corteza y raíces', uso: 'Cólicos menstruales y dolores de espalda en el bosque.' },
-      { num: 24, nombre: 'Clavo huasca', parte: 'Corteza', uso: 'Macerados tradicionales vigorizantes y dolor muscular.' },
-      { num: 25, nombre: 'Amasisa', parte: 'Corteza y hojas', uso: 'Baños corporales externos y cicatrización de contusiones.' },
-      { num: 26, nombre: 'Ayahuma', parte: 'Fruto', uso: 'Emplastos tradicionales y baños contra dolores reumáticos.' },
-      { num: 27, nombre: 'Huito (Jagua)', parte: 'Fruto', uso: 'Tinte protector contra zancudos y cuidado dérmico y capilar.' },
-      { num: 28, nombre: 'Azúcar huayo', parte: 'Corteza', uso: 'Afecciones bronquiales y debilidad física general.' },
-      { num: 29, nombre: 'Achira', parte: 'Rizoma', uso: 'Emplastos emolientes en quemaduras superficiales y llagas.' },
-      { num: 30, nombre: 'Algodón', parte: 'Hojas y semillas', uso: 'Emplastos tradicionales en picaduras y afecciones de oídos.' }
+      { nombre: 'Malva', parte: 'Hojas', uso: 'Refrescante en fiebres leves y lavados dérmicos.' },
+      { nombre: 'Amor seco', parte: 'Hojas y partes aéreas', uso: 'Inflamaciones leves y molestias urinarias tradicionales.' },
+      { nombre: 'Abuta', parte: 'Corteza y raíces', uso: 'Cólicos menstruales y dolores de espalda en el bosque.' },
+      { nombre: 'Clavo huasca', parte: 'Corteza', uso: 'Macerados tradicionales vigorizantes y dolor muscular.' },
+      { nombre: 'Amasisa', parte: 'Corteza y hojas', uso: 'Baños corporales externos y cicatrización de contusiones.' },
+      { nombre: 'Ayahuma', parte: 'Fruto', uso: 'Emplastos tradicionales y baños contra dolores reumáticos.' },
+      { nombre: 'Huito (Jagua)', parte: 'Fruto', uso: 'Tinte protector contra zancudos y cuidado dérmico y capilar.' },
+      { nombre: 'Azúcar huayo', parte: 'Corteza', uso: 'Afecciones bronquiales y debilidad física general.' },
+      { nombre: 'Achira', parte: 'Rizoma', uso: 'Emplastos emolientes en quemaduras superficiales y llagas.' },
+      { nombre: 'Algodón', parte: 'Hojas y semillas', uso: 'Emplastos tradicionales en picaduras y afecciones de oídos.' }
     ];
 
     const FUENTES_BIBLIOGRAFICAS = [
@@ -2867,8 +3359,7 @@
       if (!tbody) return;
       tbody.innerHTML = ESPECIES_LORETO_TABLA.map(sp => `
         <tr>
-          <td><strong style="color: var(--ocean-teal);">#${sp.num}</strong></td>
-          <td><strong>${sp.nombre}</strong></td>
+          <td><strong style="color: var(--ocean-deep);">${sp.nombre}</strong></td>
           <td>${sp.parte}</td>
           <td>${sp.uso}</td>
         </tr>
@@ -3003,34 +3494,6 @@
       document.getElementById('modalDo').innerHTML = itemActual.queHacer.map(p => `<li>${p}</li>`).join('');
       document.getElementById('modalDont').innerHTML = itemActual.queNoHacer.map(p => `<li>${p}</li>`).join('');
       document.getElementById('modalAlarm').innerHTML = `<strong>⚠️ Señales de alarma extrema:</strong> ${itemActual.alarma}`;
-      document.getElementById('modalOverlay').style.display = 'flex';
-    }
-
-    function abrirModalPlanta(nombre) {
-      const p = PLANTAS.find(x => x.nombre === nombre);
-      if (!p) return;
-      itemActual = {
-        titulo: p.nombre,
-        subtitulo: 'Botiquín Natural Amazónico',
-        tiempoMax: 'Uso Tradicional Seguro',
-        imagen: 'images/red-fluvial.jpg',
-        queHacer: [
-          `Para qué sirve: ${p.sirve}`,
-          `Modo de preparación: ${p.prep}`
-        ],
-        queNoHacer: [
-          '¡NUNCA sustituir la atención médica de una urgencia grave con hierbas caseras!',
-          '¡NUNCA administrar preparados alcohólicos a gestantes ni niños pequeños!'
-        ],
-        alarma: p.advertencia
-      };
-      document.getElementById('modalTit').innerText = itemActual.titulo;
-      document.getElementById('modalSub').innerText = `⏱️ ${itemActual.tiempoMax}`;
-      document.getElementById('modalThumb').style.display = 'block';
-      document.getElementById('modalImg').src = itemActual.imagen;
-      document.getElementById('modalDo').innerHTML = itemActual.queHacer.map(x => `<li>${x}</li>`).join('');
-      document.getElementById('modalDont').innerHTML = itemActual.queNoHacer.map(x => `<li>${x}</li>`).join('');
-      document.getElementById('modalAlarm').innerHTML = `<strong>⚠️ Advertencia Médica:</strong> ${itemActual.alarma}`;
       document.getElementById('modalOverlay').style.display = 'flex';
     }
 

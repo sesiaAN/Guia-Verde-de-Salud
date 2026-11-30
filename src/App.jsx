@@ -1166,16 +1166,14 @@ export default function App() {
             <table className="plantas-loreto-table">
               <thead>
                 <tr>
-                  <th style={{ width: '8%' }}>N.º</th>
-                  <th style={{ width: '25%' }}>Nombre Popular</th>
-                  <th style={{ width: '25%' }}>Parte Vegetal</th>
-                  <th style={{ width: '42%' }}>Uso Tradicional Registrado</th>
+                  <th style={{ width: '28%' }}>Nombre Popular</th>
+                  <th style={{ width: '28%' }}>Parte Vegetal</th>
+                  <th style={{ width: '44%' }}>Uso Tradicional Registrado</th>
                 </tr>
               </thead>
               <tbody>
-                {ESPECIES_LORETO_TABLA.map((item) => (
-                  <tr key={item.num}>
-                    <td><strong>{item.num}</strong></td>
+                {ESPECIES_LORETO_TABLA.map((item, idx) => (
+                  <tr key={idx}>
                     <td style={{ fontWeight: 700, color: 'var(--ocean-deep)' }}>{item.nombre}</td>
                     <td>{item.parte}</td>
                     <td>{item.uso}</td>
@@ -1231,6 +1229,9 @@ export default function App() {
               <li key={i}>{f}</li>
             ))}
           </ol>
+          <div style={{ marginTop: '18px', padding: '14px 18px', background: 'rgba(8, 97, 113, 0.08)', borderRadius: '12px', borderLeft: '4px solid var(--ocean-teal)', fontSize: '0.88rem', color: 'var(--ocean-deep)', lineHeight: 1.5 }}>
+            <strong>💡 Recomendación científica de la Guía Verde:</strong> En este catálogo cada remedio tradicional cuenta con ficha individualizada, ingredientes, preparación documentada, uso popular y advertencias clínicas para un uso ordenado, responsable y seguro, sin presentar los remedios caseros como sustitutos de la atención médica de urgencia.
+          </div>
         </div>
       </section>
 
