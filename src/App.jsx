@@ -779,7 +779,13 @@ export default function App() {
   };
 
   return (
-    <div className="ocean-app-root">
+    <div
+      className="ocean-app-root"
+      style={{
+        '--leaf-title-tex': "url('images/textura-titulo-hoja.jpg')",
+        '--leaf-sub-tex': "url('images/textura-subtitulos-hojas.jpg')"
+      }}
+    >
       {/* 1. BARRA SUPERIOR DE ESTADO OFFLINE */}
       <div className="top-offline-strip">
         <span className="pulse-dot"></span>
@@ -824,60 +830,21 @@ export default function App() {
             <span>SALUD RÍO LORETO • ACCESIBILIDAD RURAL OFFLINE</span>
           </div>
 
-          {/* TÍTULO ESTILO COLLAGE / RECORTES DE STICKERS (IMAGEN 2) */}
-          <div className="collage-title-wrapper" aria-label="Salud en los Ríos de Loreto">
-            <div className="collage-decor-stars">
-              <span className="silver-sticker" title="Sticker estrella plateada">⭐</span>
-              <span className="silver-sticker star-delay" title="Sticker corazón plateado">🤍</span>
-            </div>
-
-            <div className="collage-words-row">
-              <div className="collage-word">
-                <span className="collage-tile tile-navy-stitch rot-m3">S</span>
-                <span className="collage-tile tile-denim rot-p2">A</span>
-                <span className="collage-tile tile-white-paper rot-m2">L</span>
-                <span className="collage-tile tile-blue-thick rot-p3">U</span>
-                <span className="collage-tile tile-navy-stitch rot-m1">D</span>
-              </div>
-              <div className="collage-word">
-                <span className="collage-tile tile-denim rot-p2">E</span>
-                <span className="collage-tile tile-navy-stitch rot-m3">N</span>
-              </div>
-            </div>
-
-            <div className="collage-words-row">
-              <div className="collage-word">
-                <span className="collage-tile tile-white-paper rot-p1">L</span>
-                <span className="collage-tile tile-blue-thick rot-m2">O</span>
-                <span className="collage-tile tile-navy-stitch rot-p3">S</span>
-              </div>
-              <div className="collage-word">
-                <span className="collage-tile tile-denim rot-m3">R</span>
-                <span className="collage-tile tile-white-paper rot-p2">Í</span>
-                <span className="collage-tile tile-blue-thick rot-m1">O</span>
-                <span className="collage-tile tile-navy-stitch rot-p2">S</span>
-              </div>
-              <div className="collage-word">
-                <span className="collage-tile tile-denim rot-m2">D</span>
-                <span className="collage-tile tile-white-paper rot-p3">E</span>
-              </div>
-            </div>
-
-            <div className="collage-words-row">
-              <div className="collage-word">
-                <span className="collage-tile tile-navy-stitch rot-m3">L</span>
-                <span className="collage-tile tile-blue-thick rot-p1">O</span>
-                <span className="collage-tile tile-denim rot-m2">R</span>
-                <span className="collage-tile tile-white-paper rot-p3">E</span>
-                <span className="collage-tile tile-navy-stitch rot-m1">T</span>
-                <span className="collage-tile tile-blue-thick rot-p2">O</span>
-              </div>
-            </div>
+          {/* TÍTULO BOTÁNICO EN HOJAS DE MONSTERA 3D (IMAGEN 3) */}
+          <div className="hero-leaf-title-wrapper" aria-label="Salud en los Ríos de Loreto">
+            <svg className="hero-leaf-ornament hero-leaf-ornament-tr" viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M72 8C48 10 24 26 14 54c12-4 20-12 24-22-4 12-10 20-20 26 6 8 18 12 32 8 18-6 26-26 22-58z" fill="#15803d" stroke="#052e16" strokeWidth="3" />
+              <path d="M68 12C48 28 34 42 20 56" stroke="#86efac" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+            </svg>
+            <h1 className="hero-leaf-title">
+              <span className="hero-leaf-line">SALUD EN LOS</span>
+              <span className="hero-leaf-line">RÍOS DE LORETO</span>
+            </h1>
           </div>
 
-          {/* SUBTÍTULO ESTILO CALIGRAFÍA 3D AZUL INTENSO (IMAGEN 1) */}
+          {/* SUBTÍTULO CON HOJAS TROPICALES SOBRE FONDO MENTA 3D (IMAGEN 1) */}
           <h3 className="subtitle-cursive-3d subtitle-cursive-3d-lg">
-            <span className="sparkle-icon">✦</span> Protege la Vida en Cada Comunidad <span className="sparkle-icon">✨</span>
+            <span className="sparkle-icon">🌿</span> Protege la Vida en Cada Comunidad <span className="sparkle-icon">🌿</span>
           </h3>
 
           <p className="hero-ocean-desc">
@@ -989,7 +956,7 @@ export default function App() {
           <div className="bundles-title-wrap">
             <span className="coral-badge-tag">URGENCIAS FRECUENTES</span>
             <h2 className="subtitle-cursive-3d">
-              <span className="sparkle-icon">✦</span> Primeros Auxilios Inmediatos <span className="sparkle-icon">✨</span>
+              <span className="sparkle-icon">🌿</span> Primeros Auxilios Inmediatos <span className="sparkle-icon">🌿</span>
             </h2>
           </div>
           <p>
@@ -1093,7 +1060,7 @@ export default function App() {
         <div className="collection-header-row">
           <div>
             <h2 className="subtitle-cursive-3d">
-              <span className="sparkle-icon">✦</span> Guías Rápidas por Síntoma <span className="sparkle-icon">✨</span>
+              <span className="sparkle-icon">🌿</span> Guías Rápidas por Síntoma <span className="sparkle-icon">🌿</span>
             </h2>
             <p>Toca cualquier tarjeta para abrir el protocolo médico con voz guiada sin conexión.</p>
           </div>
@@ -1178,7 +1145,7 @@ export default function App() {
       <section id="calc-section" className="section-panoramic-calc">
         <div className="panoramic-header-box">
           <h2 className="subtitle-cursive-3d subtitle-cursive-3d-lg">
-            <span className="sparkle-icon">✦</span> Una Ruta Segura en el Río Loreto <span className="sparkle-icon">✨</span>
+            <span className="sparkle-icon">🌿</span> Una Ruta Segura en el Río Loreto <span className="sparkle-icon">🌿</span>
           </h2>
           <p>
             Calcula con precisión las horas y minutos de navegación según tu río, embarcación y corriente para llegar a tiempo a la posta con suero y oxígeno.
@@ -1279,7 +1246,7 @@ export default function App() {
       <section id="botiquin-section" className="section-botiquin-natural">
         <div className="botiquin-header-row">
           <h2 className="subtitle-cursive-3d">
-            <span className="sparkle-icon">✦</span> Botiquín Natural Amazónico <span className="sparkle-icon">✨</span>
+            <span className="sparkle-icon">🌿</span> Botiquín Natural Amazónico <span className="sparkle-icon">🌿</span>
           </h2>
           <p>
             Catálogo etnobotánico verificado de Loreto: fichas prácticas de 20 remedios tradicionales, tabla de 10 especies adicionales, advertencias sanitarias y fuentes bibliográficas oficiales.
@@ -1508,7 +1475,7 @@ export default function App() {
       <section id="comunidad-section" className="section-community-space">
         <div className="community-header-wrap">
           <h2 className="subtitle-cursive-3d">
-            <span className="sparkle-icon">✦</span> Comunidad, Saberes y Aliento <span className="sparkle-icon">✨</span>
+            <span className="sparkle-icon">🌿</span> Comunidad, Saberes y Aliento <span className="sparkle-icon">🌿</span>
           </h2>
           <p>
             Un espacio interactivo y colaborativo para compartir testimonios, encontrar palabras de aliento en momentos difíciles y registrar recetas botánicas familiares de nuestra Amazonía.

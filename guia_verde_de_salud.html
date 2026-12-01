@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Dancing+Script:wght@600;700&family=Graduate&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap"
     rel="stylesheet">
 
   <style>
@@ -50,6 +50,8 @@
       --border-glass: rgba(255, 255, 255, 0.15);
       --radius-pill: 9999px;
       --radius-card: 22px;
+      --leaf-title-tex: url('images/textura-titulo-hoja.jpg');
+      --leaf-sub-tex: url('images/textura-subtitulos-hojas.jpg');
       --radius-sm: 12px;
       --shadow-float: 0 15px 35px rgba(3, 43, 53, 0.18);
     }
@@ -246,156 +248,117 @@
       width: fit-content;
     }
 
-    /* TÍTULO ESTILO COLLAGE / RECORTES DE STICKERS (IMAGEN 2) */
-    .collage-title-wrapper {
+    /* TÍTULO PRINCIPAL BOTÁNICO EN HOJAS DE MONSTERA (IMAGEN 3) */
+    .hero-leaf-title-wrapper {
+      position: relative;
+      margin-bottom: 6px;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .hero-leaf-ornament {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      animation: floatLeafGent 4s ease-in-out infinite alternate;
+    }
+
+    .hero-leaf-ornament-tr {
+      top: -18px;
+      right: -12px;
+    }
+
+    @keyframes floatLeafGent {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-5px) rotate(5deg); }
+    }
+
+    .hero-leaf-title {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      position: relative;
-      margin-bottom: 8px;
-    }
-
-    .collage-decor-stars {
-      position: absolute;
-      top: -24px;
-      right: 20px;
-      display: flex;
-      gap: 14px;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .silver-sticker {
-      display: inline-block;
-      font-size: 1.8rem;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
-      animation: floatBalloon 3s ease-in-out infinite alternate;
-    }
-
-    .silver-sticker.star-delay {
-      animation-delay: 1.2s;
-    }
-
-    @keyframes floatBalloon {
-      0% { transform: translateY(0px) rotate(0deg); }
-      100% { transform: translateY(-8px) rotate(6deg); }
-    }
-
-    .collage-words-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 16px;
-    }
-
-    .collage-word {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .collage-tile {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 44px;
-      height: 56px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 2.1rem;
+      gap: 6px;
+      margin: 0;
+      font-family: 'Titan One', 'Fredoka', 'Arial Rounded MT Bold', 'Segoe UI Black', sans-serif;
+      font-size: clamp(2.3rem, 4.5vw, 3.65rem);
       font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      line-height: 1;
-      user-select: none;
-      cursor: default;
-      box-shadow: 2px 5px 14px rgba(0, 0, 0, 0.5), inset 0 0 6px rgba(255, 255, 255, 0.15);
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
     }
 
-    .collage-tile:hover {
-      transform: scale(1.18) rotate(0deg) !important;
-      z-index: 10;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
-    }
-
-    .tile-navy-stitch {
-      background: #0b1e3d;
-      color: #ffffff;
-      border: 2px dashed rgba(255, 255, 255, 0.85);
-      font-family: 'Graduate', 'Alfa Slab One', serif;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
-    }
-
-    .tile-denim {
-      background: #274f80;
-      color: #ffffff;
-      border: 2.5px solid #ffffff;
-      font-family: 'Alfa Slab One', sans-serif;
-      text-shadow: 1px 2px 0px #0b1a2e;
-    }
-
-    .tile-white-paper {
-      background: #f1f5fa;
-      color: #0b1e3d;
-      border: 2px solid rgba(11, 30, 61, 0.3);
-      font-family: 'Graduate', 'Georgia', serif;
-      text-shadow: none;
-    }
-
-    .tile-blue-thick {
-      background: #155cb0;
-      color: #ffffff;
-      border: 2.5px solid #ffffff;
-      font-family: 'Alfa Slab One', sans-serif;
-      text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.5);
-    }
-
-    .rot-m4 { transform: rotate(-4deg); }
-    .rot-m3 { transform: rotate(-3deg); }
-    .rot-m2 { transform: rotate(-2deg); }
-    .rot-m1 { transform: rotate(-1deg); }
-    .rot-p1 { transform: rotate(1.5deg); }
-    .rot-p2 { transform: rotate(2.5deg); }
-    .rot-p3 { transform: rotate(3.5deg); }
-    .rot-p4 { transform: rotate(4.5deg); }
-
-    /* SUBTÍTULOS ESTILO CALIGRAFÍA 3D AZUL INTENSO (IMAGEN 1) */
-    .subtitle-cursive-3d {
-      font-family: 'Dancing Script', 'Pacifico', cursive, sans-serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: 0.5px;
+    .hero-leaf-line {
       display: inline-block;
-      background: linear-gradient(180deg, #70d6ff 0%, #0077ff 35%, #0033cc 75%, #001a66 100%);
+      width: fit-content;
+      background-color: #16a34a;
+      background-image: var(--leaf-title-tex);
+      background-size: 360px auto;
+      background-repeat: repeat;
+      background-position: center;
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(1.5px 1.5px 0px rgba(255, 255, 255, 0.95))
-              drop-shadow(2px 3px 0px rgba(0, 30, 110, 0.5))
-              drop-shadow(0 6px 16px rgba(0, 102, 255, 0.65));
+      color: transparent;
+      -webkit-text-stroke: 3px #043e14;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 0 2px rgba(220, 252, 231, 0.92))
+              drop-shadow(0 3px 0px #032b0d)
+              drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+      transition: transform 0.25s ease;
+    }
+
+    .hero-leaf-line:hover {
+      transform: scale(1.02);
+    }
+
+    /* SUBTÍTULOS BOTÁNICOS SOBRE FONDO MENTA 3D (IMAGEN 1) */
+    .subtitle-cursive-3d {
+      font-family: 'Fredoka', 'Titan One', 'Arial Rounded MT Bold', 'Segoe UI Black', sans-serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: 0.6px;
+      display: inline-block;
+      background-color: #d7f0d3;
+      background-image: var(--leaf-sub-tex);
+      background-size: 250px auto;
+      background-repeat: repeat;
+      background-position: center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      -webkit-text-stroke: 2px #14532d;
+      paint-order: stroke fill;
+      filter: drop-shadow(1.5px 2px 0px #4c6e4f)
+              drop-shadow(0 5px 12px rgba(3, 43, 53, 0.28));
       position: relative;
       margin: 6px 0;
       transition: transform 0.25s ease;
     }
 
     .subtitle-cursive-3d:hover {
-      transform: scale(1.03);
+      transform: scale(1.02);
     }
 
     .subtitle-cursive-3d.subtitle-cursive-3d-lg {
-      font-size: 3.1rem;
+      font-size: 2.7rem;
     }
 
     .subtitle-cursive-3d.subtitle-cursive-3d-md {
-      font-size: 2.1rem;
+      font-size: 2rem;
     }
 
     .sparkle-icon {
       display: inline-block;
-      font-size: 1.3rem;
-      -webkit-text-fill-color: #ffffff;
-      filter: drop-shadow(0 0 8px #38bdf8);
+      font-size: 1.45rem;
+      -webkit-text-stroke: 0;
+      -webkit-text-fill-color: initial;
+      filter: drop-shadow(0 2px 4px rgba(5, 46, 22, 0.35));
       margin: 0 4px;
+      vertical-align: middle;
     }
 
     .hero-ocean-desc {
@@ -1736,18 +1699,20 @@
     @media (max-width: 640px) {
       .ocean-navbar { padding: 12px 18px; }
       .nav-ocean-links { display: none; }
-      .collage-tile {
-        min-width: 32px;
-        height: 42px;
-        font-size: 1.45rem;
-        padding: 1px 5px;
-        border-radius: 4px;
+      .hero-leaf-title {
+        font-size: 2.05rem;
+      }
+      .hero-leaf-ornament {
+        width: 38px;
+        height: 38px;
+        top: -12px;
+        right: -4px;
       }
       .subtitle-cursive-3d {
-        font-size: 1.9rem;
+        font-size: 1.7rem;
       }
       .subtitle-cursive-3d.subtitle-cursive-3d-lg {
-        font-size: 2.2rem;
+        font-size: 1.95rem;
       }
       .stats-impact-container { grid-template-columns: 1fr; }
       .collection-cards-grid { grid-template-columns: 1fr; }
@@ -2405,60 +2370,21 @@
         <span>SALUD RÍO LORETO • ACCESIBILIDAD RURAL OFFLINE</span>
       </div>
 
-      <!-- TÍTULO ESTILO COLLAGE / RECORTES DE STICKERS (IMAGEN 2) -->
-      <div class="collage-title-wrapper" aria-label="Salud en los Ríos de Loreto">
-        <div class="collage-decor-stars">
-          <span class="silver-sticker" title="Sticker estrella plateada">⭐</span>
-          <span class="silver-sticker star-delay" title="Sticker corazón plateado">🤍</span>
-        </div>
-
-        <div class="collage-words-row">
-          <div class="collage-word">
-            <span class="collage-tile tile-navy-stitch rot-m3">S</span>
-            <span class="collage-tile tile-denim rot-p2">A</span>
-            <span class="collage-tile tile-white-paper rot-m2">L</span>
-            <span class="collage-tile tile-blue-thick rot-p3">U</span>
-            <span class="collage-tile tile-navy-stitch rot-m1">D</span>
-          </div>
-          <div class="collage-word">
-            <span class="collage-tile tile-denim rot-p2">E</span>
-            <span class="collage-tile tile-navy-stitch rot-m3">N</span>
-          </div>
-        </div>
-
-        <div class="collage-words-row">
-          <div class="collage-word">
-            <span class="collage-tile tile-white-paper rot-p1">L</span>
-            <span class="collage-tile tile-blue-thick rot-m2">O</span>
-            <span class="collage-tile tile-navy-stitch rot-p3">S</span>
-          </div>
-          <div class="collage-word">
-            <span class="collage-tile tile-denim rot-m3">R</span>
-            <span class="collage-tile tile-white-paper rot-p2">Í</span>
-            <span class="collage-tile tile-blue-thick rot-m1">O</span>
-            <span class="collage-tile tile-navy-stitch rot-p2">S</span>
-          </div>
-          <div class="collage-word">
-            <span class="collage-tile tile-denim rot-m2">D</span>
-            <span class="collage-tile tile-white-paper rot-p3">E</span>
-          </div>
-        </div>
-
-        <div class="collage-words-row">
-          <div class="collage-word">
-            <span class="collage-tile tile-navy-stitch rot-m3">L</span>
-            <span class="collage-tile tile-blue-thick rot-p1">O</span>
-            <span class="collage-tile tile-denim rot-m2">R</span>
-            <span class="collage-tile tile-white-paper rot-p3">E</span>
-            <span class="collage-tile tile-navy-stitch rot-m1">T</span>
-            <span class="collage-tile tile-blue-thick rot-p2">O</span>
-          </div>
-        </div>
+      <!-- TÍTULO BOTÁNICO EN HOJAS DE MONSTERA 3D (IMAGEN 3) -->
+      <div class="hero-leaf-title-wrapper" aria-label="Salud en los Ríos de Loreto">
+        <svg class="hero-leaf-ornament hero-leaf-ornament-tr" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M72 8C48 10 24 26 14 54c12-4 20-12 24-22-4 12-10 20-20 26 6 8 18 12 32 8 18-6 26-26 22-58z" fill="#15803d" stroke="#052e16" stroke-width="3" />
+          <path d="M68 12C48 28 34 42 20 56" stroke="#86efac" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        </svg>
+        <h1 class="hero-leaf-title">
+          <span class="hero-leaf-line">SALUD EN LOS</span>
+          <span class="hero-leaf-line">RÍOS DE LORETO</span>
+        </h1>
       </div>
 
-      <!-- SUBTÍTULO ESTILO CALIGRAFÍA 3D AZUL INTENSO (IMAGEN 1) -->
+      <!-- SUBTÍTULO CON HOJAS TROPICALES SOBRE FONDO MENTA 3D (IMAGEN 1) -->
       <h3 class="subtitle-cursive-3d subtitle-cursive-3d-lg">
-        <span class="sparkle-icon">✦</span> Protege la Vida en Cada Comunidad <span class="sparkle-icon">✨</span>
+        <span class="sparkle-icon">🌿</span> Protege la Vida en Cada Comunidad <span class="sparkle-icon">🌿</span>
       </h3>
 
       <p class="hero-ocean-desc">
@@ -2569,7 +2495,7 @@
       <div class="bundles-title-wrap">
         <span class="coral-badge-tag">URGENCIAS FRECUENTES</span>
         <h2 class="subtitle-cursive-3d">
-          <span class="sparkle-icon">✦</span> Primeros Auxilios Inmediatos <span class="sparkle-icon">✨</span>
+          <span class="sparkle-icon">🌿</span> Primeros Auxilios Inmediatos <span class="sparkle-icon">🌿</span>
         </h2>
       </div>
       <p>Protocolos paso a paso sobre qué hacer y qué NUNCA hacer mientras se organiza el traslado a la posta médica.</p>
@@ -2671,7 +2597,7 @@
     <div class="collection-header-row">
       <div>
         <h2 class="subtitle-cursive-3d">
-          <span class="sparkle-icon">✦</span> Guías Rápidas por Síntoma <span class="sparkle-icon">✨</span>
+          <span class="sparkle-icon">🌿</span> Guías Rápidas por Síntoma <span class="sparkle-icon">🌿</span>
         </h2>
         <p>Toca cualquier tarjeta para abrir el protocolo médico con voz guiada sin conexión.</p>
       </div>
@@ -2756,7 +2682,7 @@
   <section id="calc-section" class="section-panoramic-calc">
     <div class="panoramic-header-box">
       <h2 class="subtitle-cursive-3d subtitle-cursive-3d-lg">
-        <span class="sparkle-icon">✦</span> Una Ruta Segura en el Río Loreto <span class="sparkle-icon">✨</span>
+        <span class="sparkle-icon">🌿</span> Una Ruta Segura en el Río Loreto <span class="sparkle-icon">🌿</span>
       </h2>
       <p>Calcula con precisión las horas y minutos de navegación según tu río, embarcación y corriente para llegar a tiempo a la posta con suero y oxígeno.</p>
     </div>
@@ -2830,7 +2756,7 @@
   <section id="botiquin-section" className="section-botiquin-natural">
     <div class="botiquin-header-row">
       <h2 class="subtitle-cursive-3d">
-        <span class="sparkle-icon">✦</span> Botiquín Natural Amazónico <span class="sparkle-icon">✨</span>
+        <span class="sparkle-icon">🌿</span> Botiquín Natural Amazónico <span class="sparkle-icon">🌿</span>
       </h2>
       <p>Catálogo etnobotánico verificado de Loreto: fichas prácticas de 20 remedios tradicionales, tabla de 10 especies adicionales, advertencias sanitarias y fuentes bibliográficas oficiales.</p>
     </div>
@@ -3432,7 +3358,7 @@
   <section id="comunidad-section" class="section-community-space">
     <div class="community-header-wrap">
       <h2 class="subtitle-cursive-3d">
-        <span class="sparkle-icon">✦</span> Comunidad, Saberes y Aliento <span class="sparkle-icon">✨</span>
+        <span class="sparkle-icon">🌿</span> Comunidad, Saberes y Aliento <span class="sparkle-icon">🌿</span>
       </h2>
       <p>
         Un espacio interactivo y colaborativo para compartir testimonios, encontrar palabras de aliento en momentos difíciles y registrar recetas botánicas familiares de nuestra Amazonía.
