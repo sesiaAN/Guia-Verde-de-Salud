@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { Fragment, useState, useMemo, useEffect } from 'react';
 import './App.css';
 
 // ============================================================================
@@ -545,6 +545,28 @@ const RECETAS_COMUNITARIAS_INICIALES = [
   }
 ];
 
+/**
+ * Renderiza subtítulos con el diseño combinado de las 2 primeras letras botánicas:
+ * palabras pares con el diseño menta + hojas (Imagen 1) y palabras impares con el diseño guacamayo + selva (Imagen 2).
+ */
+function BotanicalSubtitle({ as: Tag = 'h2', text, size = 'md', icon = '', className = '' }) {
+  const words = text.trim().split(/\s+/);
+  return (
+    <Tag className={`subtitle-botanical subtitle-botanical-${size} ${className}`.trim()}>
+      {icon && <span className="sparkle-icon">{icon}</span>}
+      {words.map((word, idx) => (
+        <Fragment key={idx}>
+          <span className={idx % 2 === 0 ? 'sub-leaf-mint' : 'sub-leaf-macaw'}>
+            {word}
+          </span>
+          {idx < words.length - 1 ? ' ' : ''}
+        </Fragment>
+      ))}
+      {icon && <span className="sparkle-icon">{icon}</span>}
+    </Tag>
+  );
+}
+
 export default function App() {
   const [activeModalItem, setActiveModalItem] = useState(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -783,7 +805,8 @@ export default function App() {
       className="ocean-app-root"
       style={{
         '--leaf-title-tex': "url('images/textura-titulo-hoja.jpg')",
-        '--leaf-sub-tex': "url('images/textura-subtitulos-hojas.jpg')"
+        '--leaf-sub-tex': "url('images/textura-subtitulos-hojas.jpg')",
+        '--leaf-macaw-tex': "url('images/textura-subtitulo-guacamayo.jpg')"
       }}
     >
       {/* 1. BARRA SUPERIOR DE ESTADO OFFLINE */}
@@ -830,22 +853,39 @@ export default function App() {
             <span>SALUD RÍO LORETO • ACCESIBILIDAD RURAL OFFLINE</span>
           </div>
 
-          {/* TÍTULO BOTÁNICO EN HOJAS DE MONSTERA 3D (IMAGEN 3) */}
+          {/* TÍTULO BOTÁNICO EN HOJAS DE MONSTERA CON PLANTITAS (IMAGEN 3) */}
           <div className="hero-leaf-title-wrapper" aria-label="Salud en los Ríos de Loreto">
-            <svg className="hero-leaf-ornament hero-leaf-ornament-tr" viewBox="0 0 80 80" aria-hidden="true">
-              <path d="M72 8C48 10 24 26 14 54c12-4 20-12 24-22-4 12-10 20-20 26 6 8 18 12 32 8 18-6 26-26 22-58z" fill="#15803d" stroke="#052e16" strokeWidth="3" />
-              <path d="M68 12C48 28 34 42 20 56" stroke="#86efac" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+            {/* Hoja Monstera Superior Izquierda */}
+            <svg className="hero-leaf-ornament hero-leaf-ornament-tl" viewBox="0 0 90 90" aria-hidden="true">
+              <path d="M18 76C12 52 18 22 44 10c4 10 2 18-6 24 12-4 22-12 30-24 10 18 8 44-8 58-14 12-30 14-42 8z" fill="#15803d" stroke="#043e14" strokeWidth="3.5" />
+              <path d="M22 72C36 48 48 34 64 18" stroke="#bbf7d0" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+              <path d="M38 48c10-2 18-6 24-12" stroke="#86efac" strokeWidth="2" strokeLinecap="round" fill="none" />
             </svg>
+            {/* Hoja Monstera Superior Derecha */}
+            <svg className="hero-leaf-ornament hero-leaf-ornament-tr" viewBox="0 0 90 90" aria-hidden="true">
+              <path d="M80 10C52 12 24 30 14 62c14-5 24-14 28-26-5 14-12 24-24 30 8 10 22 14 38 9 20-7 28-30 24-65z" fill="#16a34a" stroke="#043e14" strokeWidth="3.5" />
+              <path d="M75 15C52 34 36 50 20 65" stroke="#bbf7d0" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+              <path d="M48 38c8 2 16 1 24-4" stroke="#86efac" strokeWidth="2" strokeLinecap="round" fill="none" />
+            </svg>
+            {/* Hoja Inferior Izquierda */}
+            <svg className="hero-leaf-ornament hero-leaf-ornament-bl" viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M10 68C14 42 30 22 58 14c-4 12-12 20-22 26 12-2 22-8 28-18 6 16-2 36-18 44-14 7-26 6-36 2z" fill="#15803d" stroke="#043e14" strokeWidth="3.2" />
+              <path d="M14 64C28 46 40 34 54 20" stroke="#86efac" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+            </svg>
+            {/* Hoja Inferior Derecha */}
+            <svg className="hero-leaf-ornament hero-leaf-ornament-br" viewBox="0 0 90 90" aria-hidden="true">
+              <path d="M76 74C48 76 22 60 12 32c14 4 24 12 28 22-4-12-12-22-22-28 10-10 26-12 42-4 16 9 22 28 16 52z" fill="#15803d" stroke="#043e14" strokeWidth="3.5" />
+              <path d="M70 70C52 54 38 44 22 34" stroke="#bbf7d0" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+            </svg>
+
             <h1 className="hero-leaf-title">
               <span className="hero-leaf-line">SALUD EN LOS</span>
               <span className="hero-leaf-line">RÍOS DE LORETO</span>
             </h1>
           </div>
 
-          {/* SUBTÍTULO CON HOJAS TROPICALES SOBRE FONDO MENTA 3D (IMAGEN 1) */}
-          <h3 className="subtitle-cursive-3d subtitle-cursive-3d-lg">
-            <span className="sparkle-icon">🌿</span> Protege la Vida en Cada Comunidad <span className="sparkle-icon">🌿</span>
-          </h3>
+          {/* SUBTÍTULO CON DISEÑO COMBINADO DE LAS PRIMERAS DOS LETRAS (IMAGEN 1 + IMAGEN 2) */}
+          <BotanicalSubtitle as="h3" text="Protege la Vida en Cada Comunidad" size="lg" icon="🌿" />
 
           <p className="hero-ocean-desc">
             Orientación médica inmediata ante mordeduras, fiebres y heridas, combinada con la sabiduría botánica de nuestras plantas amazónicas y cálculo exacto de navegación hacia la posta más cercana.
@@ -888,7 +928,7 @@ export default function App() {
             <img src="images/red-fluvial.jpg" alt="Red Fluvial y Medicina Ancestral de Loreto" />
             
             <div className="hero-floating-overlay">
-              <h3>🏥 Red Fluvial Santa Clotilde & Mazán</h3>
+              <BotanicalSubtitle as="h3" text="Red Fluvial Santa Clotilde & Mazán" size="sm" icon="🏥" />
               <p>Monitoreo continuo de sueros antiofídicos y oxígeno medicinal en comunidades ribereñas del Río Napo y Nanay.</p>
               
               <div className="hero-floating-pills-row">
@@ -912,7 +952,7 @@ export default function App() {
       <section className="stats-impact-section">
         <div className="stats-impact-container">
           <div className="impact-lead-box">
-            <h3>Nuestra Red de<br />Salud Fluvial</h3>
+            <BotanicalSubtitle as="h3" text="Nuestra Red de Salud Fluvial" size="sm" />
             <p>Monitoreo en tiempo real de postas e insumos en Loreto</p>
           </div>
 
@@ -955,9 +995,7 @@ export default function App() {
         <div className="bundles-header-row">
           <div className="bundles-title-wrap">
             <span className="coral-badge-tag">URGENCIAS FRECUENTES</span>
-            <h2 className="subtitle-cursive-3d">
-              <span className="sparkle-icon">🌿</span> Primeros Auxilios Inmediatos <span className="sparkle-icon">🌿</span>
-            </h2>
+            <BotanicalSubtitle as="h2" text="Primeros Auxilios Inmediatos" size="md" icon="🌿" />
           </div>
           <p>
             Protocolos paso a paso sobre qué hacer y qué NUNCA hacer mientras se organiza el traslado a la posta médica.
@@ -972,7 +1010,7 @@ export default function App() {
               <img src="images/mordedura-serpiente.jpg" alt="Mordedura de Serpiente Jergón" />
             </div>
             <div className="bundle-card-body">
-              <h3>Mordedura de Serpiente</h3>
+              <BotanicalSubtitle as="h3" text="Mordedura de Serpiente" size="sm" />
               <div className="bundle-sub-tag">Jergón, Shushupe y Loromachaco</div>
 
               <ul className="bundle-checklist">
@@ -999,7 +1037,7 @@ export default function App() {
               <img src="images/fiebre-dengue.jpg" alt="Fiebre Alta y Dengue en Niños" />
             </div>
             <div className="bundle-card-body">
-              <h3>Fiebre Alta y Dengue</h3>
+              <BotanicalSubtitle as="h3" text="Fiebre Alta y Dengue" size="sm" />
               <div className="bundle-sub-tag">Zancudo Aedes y Época de Creciente</div>
 
               <ul className="bundle-checklist">
@@ -1026,7 +1064,7 @@ export default function App() {
               <img src="images/cortes-machete.jpg" alt="Cortes Profundos de Machete" />
             </div>
             <div className="bundle-card-body">
-              <h3>Cortes por Machete</h3>
+              <BotanicalSubtitle as="h3" text="Cortes por Machete" size="sm" />
               <div className="bundle-sub-tag">Trauma en Chacra y Hemorragias</div>
 
               <ul className="bundle-checklist">
@@ -1059,9 +1097,7 @@ export default function App() {
       <section id="collection-section" className="section-shop-collection">
         <div className="collection-header-row">
           <div>
-            <h2 className="subtitle-cursive-3d">
-              <span className="sparkle-icon">🌿</span> Guías Rápidas por Síntoma <span className="sparkle-icon">🌿</span>
-            </h2>
+            <BotanicalSubtitle as="h2" text="Guías Rápidas por Síntoma" size="md" icon="🌿" />
             <p>Toca cualquier tarjeta para abrir el protocolo médico con voz guiada sin conexión.</p>
           </div>
         </div>
@@ -1072,7 +1108,7 @@ export default function App() {
             <div className="collection-card-img-thumb">
               <img src="images/mordedura-serpiente.jpg" alt="Mordedura" />
             </div>
-            <h4>Mordedura Serpiente</h4>
+            <BotanicalSubtitle as="h4" text="Mordedura Serpiente" size="xs" />
             <p>Jergón, shushupe y traslado con suero.</p>
             <div className="collection-card-arrow-row">
               <div className="collection-circle-arrow">→</div>
@@ -1084,7 +1120,7 @@ export default function App() {
             <div className="collection-card-img-thumb">
               <img src="images/fiebre-dengue.jpg" alt="Fiebre" />
             </div>
-            <h4>Fiebre y Dengue</h4>
+            <BotanicalSubtitle as="h4" text="Fiebre y Dengue" size="xs" />
             <p>Manejo térmico y prevención hemorrágica.</p>
             <div className="collection-card-arrow-row">
               <div className="collection-circle-arrow">→</div>
@@ -1096,7 +1132,7 @@ export default function App() {
             <div className="collection-card-img-thumb">
               <img src="images/cortes-machete.jpg" alt="Cortes" />
             </div>
-            <h4>Cortes Machete</h4>
+            <BotanicalSubtitle as="h4" text="Cortes Machete" size="xs" />
             <p>Presión continua y vendaje en chacra.</p>
             <div className="collection-card-arrow-row">
               <div className="collection-circle-arrow">→</div>
@@ -1108,7 +1144,7 @@ export default function App() {
             <div className="collection-card-img-thumb">
               <img src="images/diarrea-deshidratacion.jpg" alt="Diarrea" />
             </div>
-            <h4>Diarrea y Suero</h4>
+            <BotanicalSubtitle as="h4" text="Diarrea y Suero" size="xs" />
             <p>Fórmula de rehidratación oral infantil.</p>
             <div className="collection-card-arrow-row">
               <div className="collection-circle-arrow">→</div>
@@ -1120,7 +1156,7 @@ export default function App() {
             <div className="collection-card-img-thumb">
               <img src="images/chuzo-raya.jpg" alt="Chuzo Raya" />
             </div>
-            <h4>Chuzo de Raya</h4>
+            <BotanicalSubtitle as="h4" text="Chuzo de Raya" size="xs" />
             <p>Inmersión en agua caliente para alivio.</p>
             <div className="collection-card-arrow-row">
               <div className="collection-circle-arrow">→</div>
@@ -1132,7 +1168,7 @@ export default function App() {
             <div className="collection-card-img-thumb">
               <img src="images/red-fluvial.jpg" alt="Plantas Medicinales" />
             </div>
-            <h4>Botiquín Natural</h4>
+            <BotanicalSubtitle as="h4" text="Botiquín Natural" size="xs" />
             <p>Sangre de grado, matico y uña de gato.</p>
             <div className="collection-card-arrow-row">
               <div className="collection-circle-arrow">→</div>
@@ -1144,9 +1180,7 @@ export default function App() {
       {/* 9. SECCIÓN PANORÁMICA DE LA CALCULADORA FLUVIAL ("MORE THAN A PURCHASE" MODEL) */}
       <section id="calc-section" className="section-panoramic-calc">
         <div className="panoramic-header-box">
-          <h2 className="subtitle-cursive-3d subtitle-cursive-3d-lg">
-            <span className="sparkle-icon">🌿</span> Una Ruta Segura en el Río Loreto <span className="sparkle-icon">🌿</span>
-          </h2>
+          <BotanicalSubtitle as="h2" text="Una Ruta Segura en el Río Loreto" size="lg" icon="🌿" />
           <p>
             Calcula con precisión las horas y minutos de navegación según tu río, embarcación y corriente para llegar a tiempo a la posta con suero y oxígeno.
           </p>
@@ -1245,9 +1279,7 @@ export default function App() {
       {/* 10. SECCIÓN BOTIQUÍN NATURAL AMAZÓNICO (CATÁLOGO COMPLETO DE 30 ESPECIES) */}
       <section id="botiquin-section" className="section-botiquin-natural">
         <div className="botiquin-header-row">
-          <h2 className="subtitle-cursive-3d">
-            <span className="sparkle-icon">🌿</span> Botiquín Natural Amazónico <span className="sparkle-icon">🌿</span>
-          </h2>
+          <BotanicalSubtitle as="h2" text="Botiquín Natural Amazónico" size="md" icon="🌿" />
           <p>
             Catálogo etnobotánico verificado de Loreto: fichas prácticas de 20 remedios tradicionales, tabla de 10 especies adicionales, advertencias sanitarias y fuentes bibliográficas oficiales.
           </p>
@@ -1390,7 +1422,7 @@ export default function App() {
         <div id="tabla-especies" className="botiquin-table-wrapper">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
             <span style={{ fontSize: '1.4rem' }}>📋</span>
-            <h3>Otros Nombres de Plantas Medicinales de Loreto (Catálogo Complementario)</h3>
+            <BotanicalSubtitle as="h3" text="Otros Nombres de Plantas Medicinales de Loreto (Catálogo Complementario)" size="sm" />
           </div>
           <p>
             Especies vegetales registradas en publicaciones sobre flora medicinal amazónica para incorporar a la biblioteca comunitaria. No todas cuentan con dosificación segura o indicación clínica comprobada.
@@ -1422,7 +1454,7 @@ export default function App() {
         <div className="safety-guidelines-box">
           <h3>
             <span>🛡️</span>
-            <span>Recomendaciones Importantes para la Guía Verde de Salud</span>
+            <BotanicalSubtitle as="span" text="Recomendaciones Importantes para la Guía Verde de Salud" size="sm" />
           </h3>
 
           <p>
@@ -1474,9 +1506,7 @@ export default function App() {
           ===================================================================== */}
       <section id="comunidad-section" className="section-community-space">
         <div className="community-header-wrap">
-          <h2 className="subtitle-cursive-3d">
-            <span className="sparkle-icon">🌿</span> Comunidad, Saberes y Aliento <span className="sparkle-icon">🌿</span>
-          </h2>
+          <BotanicalSubtitle as="h2" text="Comunidad, Saberes y Aliento" size="md" icon="🌿" />
           <p>
             Un espacio interactivo y colaborativo para compartir testimonios, encontrar palabras de aliento en momentos difíciles y registrar recetas botánicas familiares de nuestra Amazonía.
           </p>
@@ -1520,9 +1550,7 @@ export default function App() {
         {(activeCommunityTab === 'todos' || activeCommunityTab === 'testimonios') && (
           <div style={{ marginBottom: '65px' }}>
             <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-              <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--ocean-deep)', marginBottom: '4px' }}>
-                💬 Opiniones y Testimonios de Nuestras Comunidades
-              </h3>
+              <BotanicalSubtitle as="h3" text="Opiniones y Testimonios de Nuestras Comunidades" size="sm" icon="💬" />
               <p style={{ fontSize: '0.9rem', color: 'var(--text-dark-muted)' }}>
                 Experiencias reales de pobladores, maestros y promotores que utilizan la Guía Verde en el río y en la chacra.
               </p>
@@ -1531,7 +1559,7 @@ export default function App() {
             <div className="testimonials-layout-grid">
               {/* Formulario de Testimonio */}
               <div className="community-form-card">
-                <h3><span>✍️</span> Deja tu Opinión o Testimonio</h3>
+                <BotanicalSubtitle as="h3" text="Deja tu Opinión o Testimonio" size="xs" icon="✍️" />
                 <p>Tu mensaje ayudará y orientará a más familias de Loreto. Funciona sin conexión.</p>
 
                 <form onSubmit={handlePublicarTestimonio}>
@@ -1734,9 +1762,7 @@ export default function App() {
           <div className="recetario-wrapper">
             <div className="recetario-top-actions">
               <div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--ocean-deep)', marginBottom: '4px' }}>
-                  🌿 Recetario Colaborativo de Saberes Tradicionales
-                </h3>
+                <BotanicalSubtitle as="h3" text="Recetario Colaborativo de Saberes Tradicionales" size="sm" icon="🌿" />
                 <p style={{ fontSize: '0.9rem', color: 'var(--text-dark-muted)' }}>
                   Aportes ordenados de vecinos y sabios de las cuencas con ingredientes exactos, preparación y advertencias responsables.
                 </p>
@@ -1763,7 +1789,7 @@ export default function App() {
             {/* Formulario Estructurado y Detallado */}
             {mostrarFormReceta && (
               <div className="recipe-form-container">
-                <h3><span>🌱</span> Nueva Ficha Botánica Comunitaria</h3>
+                <BotanicalSubtitle as="h3" text="Nueva Ficha Botánica Comunitaria" size="xs" icon="🌱" />
                 <p>
                   Por favor detalla cantidades e indicaciones claras para que cualquier familia pueda preparar el remedio con seguridad.
                 </p>
