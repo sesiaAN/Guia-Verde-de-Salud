@@ -520,10 +520,114 @@ const FRASES_MOTIVACIONALES_INICIALES = [
   }
 ];
 
+const RECETA_ICONOS_OPCIONES = [
+  { id: 'hoja', label: 'Hoja', badge: 'Hojas Medicinales' },
+  { id: 'fruto', label: 'Fruto', badge: 'Frutos y Semillas' },
+  { id: 'corteza', label: 'Corteza', badge: 'Cortezas y Resinas' },
+  { id: 'infusion', label: 'Infusión', badge: 'Infusión / Cocimiento' },
+  { id: 'emplasto', label: 'Emplasto', badge: 'Emplasto / Cataplasma' }
+];
+
+function RecetaTipoSvg({ tipo }) {
+  switch (tipo) {
+    case 'fruto':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 6c3.8 0 6.8 3 6.8 7 0 4.2-3 7.5-6.8 7.5S5.2 17.2 5.2 13c0-4 3-7 6.8-7Z" />
+          <path d="M12 6c0-2 1.2-3.5 3-4" />
+          <path d="M12 4.5C10 3.2 7.8 3.5 6.8 5c1.8.8 3.6.7 5.2-.5Z" />
+        </svg>
+      );
+    case 'corteza':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3.5" />
+          <path d="M9 4v16" />
+          <path d="M14.5 4v6.5M14.5 14v6" />
+          <path d="M6.5 9.5v4M17 9.5v5" />
+        </svg>
+      );
+    case 'infusion':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M5 10h11v4.5a5.5 5.5 0 0 1-11 0V10Z" />
+          <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16" />
+          <path d="M8 6.5c0-1 .8-1.6.8-2.5M11.5 6.5c0-1 .8-1.6.8-2.5M15 6.5c0-1 .8-1.6.8-2.5" />
+          <path d="M4 20h14" />
+        </svg>
+      );
+    case 'emplasto':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 12h16v1.5a7 7 0 0 1-14 0V12Z" />
+          <path d="M7.5 20.5h9" />
+          <path d="m14.5 12 3.8-6.5a1.2 1.2 0 0 1 2 1.2L17 12" />
+          <path d="M8.5 9.5c.8-1.3 2.5-1.6 3.8-.5" />
+        </svg>
+      );
+    case 'hoja':
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M19 4C11 4 5.5 8.5 5.5 15.5c0 1.4.4 2.7 1.1 3.7C13.6 19.2 19 14.2 19 4Z" />
+          <path d="M5 20c2.5-3.2 6.2-6.5 11-9.5" />
+          <path d="M11 13.5 9.5 10.5M14.2 11 12.8 8.3" />
+        </svg>
+      );
+  }
+}
+
+function resolverRecetaMeta(receta) {
+  let tipo = receta?.tipoIcono;
+  if (!RECETA_ICONOS_OPCIONES.some((o) => o.id === tipo)) {
+    const txt = `${receta?.nombre || ''} ${receta?.icono || ''}`.toLowerCase();
+    if (receta?.id === 1 || /infusi|té|te |cocimiento|agua/.test(txt)) tipo = 'infusion';
+    else if (receta?.id === 2 || /emplasto|cataplasma|baño|pomada/.test(txt)) tipo = 'emplasto';
+    else if (/corteza|resina|látex|latex|raíz|raiz/.test(txt)) tipo = 'corteza';
+    else if (/fruto|semilla|pepa|jugo|guayaba|limón|🍈/.test(txt)) tipo = 'fruto';
+    else tipo = 'hoja';
+  }
+  return RECETA_ICONOS_OPCIONES.find((o) => o.id === tipo) || RECETA_ICONOS_OPCIONES[0];
+}
+
+function BotiquinDetailIcon({ kind }) {
+  if (kind === 'ingredientes') {
+    return (
+      <span className="detail-vector-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18.5 4.5C11.5 4.5 6 8.8 6 15.5c0 1.2.3 2.3.8 3.2 6.6-.2 11.7-5 11.7-14.2Z" />
+          <path d="M5.5 19.5c2.2-2.8 5.5-5.6 9.5-8.2" />
+        </svg>
+      </span>
+    );
+  }
+  if (kind === 'preparacion') {
+    return (
+      <span className="detail-vector-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 10h14v4.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V10Z" />
+          <path d="M3.5 10h17" />
+          <path d="M9 5.5c0-.9.8-1.4.8-2.2M12 5.5c0-.9.8-1.4.8-2.2M15 5.5c0-.9.8-1.4.8-2.2" />
+          <path d="M7.5 21h9" />
+        </svg>
+      </span>
+    );
+  }
+  return (
+    <span className="detail-vector-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3.5 5 6.5v5.2c0 4.6 3 8.5 7 9.8 4-1.3 7-5.2 7-9.8V6.5l-7-3Z" />
+        <path d="M9.5 12.2 11.3 14l3.5-3.8" />
+      </svg>
+    </span>
+  );
+}
+
 const RECETAS_COMUNITARIAS_INICIALES = [
   {
     id: 1,
     nombre: 'Infusión Tradicional de Cogollos de Guayaba y Menta',
+    tipoIcono: 'infusion',
     icono: '🍈',
     autor: 'Doña Carmen Soria (Comunidad Santa María del Nanay)',
     ingredientes: '6 cogollos tiernos de guayabo de huerto, 4 hojitas de menta silvestre y 1 taza de agua limpia hervida.',
@@ -535,6 +639,7 @@ const RECETAS_COMUNITARIAS_INICIALES = [
   {
     id: 2,
     nombre: 'Emplasto Calafateado de Malva y Sangre de Grado para Raspaduras',
+    tipoIcono: 'emplasto',
     icono: '🌿',
     autor: 'Don Walter Tamani (Río Itaya)',
     ingredientes: '1 puñado de hojas frescas de malva limpia, 3 gotas de látex puro de sangre de grado y 1 gasa o trapo blanco hervido.',
@@ -804,7 +909,9 @@ function FluvialInteractiveMap({ cuenca, velocidad, corriente, velReal, onSelect
 
 export default function App() {
   const [activeModalItem, setActiveModalItem] = useState(null);
-  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speakingTargetId, setSpeakingTargetId] = useState(null);
+  const speechTimerRef = useRef(null);
+  const isSpeaking = speakingTargetId !== null;
 
   // Modo Sol (Alto Contraste Diurno para uso bajo sol intenso en ríos)
   const [modoSol, setModoSol] = useState(() => {
@@ -875,6 +982,7 @@ export default function App() {
   const [recetaPrecauciones, setRecetaPrecauciones] = useState('');
   const [recetaDieta, setRecetaDieta] = useState('');
   const [recetaAutor, setRecetaAutor] = useState('');
+  const [recetaTipoIcono, setRecetaTipoIcono] = useState('hoja');
 
   // Persistencia en LocalStorage (Offline First)
   useEffect(() => {
@@ -949,6 +1057,7 @@ export default function App() {
     const nueva = {
       id: Date.now(),
       nombre: recetaNombre.trim(),
+      tipoIcono: recetaTipoIcono,
       icono: '🌿',
       autor: recetaAutor.trim() || 'Aporte Familiar Ribereño',
       ingredientes: recetaIngredientes.trim(),
@@ -965,6 +1074,7 @@ export default function App() {
     setRecetaPrecauciones('');
     setRecetaDieta('');
     setRecetaAutor('');
+    setRecetaTipoIcono('hoja');
     setMostrarFormReceta(false);
     alert('¡Excelente! Tu receta tradicional se ha incorporado al recetario colaborativo.');
   };
@@ -1020,30 +1130,51 @@ export default function App() {
     });
   }, [botiquinFiltro, botiquinBusqueda]);
 
-  const hablarTexto = (texto) => {
-    if (!('speechSynthesis' in window)) {
-      alert('Tu navegador no soporta lectura por voz.');
-      return;
+  const stopSpeech = () => {
+    if (speechTimerRef.current) {
+      clearTimeout(speechTimerRef.current);
+      speechTimerRef.current = null;
     }
-
-    if (isSpeaking) {
+    if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-      setIsSpeaking(false);
+    }
+    setSpeakingTargetId(null);
+  };
+
+  const hablarTexto = (texto, targetId = 'general') => {
+    if (speakingTargetId === targetId) {
+      stopSpeech();
       return;
     }
 
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(texto);
-    u.lang = 'es-PE';
-    u.rate = 0.9;
-    u.onend = () => setIsSpeaking(false);
-    u.onerror = () => setIsSpeaking(false);
-    setIsSpeaking(true);
-    window.speechSynthesis.speak(u);
+    stopSpeech();
+    setSpeakingTargetId(targetId);
+
+    // Respaldo de duración estimada para animar ondas y resaltado incluso si el dispositivo no tiene voces TTS
+    const fallbackDuration = Math.min(Math.max(texto.length * 62, 5000), 22000);
+    speechTimerRef.current = setTimeout(() => {
+      speechTimerRef.current = null;
+      setSpeakingTargetId(null);
+    }, fallbackDuration);
+
+    if ('speechSynthesis' in window) {
+      try {
+        const u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'es-PE';
+        u.rate = 0.9;
+        u.onend = () => stopSpeech();
+        window.speechSynthesis.speak(u);
+      } catch {
+        // Mantiene activa la simulación visual con ondas de audio
+      }
+    }
   };
 
   useEffect(() => {
     return () => {
+      if (speechTimerRef.current) {
+        clearTimeout(speechTimerRef.current);
+      }
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
@@ -1535,87 +1666,120 @@ export default function App() {
 
         {botiquinFiltro !== 'tabla' && (
           <div className="botiquin-cards-grid">
-            {plantasFiltradas.map((p) => (
-              <div
-                key={p.id}
-                className="botanical-card"
-                onClick={() => setActiveModalItem({
-                  titulo: p.nombre,
-                  subtitulo: `${p.nombreCientifico} • ${p.categoriaNombre}`,
-                  imagen: p.imagen,
-                  tiempoMax: 'Uso Tradicional Seguro',
-                  queHacer: [
-                    `Ingredientes / Parte utilizada: ${p.ingredientes}`,
-                    `Preparación tradicional: ${p.preparacion}`,
-                    `Uso popular reportado: ${p.uso}`
-                  ],
-                  queNoHacer: [
-                    '¡NUNCA sustituir la atención médica de una urgencia grave con hierbas caseras!',
-                    '¡NUNCA administrar preparados alcohólicos a gestantes ni niños pequeños!',
-                    '¡NUNCA ingerir plantas de dudosa identificación sin consultar a sabios locales!'
-                  ],
-                  alarma: p.precaucion
-                })}
-              >
-                <div className="card-top-meta">
-                  <span className="card-cat-badge">{p.categoriaNombre}</span>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, opacity: 0.75 }}>#{p.id}</span>
-                </div>
+            {plantasFiltradas.map((p) => {
+              const cardAudioId = `planta-${p.id}`;
+              const isCardSpeaking = speakingTargetId === cardAudioId;
+              return (
+                <div
+                  key={p.id}
+                  className={`botanical-card ${isCardSpeaking ? 'is-speaking-card' : ''}`}
+                  onClick={() => setActiveModalItem({
+                    titulo: p.nombre,
+                    subtitulo: `${p.nombreCientifico} • ${p.categoriaNombre}`,
+                    imagen: p.imagen,
+                    tiempoMax: 'Uso Tradicional Seguro',
+                    queHacer: [
+                      `Ingredientes / Parte utilizada: ${p.ingredientes}`,
+                      `Preparación tradicional: ${p.preparacion}`,
+                      `Uso popular reportado: ${p.uso}`
+                    ],
+                    queNoHacer: [
+                      '¡NUNCA sustituir la atención médica de una urgencia grave con hierbas caseras!',
+                      '¡NUNCA administrar preparados alcohólicos a gestantes ni niños pequeños!',
+                      '¡NUNCA ingerir plantas de dudosa identificación sin consultar a sabios locales!'
+                    ],
+                    alarma: p.precaucion
+                  })}
+                >
+                  <div className="card-top-meta">
+                    <span className="card-cat-badge">{p.categoriaNombre}</span>
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, opacity: 0.75 }}>#{p.id}</span>
+                  </div>
 
-                <div className="botanical-card-header">
-                  <div className="botanical-photo-orb">
-                    <img
-                      src={p.imagen}
-                      alt={p.nombre}
-                      className="botanical-photo-thumb"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                        const fallback = e.currentTarget.nextElementSibling;
-                        if (fallback) fallback.style.display = 'flex';
+                  <div className="botanical-card-header">
+                    <div className="botanical-photo-orb">
+                      <img
+                        src={p.imagen}
+                        alt={p.nombre}
+                        className="botanical-photo-thumb"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                          const fallback = e.currentTarget.nextElementSibling;
+                          if (fallback) fallback.style.display = 'flex';
+                        }}
+                      />
+                      <span className="botanical-photo-fallback" style={{ display: 'none' }}>{p.icono}</span>
+                    </div>
+                    <div className="botanical-title-wrap">
+                      <h4>{p.nombre}</h4>
+                      <small>{p.nombreCientifico}</small>
+                    </div>
+                  </div>
+
+                  <div className="botanical-details-list">
+                    <div className="botanical-detail-row">
+                      <span className="botanical-detail-label">
+                        <BotiquinDetailIcon kind="ingredientes" />
+                        <span>Ingredientes / Parte:</span>
+                      </span>
+                      <span>{p.ingredientes}</span>
+                    </div>
+                    <div className="botanical-detail-row">
+                      <span className="botanical-detail-label">
+                        <BotiquinDetailIcon kind="preparacion" />
+                        <span>Preparación tradicional:</span>
+                      </span>
+                      <span>{p.preparacion}</span>
+                    </div>
+                    <div className="botanical-detail-row">
+                      <span className="botanical-detail-label">
+                        <BotiquinDetailIcon kind="uso" />
+                        <span>Uso popular reportado:</span>
+                      </span>
+                      <span>{p.uso}</span>
+                    </div>
+                  </div>
+
+                  <div className="botanical-alert-box">
+                    <strong>⚠️ Precaución:</strong> {p.precaucion}
+                  </div>
+
+                  <div className="botanical-card-actions">
+                    <button
+                      type="button"
+                      className={`btn-card-listen ${isCardSpeaking ? 'is-speaking' : ''}`}
+                      aria-pressed={isCardSpeaking}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        hablarTexto(
+                          `${p.nombre}. Ingredientes: ${p.ingredientes}. Preparación tradicional: ${p.preparacion}. Uso tradicional: ${p.uso}. Precaución importante: ${p.precaucion}`,
+                          cardAudioId
+                        );
                       }}
-                    />
-                    <span className="botanical-photo-fallback" style={{ display: 'none' }}>{p.icono}</span>
-                  </div>
-                  <div className="botanical-title-wrap">
-                    <h4>{p.nombre}</h4>
-                    <small>{p.nombreCientifico}</small>
+                    >
+                      {isCardSpeaking ? (
+                        <>
+                          <span className="audio-wave-bars" aria-hidden="true">
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                          </span>
+                          <span>Leyendo ficha... (Detener)</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>🔊</span>
+                          <span>Escuchar Ficha</span>
+                        </>
+                      )}
+                    </button>
+                    <button className="herb-circle-arrow-btn" aria-label={`Ver ficha de ${p.nombre}`}>›</button>
                   </div>
                 </div>
-
-                <div className="botanical-details-list">
-                  <div className="botanical-detail-row">
-                    <strong>Ingredientes / Parte:</strong>
-                    <span>{p.ingredientes}</span>
-                  </div>
-                  <div className="botanical-detail-row">
-                    <strong>Preparación tradicional:</strong>
-                    <span>{p.preparacion}</span>
-                  </div>
-                  <div className="botanical-detail-row">
-                    <strong>Uso popular reportado:</strong>
-                    <span>{p.uso}</span>
-                  </div>
-                </div>
-
-                <div className="botanical-alert-box">
-                  <strong>⚠️ Precaución:</strong> {p.precaucion}
-                </div>
-
-                <div className="botanical-card-actions">
-                  <button
-                    className="btn-card-listen"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      hablarTexto(`${p.nombre}. Uso tradicional: ${p.uso}. Preparación: ${p.preparacion}. Precaución importante: ${p.precaucion}`);
-                    }}
-                  >
-                    <span>🔊</span>
-                    <span>Escuchar Ficha</span>
-                  </button>
-                  <button className="herb-circle-arrow-btn" aria-label={`Ver ficha de ${p.nombre}`}>›</button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
 
             {plantasFiltradas.length === 0 && (
               <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px', borderRadius: '20px', border: '1px dashed var(--herb-lime)' }}>
@@ -1795,8 +1959,14 @@ export default function App() {
             <span className="motivation-author-tag">— {frases[fraseActualIdx]?.autor || 'Sabiduría Amazónica'}</span>
             <div className="motivation-actions-row">
               <button className="btn-herb-lime" onClick={handleSiguienteFrase}>✨ Otra Frase de Aliento →</button>
-              <button className="btn-herb-glass" onClick={() => { const f = frases[fraseActualIdx]; if (f) hablarTexto(`${f.frase}. ${f.autor}`); }}>
-                🔊 Escuchar en Voz Alta
+              <button
+                className="btn-herb-glass"
+                onClick={() => {
+                  const f = frases[fraseActualIdx];
+                  if (f) hablarTexto(`${f.frase}. ${f.autor}`, 'frase-motivacion');
+                }}
+              >
+                {speakingTargetId === 'frase-motivacion' ? '⏹️ Detener Voz' : '🔊 Escuchar en Voz Alta'}
               </button>
               <button className="btn-herb-glass" onClick={() => setMostrarFormFrase(!mostrarFormFrase)}>
                 ✍️ {mostrarFormFrase ? 'Cerrar' : 'Aportar una Frase'}
@@ -1851,6 +2021,23 @@ export default function App() {
                       <input type="text" className="form-field-input" placeholder="Ej. Familia Murayari" value={recetaAutor} onChange={(e) => setRecetaAutor(e.target.value)} />
                     </div>
                     <div className="form-field-group recipe-field-full">
+                      <label>Identidad Visual / Ícono de la Receta:</label>
+                      <div className="recipe-icon-selector" role="group" aria-label="Elegir ícono representativo de la receta">
+                        {RECETA_ICONOS_OPCIONES.map((op) => (
+                          <button
+                            key={op.id}
+                            type="button"
+                            className={`recipe-icon-option ${recetaTipoIcono === op.id ? 'active' : ''}`}
+                            aria-pressed={recetaTipoIcono === op.id}
+                            onClick={() => setRecetaTipoIcono(op.id)}
+                          >
+                            <RecetaTipoSvg tipo={op.id} />
+                            <span>{op.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="form-field-group recipe-field-full">
                       <label>2. Ingredientes Necesarios (con cantidades):</label>
                       <textarea className="form-field-textarea" rows="2" placeholder="Ej. 6 hojas tiernas de guayabo, 1 litro de agua hervida..." value={recetaIngredientes} onChange={(e) => setRecetaIngredientes(e.target.value)} required />
                     </div>
@@ -1877,25 +2064,61 @@ export default function App() {
             )}
 
             <div className="recipes-cards-grid">
-              {recetasFiltradas.map((r) => (
-                <div key={r.id} className="recipe-botanical-card">
-                  <div className="recipe-card-header">
-                    <div className="recipe-icon-orb">{r.icono || '🌿'}</div>
-                    <div className="recipe-header-title-box">
-                      <h4>{r.nombre}</h4>
-                      <div className="recipe-community-badge">🌱 Ficha Botánica • Por: {r.autor}</div>
+              {recetasFiltradas.map((r) => {
+                const metaIcono = resolverRecetaMeta(r);
+                const recetaAudioId = `receta-${r.id}`;
+                const isRecetaSpeaking = speakingTargetId === recetaAudioId;
+                return (
+                  <div key={r.id} className={`recipe-botanical-card ${isRecetaSpeaking ? 'is-speaking-card' : ''}`}>
+                    <div className="recipe-card-header">
+                      <div className={`recipe-icon-orb recipe-orb--${metaIcono.id}`} title={metaIcono.badge}>
+                        <RecetaTipoSvg tipo={metaIcono.id} />
+                      </div>
+                      <div className="recipe-header-title-box">
+                        <h4>{r.nombre}</h4>
+                        <div className="recipe-header-meta-row">
+                          <span className="recipe-type-pill">{metaIcono.label}</span>
+                          <div className="recipe-community-badge">🌱 Ficha Botánica • Por: {r.autor}</div>
+                        </div>
+                      </div>
                     </div>
+                    <div className="recipe-detail-block"><strong>🥣 Ingredientes:</strong> {r.ingredientes}</div>
+                    <div className="recipe-detail-block"><strong>⚗️ Preparación:</strong> {r.preparacion}</div>
+                    <div className="recipe-detail-block"><strong>⏱️ Posología:</strong> {r.posologia}</div>
+                    <div className="recipe-diet-box"><strong>🥗 Dieta y Cuidado:</strong> {r.dieta}</div>
+                    <div className="recipe-alert-warning"><strong>⚠️ Precauciones:</strong> {r.precauciones}</div>
+                    <button
+                      type="button"
+                      className={`btn-card-listen ${isRecetaSpeaking ? 'is-speaking' : ''}`}
+                      aria-pressed={isRecetaSpeaking}
+                      onClick={() =>
+                        hablarTexto(
+                          `${r.nombre}. Ingredientes: ${r.ingredientes}. Preparación: ${r.preparacion}. Precauciones: ${r.precauciones}`,
+                          recetaAudioId
+                        )
+                      }
+                    >
+                      {isRecetaSpeaking ? (
+                        <>
+                          <span className="audio-wave-bars" aria-hidden="true">
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                          </span>
+                          <span>Leyendo receta... (Detener)</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>🔊</span>
+                          <span>Escuchar Receta en Voz Alta</span>
+                        </>
+                      )}
+                    </button>
                   </div>
-                  <div className="recipe-detail-block"><strong>🥣 Ingredientes:</strong> {r.ingredientes}</div>
-                  <div className="recipe-detail-block"><strong>⚗️ Preparación:</strong> {r.preparacion}</div>
-                  <div className="recipe-detail-block"><strong>⏱️ Posología:</strong> {r.posologia}</div>
-                  <div className="recipe-diet-box"><strong>🥗 Dieta y Cuidado:</strong> {r.dieta}</div>
-                  <div className="recipe-alert-warning"><strong>⚠️ Precauciones:</strong> {r.precauciones}</div>
-                  <button className="btn-card-listen" onClick={() => hablarTexto(`${r.nombre}. Ingredientes: ${r.ingredientes}. Preparación: ${r.preparacion}. Precauciones: ${r.precauciones}`)}>
-                    🔊 Escuchar Receta en Voz Alta
-                  </button>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -2004,7 +2227,7 @@ export default function App() {
             <div style={{ marginBottom: '18px' }}>
               <button
                 className="btn-herb-lime"
-                onClick={() => hablarTexto(`${activeModalItem.titulo}. Qué hacer: ${activeModalItem.queHacer.join('. ')}. Qué no hacer: ${activeModalItem.queNoHacer.join('. ')}`)}
+                onClick={() => hablarTexto(`${activeModalItem.titulo}. Qué hacer: ${activeModalItem.queHacer.join('. ')}. Qué no hacer: ${activeModalItem.queNoHacer.join('. ')}`, 'modal-emergencia')}
               >
                 <span>{isSpeaking ? '⏹️' : '🔊'}</span>
                 <span>{isSpeaking ? 'Detener Voz' : 'Escuchar Protocolo en Voz Alta'}</span>

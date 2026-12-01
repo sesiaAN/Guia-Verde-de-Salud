@@ -141,8 +141,17 @@ a {
 }
 
 @keyframes pulseGreen {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.3); opacity: 0.6; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 0.6;
+  }
 }
 
 .herb-navbar {
@@ -378,14 +387,46 @@ a {
   animation: floatLeafGent 4.2s ease-in-out infinite alternate;
 }
 
-.hero-leaf-ornament-tl { width: 66px; height: 66px; top: -18px; left: -16px; transform: rotate(-18deg); }
-.hero-leaf-ornament-tr { width: 76px; height: 76px; top: -22px; right: -16px; animation-delay: 0.8s; }
-.hero-leaf-ornament-bl { width: 56px; height: 56px; bottom: -16px; left: -14px; animation-delay: 1.5s; }
-.hero-leaf-ornament-br { width: 70px; height: 70px; bottom: -18px; right: -14px; animation-delay: 1.1s; }
+.hero-leaf-ornament-tl {
+  width: 66px;
+  height: 66px;
+  top: -18px;
+  left: -16px;
+  transform: rotate(-18deg);
+}
+
+.hero-leaf-ornament-tr {
+  width: 76px;
+  height: 76px;
+  top: -22px;
+  right: -16px;
+  animation-delay: 0.8s;
+}
+
+.hero-leaf-ornament-bl {
+  width: 56px;
+  height: 56px;
+  bottom: -16px;
+  left: -14px;
+  animation-delay: 1.5s;
+}
+
+.hero-leaf-ornament-br {
+  width: 70px;
+  height: 70px;
+  bottom: -18px;
+  right: -14px;
+  animation-delay: 1.1s;
+}
 
 @keyframes floatLeafGent {
-  0% { transform: translateY(0px) scale(1); }
-  100% { transform: translateY(-4px) scale(1.04); }
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+
+  100% {
+    transform: translateY(-4px) scale(1.04);
+  }
 }
 
 .hero-leaf-title {
@@ -417,9 +458,7 @@ a {
   color: transparent;
   -webkit-text-stroke: 3px #043e14;
   paint-order: stroke fill;
-  filter: drop-shadow(0 0 2px rgba(220, 252, 231, 0.94))
-          drop-shadow(0 3px 0px #032b0d)
-          drop-shadow(0 10px 20px rgba(0, 0, 0, 0.58));
+  filter: drop-shadow(0 0 2px rgba(220, 252, 231, 0.94)) drop-shadow(0 3px 0px #032b0d) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.58));
 }
 
 /* SUBTÍTULOS COMBINADOS DE LAS DOS PRIMERAS LETRAS (MENTA HOJAS + GUACAMAYO OLIVA) */
@@ -432,10 +471,23 @@ a {
   margin: 2px 0;
 }
 
-.subtitle-botanical-lg { font-size: 2.35rem; }
-.subtitle-botanical-md { font-size: 2.05rem; }
-.subtitle-botanical-sm { font-size: 1.38rem; line-height: 1.28; }
-.subtitle-botanical-xs { font-size: 1.12rem; line-height: 1.28; }
+.subtitle-botanical-lg {
+  font-size: 2.35rem;
+}
+
+.subtitle-botanical-md {
+  font-size: 2.05rem;
+}
+
+.subtitle-botanical-sm {
+  font-size: 1.38rem;
+  line-height: 1.28;
+}
+
+.subtitle-botanical-xs {
+  font-size: 1.12rem;
+  line-height: 1.28;
+}
 
 .sub-leaf-mint {
   display: inline-block;
@@ -450,8 +502,7 @@ a {
   color: transparent;
   -webkit-text-stroke: 1.8px #14532d;
   paint-order: stroke fill;
-  filter: drop-shadow(1.5px 2px 0px #4c6e4f)
-          drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(1.5px 2px 0px #4c6e4f) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
 }
 
 .sub-leaf-macaw {
@@ -467,25 +518,21 @@ a {
   color: transparent;
   -webkit-text-stroke: 1.8px #263f13;
   paint-order: stroke fill;
-  filter: drop-shadow(0 0 1.2px rgba(240, 253, 244, 0.85))
-          drop-shadow(1.5px 2px 0px #1e330d)
-          drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 0 1.2px rgba(240, 253, 244, 0.85)) drop-shadow(1.5px 2px 0px #1e330d) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
 }
 
 .subtitle-botanical-sm .sub-leaf-mint,
 .subtitle-botanical-sm .sub-leaf-macaw {
   background-size: 150px auto;
   -webkit-text-stroke-width: 1.2px;
-  filter: drop-shadow(0 0 1px rgba(240, 253, 244, 0.72))
-          drop-shadow(1px 1.5px 0px #1e330d);
+  filter: drop-shadow(0 0 1px rgba(240, 253, 244, 0.72)) drop-shadow(1px 1.5px 0px #1e330d);
 }
 
 .subtitle-botanical-xs .sub-leaf-mint,
 .subtitle-botanical-xs .sub-leaf-macaw {
   background-size: 130px auto;
   -webkit-text-stroke-width: 1px;
-  filter: drop-shadow(0 0 1px rgba(240, 253, 244, 0.72))
-          drop-shadow(0.8px 1.2px 0px #1e330d);
+  filter: drop-shadow(0 0 1px rgba(240, 253, 244, 0.72)) drop-shadow(0.8px 1.2px 0px #1e330d);
 }
 
 .sparkle-icon {
@@ -963,10 +1010,24 @@ a {
   line-height: 1.4;
 }
 
-.bundle-checklist li.positive { color: var(--herb-text-soft); }
-.bundle-checklist li.positive .bullet { color: #4ade80; font-weight: 900; }
-.bundle-checklist li.negative { color: #fecaca; font-weight: 600; }
-.bundle-checklist li.negative .bullet { color: #f87171; font-weight: 900; }
+.bundle-checklist li.positive {
+  color: var(--herb-text-soft);
+}
+
+.bundle-checklist li.positive .bullet {
+  color: #4ade80;
+  font-weight: 900;
+}
+
+.bundle-checklist li.negative {
+  color: #fecaca;
+  font-weight: 600;
+}
+
+.bundle-checklist li.negative .bullet {
+  color: #f87171;
+  font-weight: 900;
+}
 
 .bundle-footer-strip {
   display: flex;
@@ -1115,8 +1176,13 @@ a {
 }
 
 @keyframes riverFlowDash {
-  from { stroke-dashoffset: 40; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 40;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .map-beacon-ring {
@@ -1133,8 +1199,15 @@ a {
 }
 
 @keyframes beaconPulseRing {
-  0% { transform: scale(0.7); opacity: 0.95; }
-  100% { transform: scale(2.4); opacity: 0; }
+  0% {
+    transform: scale(0.7);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
 }
 
 .map-town-label {
@@ -1200,7 +1273,7 @@ a {
   box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
 }
 
-.herb-calc-panel > p {
+.herb-calc-panel>p {
   font-size: 0.9rem;
   color: var(--herb-text-soft);
 }
@@ -1511,10 +1584,42 @@ a {
   flex: 1;
 }
 
-.botanical-detail-row strong {
+.botanical-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.botanical-detail-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #ffffff;
+  font-size: 0.77rem;
+  font-weight: 800;
+}
+
+.detail-vector-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--herb-lime-bright);
+  background: rgba(200, 233, 84, 0.14);
+  border: 1px solid rgba(200, 233, 84, 0.3);
+  border-radius: 5px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.detail-vector-icon svg {
+  width: 100%;
+  height: 100%;
   display: block;
-  font-size: 0.76rem;
 }
 
 .botanical-alert-box {
@@ -1549,14 +1654,83 @@ a {
   border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex: 1;
   justify-content: center;
+  transition: all 0.25s ease;
 }
 
 .btn-card-listen:hover {
   background: rgba(200, 233, 84, 0.18);
   border-color: var(--herb-lime);
+}
+
+.btn-card-listen.is-speaking {
+  background: linear-gradient(135deg, var(--herb-lime), #a3e635);
+  border-color: #ffffff;
+  color: #071209;
+  font-weight: 900;
+  box-shadow: 0 0 18px rgba(200, 233, 84, 0.48);
+}
+
+.audio-wave-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 16px;
+}
+
+.audio-wave-bar {
+  width: 3px;
+  height: 6px;
+  border-radius: 99px;
+  background: currentColor;
+  animation: audioWavePulse 0.72s ease-in-out infinite;
+}
+
+.audio-wave-bar:nth-child(1) { animation-delay: 0s; height: 7px; }
+.audio-wave-bar:nth-child(2) { animation-delay: 0.14s; height: 14px; }
+.audio-wave-bar:nth-child(3) { animation-delay: 0.28s; height: 10px; }
+.audio-wave-bar:nth-child(4) { animation-delay: 0.42s; height: 15px; }
+.audio-wave-bar:nth-child(5) { animation-delay: 0.56s; height: 8px; }
+
+@keyframes audioWavePulse {
+  0%, 100% {
+    transform: scaleY(0.42);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleY(1.15);
+    opacity: 1;
+  }
+}
+
+.botanical-card.is-speaking-card,
+.recipe-botanical-card.is-speaking-card {
+  border-color: var(--herb-lime-bright) !important;
+  box-shadow: 0 0 0 2px rgba(200, 233, 84, 0.55), 0 18px 46px rgba(200, 233, 84, 0.22);
+  background: linear-gradient(160deg, rgba(24, 58, 30, 0.92), rgba(10, 26, 13, 0.94));
+}
+
+.botanical-card.is-speaking-card .botanical-details-list {
+  color: #ffffff;
+  background: rgba(200, 233, 84, 0.08);
+  border-left: 3px solid var(--herb-lime-bright);
+  border-radius: 12px;
+  padding: 6px 8px;
+}
+
+.botanical-card.is-speaking-card .botanical-detail-row {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.recipe-botanical-card.is-speaking-card .recipe-detail-block,
+.recipe-botanical-card.is-speaking-card .recipe-diet-box {
+  color: #ffffff;
+  background: rgba(200, 233, 84, 0.08);
+  padding: 6px 10px;
+  border-radius: 10px;
+  border-left: 3px solid var(--herb-lime-bright);
 }
 
 /* Tabla Especies Loreto (Sin N.°) */
@@ -1569,7 +1743,7 @@ a {
   margin-bottom: 30px;
 }
 
-.botiquin-table-wrapper > p {
+.botiquin-table-wrapper>p {
   font-size: 0.88rem;
   color: var(--herb-text-soft);
   margin: 6px 0 18px 0;
@@ -1613,7 +1787,7 @@ a {
   margin-bottom: 26px;
 }
 
-.safety-guidelines-box > p {
+.safety-guidelines-box>p {
   font-size: 0.9rem;
   color: var(--herb-text-soft);
   margin: 8px 0 18px 0;
@@ -1812,8 +1986,8 @@ a {
   margin-bottom: 32px;
 }
 
-.community-form-card > p,
-.recipe-form-container > p {
+.community-form-card>p,
+.recipe-form-container>p {
   font-size: 0.84rem;
   color: var(--herb-text-soft);
   margin: 6px 0 16px 0;
@@ -1980,22 +2154,82 @@ a {
 }
 
 .recipe-icon-orb {
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
   background: rgba(200, 233, 84, 0.14);
-  border: 1px solid var(--herb-lime);
+  border: 1.5px solid var(--herb-lime);
+  color: var(--herb-lime-bright);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  padding: 10px;
   flex-shrink: 0;
+}
+
+.recipe-icon-orb svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.recipe-orb--hoja {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: #4ade80;
+  color: #86efac;
+}
+
+.recipe-orb--fruto {
+  background: rgba(249, 115, 22, 0.18);
+  border-color: #fb923c;
+  color: #fdba74;
+}
+
+.recipe-orb--corteza {
+  background: rgba(217, 119, 6, 0.18);
+  border-color: #f59e0b;
+  color: #fcd34d;
+}
+
+.recipe-orb--infusion {
+  background: rgba(20, 184, 166, 0.18);
+  border-color: #2dd4bf;
+  color: #5eead4;
+}
+
+.recipe-orb--emplasto {
+  background: rgba(163, 230, 53, 0.16);
+  border-color: #a3e635;
+  color: #d9f99d;
 }
 
 .recipe-header-title-box h4 {
   font-family: var(--font-serif);
   font-size: 1.3rem;
   color: #ffffff;
+}
+
+.recipe-header-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.recipe-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
 }
 
 .recipe-community-badge {
@@ -2005,6 +2239,53 @@ a {
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--herb-lime);
+}
+
+.recipe-icon-selector {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.recipe-icon-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  color: var(--herb-text-soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.recipe-icon-option svg {
+  width: 24px;
+  height: 24px;
+  color: var(--herb-lime);
+}
+
+.recipe-icon-option:hover {
+  border-color: var(--herb-lime);
+  background: rgba(200, 233, 84, 0.1);
+  color: #ffffff;
+}
+
+.recipe-icon-option.active {
+  background: rgba(200, 233, 84, 0.2);
+  border-color: var(--herb-lime-bright);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(200, 233, 84, 0.45);
+}
+
+.recipe-icon-option.active svg {
+  color: var(--herb-lime-bright);
 }
 
 .recipe-detail-block {
@@ -2564,10 +2845,68 @@ body.modo-sol-activo html {
   font-weight: 800 !important;
 }
 
+.herb-app-root.modo-sol-activo .detail-vector-icon {
+  background: #dcfce7 !important;
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .btn-card-listen.is-speaking {
+  background: #fde047 !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+.herb-app-root.modo-sol-activo .botanical-card.is-speaking-card,
+.herb-app-root.modo-sol-activo .recipe-botanical-card.is-speaking-card {
+  background: #fef9c3 !important;
+  border: 3.5px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+.herb-app-root.modo-sol-activo .botanical-card.is-speaking-card .botanical-details-list,
+.herb-app-root.modo-sol-activo .recipe-botanical-card.is-speaking-card .recipe-detail-block,
+.herb-app-root.modo-sol-activo .recipe-botanical-card.is-speaking-card .recipe-diet-box {
+  background: #ffffff !important;
+  border: 2px solid #000000 !important;
+  border-left: 5px solid #15803d !important;
+  color: #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .recipe-icon-orb {
+  background: #dcfce7 !important;
+  border: 2.5px solid #000000 !important;
+  color: #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .recipe-type-pill {
+  background: #fde047 !important;
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .recipe-icon-option {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .recipe-icon-option svg {
+  color: #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .recipe-icon-option.active {
+  background: #fde047 !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+}
+
 /* ==========================================================================
    11. RESPONSIVE DESIGN
    ========================================================================== */
 @media (max-width: 1080px) {
+
   .herb-hero,
   .herb-science-showcase,
   .herb-sourcing-grid,
@@ -2575,19 +2914,24 @@ body.modo-sol-activo html {
   .herb-testimonials-row {
     grid-template-columns: 1fr;
   }
+
   .herb-intention-bar {
     grid-template-columns: 1fr;
   }
+
   .bundles-3grid,
   .botiquin-cards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .testimonials-cards-grid {
     grid-template-columns: 1fr;
   }
+
   .herb-trust-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .herb-footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -2597,9 +2941,11 @@ body.modo-sol-activo html {
   .herb-navbar {
     padding: 12px 16px;
   }
+
   .nav-herb-links {
     display: none;
   }
+
   .herb-hero,
   .herb-intention-section,
   .herb-science-section,
@@ -2609,12 +2955,23 @@ body.modo-sol-activo html {
     padding-left: 16px;
     padding-right: 16px;
   }
+
   .hero-leaf-title {
     font-size: 1.95rem;
   }
-  .subtitle-botanical-lg { font-size: 1.85rem; }
-  .subtitle-botanical-md { font-size: 1.65rem; }
-  .subtitle-botanical-sm { font-size: 1.22rem; }
+
+  .subtitle-botanical-lg {
+    font-size: 1.85rem;
+  }
+
+  .subtitle-botanical-md {
+    font-size: 1.65rem;
+  }
+
+  .subtitle-botanical-sm {
+    font-size: 1.22rem;
+  }
+
   .bundles-3grid,
   .botiquin-cards-grid,
   .safety-triad-grid,
@@ -2624,20 +2981,29 @@ body.modo-sol-activo html {
   .herb-footer-grid {
     grid-template-columns: 1fr;
   }
+
+  .recipe-icon-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .herb-sphere-telemetry {
     flex-direction: column;
   }
+
   .herb-telemetry-card {
     margin-left: 0;
     margin-top: -28px;
   }
+
   .herb-arched-photo {
     height: 240px;
   }
+
   .herb-motivation-capsule {
     padding: 24px 18px;
     border-radius: 26px;
   }
+
   .motivation-quote-text {
     font-size: 1.25rem;
   }
