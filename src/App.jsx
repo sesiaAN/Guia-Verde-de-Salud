@@ -571,6 +571,26 @@ export default function App() {
   const [activeModalItem, setActiveModalItem] = useState(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
+  // Modo Sol (Alto Contraste Diurno para uso bajo sol intenso en ríos)
+  const [modoSol, setModoSol] = useState(() => {
+    try {
+      return localStorage.getItem('guiaverde_modo_sol') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('guiaverde_modo_sol', String(modoSol));
+    } catch {}
+    if (modoSol) {
+      document.body.classList.add('modo-sol-activo');
+    } else {
+      document.body.classList.remove('modo-sol-activo');
+    }
+  }, [modoSol]);
+
   // Estados del Espacio Comunitario (Testimonios, Motivación y Recetario)
   const [activeCommunityTab, setActiveCommunityTab] = useState('todos');
 
@@ -802,41 +822,59 @@ export default function App() {
 
   return (
     <div
-      className="ocean-app-root"
+      className={`herb-app-root ${modoSol ? 'modo-sol-activo' : ''}`}
       style={{
         '--leaf-title-tex': "url('images/textura-titulo-hoja.jpg')",
         '--leaf-sub-tex': "url('images/textura-subtitulos-hojas.jpg')",
         '--leaf-macaw-tex': "url('images/textura-subtitulo-guacamayo.jpg')"
       }}
     >
+      {/* Hojas ambientales en las esquinas (Modelo Herboria) */}
+      <svg className="herb-corner-leaf herb-corner-leaf-l" viewBox="0 0 180 180" aria-hidden="true">
+        <path d="M10 170C15 100 50 40 150 10c-20 45-40 70-80 85 45-5 80-20 100-45-10 55-55 110-160 120z" fill="#22c55e" />
+      </svg>
+      <svg className="herb-corner-leaf herb-corner-leaf-r" viewBox="0 0 180 180" aria-hidden="true">
+        <path d="M170 170C165 100 130 40 30 10c20 45 40 70 80 85-45-5-80-20-100-45 10 55 55 110 160 120z" fill="#84cc16" />
+      </svg>
+
       {/* 1. BARRA SUPERIOR DE ESTADO OFFLINE */}
       <div className="top-offline-strip">
         <span className="pulse-dot"></span>
         <span>MODO OFFLINE ACTIVO • GUÍA MÉDICA RURAL Y RUTAS FLUVIALES DE LORETO • FUNCIONA 100% SIN INTERNET</span>
       </div>
 
-      {/* 2. NAVBAR ESTILO OCEANKIND */}
-      <nav className="ocean-navbar">
-        <div className="brand-ocean-wrap" onClick={() => scrollToId('hero-section')}>
-          <div className="brand-wave-icon">🌿</div>
-          <div className="brand-ocean-text">
+      {/* 2. NAVBAR HERBORIA CON BOTÓN MODO SOL Y SAMU 106 */}
+      <nav className="herb-navbar">
+        <div className="brand-herb-wrap" onClick={() => scrollToId('hero-section')}>
+          <div className="brand-herb-icon">🌿</div>
+          <div className="brand-herb-text">
             <h1>Guía Verde de Salud</h1>
             <small>Salud Río Loreto</small>
           </div>
         </div>
 
-        <div className="nav-ocean-links">
-          <button className="nav-ocean-link" onClick={() => scrollToId('hero-section')}>Inicio</button>
-          <button className="nav-ocean-link" onClick={() => scrollToId('bundles-section')}>Primeros Auxilios</button>
-          <button className="nav-ocean-link" onClick={() => scrollToId('collection-section')}>Guías Rápidas</button>
-          <button className="nav-ocean-link" onClick={() => scrollToId('calc-section')}>Rutas Fluviales</button>
-          <button className="nav-ocean-link" onClick={() => scrollToId('botiquin-section')}>Botiquín Natural</button>
-          <button className="nav-ocean-link" onClick={() => scrollToId('comunidad-section')}>Comunidad</button>
+        <div className="nav-herb-links">
+          <button className="nav-herb-link" onClick={() => scrollToId('hero-section')}>Inicio</button>
+          <button className="nav-herb-link" onClick={() => scrollToId('collection-section')}>Guías Rápidas</button>
+          <button className="nav-herb-link" onClick={() => scrollToId('bundles-section')}>Primeros Auxilios</button>
+          <button className="nav-herb-link" onClick={() => scrollToId('calc-section')}>Rutas Fluviales</button>
+          <button className="nav-herb-link" onClick={() => scrollToId('botiquin-section')}>Botiquín Natural</button>
+          <button className="nav-herb-link" onClick={() => scrollToId('comunidad-section')}>Comunidad</button>
         </div>
 
-        <div className="nav-ocean-actions">
-          <button 
-            className="btn-coral-nav" 
+        <div className="nav-herb-actions">
+          <button
+            className="btn-sun-mode"
+            onClick={() => setModoSol(prev => !prev)}
+            title="Activar o desactivar Modo Sol (Alto Contraste para exteriores)"
+            aria-pressed={modoSol}
+          >
+            <span>{modoSol ? '🌙' : '☀️'}</span>
+            <span>{modoSol ? 'Modo Selva' : 'Modo Sol'}</span>
+          </button>
+
+          <button
+            className="btn-emergency-nav btn-emergency-high-contrast"
             onClick={() => alert('🚨 CANAL DE EMERGENCIA FLUVIAL LORETO:\n📞 Teléfono SAMU: 106 (Gratuito)\n📻 Radio HF: 5215 kHz\n🏥 Hospital de Apoyo Iquitos: (065) 26-4444\n🚤 Centro Salud Santa Clotilde: HF 5215 kHz')}
           >
             <span>🚨</span>
@@ -845,34 +883,27 @@ export default function App() {
         </div>
       </nav>
 
-      {/* 3. HERO SECTION (OCEANKIND AQUATIC IMMERSION) */}
-      <header id="hero-section" className="ocean-hero">
-        <div className="hero-text-side">
-          <div className="hero-ocean-badge">
-            <span>💧</span>
-            <span>SALUD RÍO LORETO • ACCESIBILIDAD RURAL OFFLINE</span>
-          </div>
+      {/* 3. HERO SECTION (MODELO HERBORIA DOME GLASS) */}
+      <header id="hero-section" className="herb-hero">
+        <div className="herb-hero-left">
+          <span className="herb-eyebrow">NATURALEZA • CIENCIA • MEDICINA RURAL</span>
 
           {/* TÍTULO BOTÁNICO EN HOJAS DE MONSTERA CON PLANTITAS (IMAGEN 3) */}
           <div className="hero-leaf-title-wrapper" aria-label="Salud en los Ríos de Loreto">
-            {/* Hoja Monstera Superior Izquierda */}
             <svg className="hero-leaf-ornament hero-leaf-ornament-tl" viewBox="0 0 90 90" aria-hidden="true">
               <path d="M18 76C12 52 18 22 44 10c4 10 2 18-6 24 12-4 22-12 30-24 10 18 8 44-8 58-14 12-30 14-42 8z" fill="#15803d" stroke="#043e14" strokeWidth="3.5" />
               <path d="M22 72C36 48 48 34 64 18" stroke="#bbf7d0" strokeWidth="2.8" strokeLinecap="round" fill="none" />
               <path d="M38 48c10-2 18-6 24-12" stroke="#86efac" strokeWidth="2" strokeLinecap="round" fill="none" />
             </svg>
-            {/* Hoja Monstera Superior Derecha */}
             <svg className="hero-leaf-ornament hero-leaf-ornament-tr" viewBox="0 0 90 90" aria-hidden="true">
               <path d="M80 10C52 12 24 30 14 62c14-5 24-14 28-26-5 14-12 24-24 30 8 10 22 14 38 9 20-7 28-30 24-65z" fill="#16a34a" stroke="#043e14" strokeWidth="3.5" />
               <path d="M75 15C52 34 36 50 20 65" stroke="#bbf7d0" strokeWidth="2.8" strokeLinecap="round" fill="none" />
               <path d="M48 38c8 2 16 1 24-4" stroke="#86efac" strokeWidth="2" strokeLinecap="round" fill="none" />
             </svg>
-            {/* Hoja Inferior Izquierda */}
             <svg className="hero-leaf-ornament hero-leaf-ornament-bl" viewBox="0 0 80 80" aria-hidden="true">
               <path d="M10 68C14 42 30 22 58 14c-4 12-12 20-22 26 12-2 22-8 28-18 6 16-2 36-18 44-14 7-26 6-36 2z" fill="#15803d" stroke="#043e14" strokeWidth="3.2" />
               <path d="M14 64C28 46 40 34 54 20" stroke="#86efac" strokeWidth="2.4" strokeLinecap="round" fill="none" />
             </svg>
-            {/* Hoja Inferior Derecha */}
             <svg className="hero-leaf-ornament hero-leaf-ornament-br" viewBox="0 0 90 90" aria-hidden="true">
               <path d="M76 74C48 76 22 60 12 32c14 4 24 12 28 22-4-12-12-22-22-28 10-10 26-12 42-4 16 9 22 28 16 52z" fill="#15803d" stroke="#043e14" strokeWidth="3.5" />
               <path d="M70 70C52 54 38 44 22 34" stroke="#bbf7d0" strokeWidth="2.6" strokeLinecap="round" fill="none" />
@@ -884,126 +915,172 @@ export default function App() {
             </h1>
           </div>
 
-          {/* SUBTÍTULO CON DISEÑO COMBINADO DE LAS PRIMERAS DOS LETRAS (IMAGEN 1 + IMAGEN 2) */}
           <BotanicalSubtitle as="h3" text="Protege la Vida en Cada Comunidad" size="lg" icon="🌿" />
 
-          <p className="hero-ocean-desc">
+          <p className="herb-hero-desc">
             Orientación médica inmediata ante mordeduras, fiebres y heridas, combinada con la sabiduría botánica de nuestras plantas amazónicas y cálculo exacto de navegación hacia la posta más cercana.
           </p>
 
-          <div className="hero-cta-group">
-            <button className="btn-coral-pill" onClick={() => scrollToId('bundles-section')}>
-              <span>🚨 Ver Primeros Auxilios Inmediatos</span>
+          <div className="herb-hero-cta-row">
+            <button className="btn-herb-lime" onClick={() => scrollToId('bundles-section')}>
+              <span>🚨 Ver Primeros Auxilios</span>
               <span>→</span>
             </button>
-            <button className="btn-outline-pill" onClick={() => scrollToId('calc-section')}>
+            <button className="btn-herb-glass" onClick={() => scrollToId('calc-section')}>
               <span>⏱️ Calcular Tiempos de Río</span>
             </button>
           </div>
 
-          <div className="hero-4badges-row">
-            <div className="hero-micro-badge">
-              <span className="icon">🌿</span>
-              <span className="label">100% Offline<br />Sin Internet</span>
-            </div>
-            <div className="hero-micro-badge">
-              <span className="icon">💊</span>
-              <span className="label">Botiquín Seguro<br />Plantas Nativas</span>
-            </div>
-            <div className="hero-micro-badge">
-              <span className="icon">⏱️</span>
-              <span className="label">Rutas de Río<br />Tiempos Reales</span>
-            </div>
-            <div className="hero-micro-badge">
-              <span className="icon">📡</span>
-              <span className="label">Radio HF 24/7<br />SAMU Loreto 106</span>
-            </div>
+          <div className="herb-scroll-cue" onClick={() => scrollToId('collection-section')} style={{ cursor: 'pointer' }}>
+            <span className="herb-scroll-mouse"></span>
+            <span>Desliza para explorar la Guía Verde</span>
           </div>
         </div>
 
-        {/* LADO DERECHO DEL HERO: IMAGEN 1 (RED FLUVIAL Y MEDICINA ANCESTRAL) */}
-        <div className="hero-visual-side">
-          <div className="hero-floating-card">
-            <div className="hero-floating-badge-top">Posta Conectada 24/7</div>
+        {/* Lado Derecho: Campana de Cristal Botánica (Hero Glass Dome Herboria) */}
+        <div className="herb-hero-dome-wrap">
+          <div className="herb-iridescent-arc" aria-hidden="true"></div>
+          <div className="herb-glass-dome">
+            <div className="herb-dome-badge">Posta Conectada 24/7</div>
             <img src="images/red-fluvial.jpg" alt="Red Fluvial y Medicina Ancestral de Loreto" />
-            
-            <div className="hero-floating-overlay">
+            <div className="herb-dome-overlay">
               <BotanicalSubtitle as="h3" text="Red Fluvial Santa Clotilde & Mazán" size="sm" icon="🏥" />
               <p>Monitoreo continuo de sueros antiofídicos y oxígeno medicinal en comunidades ribereñas del Río Napo y Nanay.</p>
-              
-              <div className="hero-floating-pills-row">
-                <span className="pill-stat-mini">💉 8 Dosis Suero</span>
-                <span className="pill-stat-mini">🫧 4 Balones O2</span>
-                <span className="pill-stat-mini">📻 5215 kHz HF</span>
+              <div className="herb-dome-pills">
+                <span className="herb-mini-pill">💉 8 Dosis Suero</span>
+                <span className="herb-mini-pill">🫧 4 Balones O2</span>
+                <span className="herb-mini-pill">📻 5215 kHz HF</span>
               </div>
             </div>
           </div>
         </div>
       </header>
 
-      {/* 4. DIVISOR DE OLA SUPERIOR (TRANSICIÓN A BLANCO / HIELO) */}
-      <div className="wave-divider" style={{ background: 'var(--ocean-darkest)' }}>
-        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-          <path d="M0,0 C150,90 350,-40 500,45 C650,130 900,10 1200,50 L1200,120 L0,120 Z" fill="#ffffff"></path>
-        </svg>
-      </div>
-
-      {/* 5. SECCIÓN DE ESTADÍSTICAS ("OUR IMPACT TOGETHER" STAT BAR) */}
-      <section className="stats-impact-section">
-        <div className="stats-impact-container">
-          <div className="impact-lead-box">
-            <BotanicalSubtitle as="h3" text="Nuestra Red de Salud Fluvial" size="sm" />
-            <p>Monitoreo en tiempo real de postas e insumos en Loreto</p>
+      {/* 4. BANDA CÁPSULA HORIZONTAL ("DISCOVER BY INTENTION" -> GUÍAS RÁPIDAS) */}
+      <section id="collection-section" className="herb-intention-section">
+        <div className="herb-intention-bar">
+          <div className="herb-intention-intro">
+            <BotanicalSubtitle as="h2" text="Guías Rápidas por Síntoma" size="sm" icon="🌿" />
+            <p>Toca cualquier tarjeta para abrir el protocolo médico con voz guiada sin conexión.</p>
+            <div className="herb-arrows-pair">
+              <button className="herb-round-nav-btn" onClick={() => scrollToId('bundles-section')} title="Ver Urgencias">←</button>
+              <button className="herb-round-nav-btn" onClick={() => scrollToId('botiquin-section')} title="Ver Botiquín">→</button>
+            </div>
           </div>
 
-          <div className="impact-stat-item">
-            <div className="stat-num-box">
-              <span className="stat-icon">🏥</span>
-              <span className="stat-big-number">4</span>
+          <div className="herb-intention-cards-row">
+            <div className="herb-intent-tile" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[0])}>
+              <div className="herb-intent-img-box"><img src="images/mordedura-serpiente.jpg" alt="Mordedura" /></div>
+              <BotanicalSubtitle as="h4" text="Mordedura Serpiente" size="xs" />
+              <span className="intent-sub">Jergón, shushupe y suero.</span>
             </div>
-            <small>Postas Conectadas en Santa Clotilde, Nauta y Nanay</small>
-          </div>
 
-          <div className="impact-stat-item">
-            <div className="stat-num-box">
-              <span className="stat-icon">💉</span>
-              <span className="stat-big-number">16+</span>
+            <div className="herb-intent-tile" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[1])}>
+              <div className="herb-intent-img-box"><img src="images/fiebre-dengue.jpg" alt="Fiebre" /></div>
+              <BotanicalSubtitle as="h4" text="Fiebre y Dengue" size="xs" />
+              <span className="intent-sub">Manejo térmico y alerta.</span>
             </div>
-            <small>Dosis de Suero Antiofídico Polivalente en red</small>
-          </div>
 
-          <div className="impact-stat-item">
-            <div className="stat-num-box">
-              <span className="stat-icon">🫧</span>
-              <span className="stat-big-number">8</span>
+            <div className="herb-intent-tile" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[2])}>
+              <div className="herb-intent-img-box"><img src="images/cortes-machete.jpg" alt="Cortes" /></div>
+              <BotanicalSubtitle as="h4" text="Cortes Machete" size="xs" />
+              <span className="intent-sub">Presión firme y vendaje.</span>
             </div>
-            <small>Balones de Oxígeno Medicinal para emergencias</small>
-          </div>
 
-          <div className="impact-stat-item">
-            <div className="stat-num-box">
-              <span className="stat-icon">📻</span>
-              <span className="stat-big-number">24/7</span>
+            <div className="herb-intent-tile" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[3])}>
+              <div className="herb-intent-img-box"><img src="images/diarrea-deshidratacion.jpg" alt="Diarrea" /></div>
+              <BotanicalSubtitle as="h4" text="Diarrea y Suero" size="xs" />
+              <span className="intent-sub">Rehidratación oral infantil.</span>
             </div>
-            <small>Canal Abierto de Radiofonía HF 5215 kHz y SAMU 106</small>
+
+            <div className="herb-intent-tile" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[4])}>
+              <div className="herb-intent-img-box"><img src="images/chuzo-raya.jpg" alt="Chuzo Raya" /></div>
+              <BotanicalSubtitle as="h4" text="Chuzo de Raya" size="xs" />
+              <span className="intent-sub">Agua caliente para alivio.</span>
+            </div>
+
+            <div className="herb-intent-tile" onClick={() => scrollToId('botiquin-section')}>
+              <div className="herb-intent-img-box"><img src="images/red-fluvial.jpg" alt="Botiquín Natural" /></div>
+              <BotanicalSubtitle as="h4" text="Botiquín Natural" size="xs" />
+              <span className="intent-sub">20 plantas amazónicas reales.</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 6. SECCIÓN "FEATURED BUNDLES" (PRIMEROS AUXILIOS INMEDIATOS) */}
-      <section id="bundles-section" className="section-featured-bundles">
-        <div className="bundles-header-row">
-          <div className="bundles-title-wrap">
-            <span className="coral-badge-tag">URGENCIAS FRECUENTES</span>
-            <BotanicalSubtitle as="h2" text="Primeros Auxilios Inmediatos" size="md" icon="🌿" />
+      {/* 5. BANDA "THE SCIENCE WITHIN" + TARJETAS DE PRIMEROS AUXILIOS INMEDIATOS */}
+      <section id="bundles-section" className="herb-science-section">
+        <div className="herb-science-showcase">
+          <div className="herb-sphere-telemetry">
+            <div className="herb-orb-frame">
+              <img src="images/mordedura-serpiente.jpg" alt="Protocolo Clínico Amazónico" />
+            </div>
+            <div className="herb-telemetry-card">
+              <div className="telemetry-top-row">
+                <span>Suero Antiofídico</span>
+                <span className="telemetry-pct">100% Vital</span>
+              </div>
+              <div className="telemetry-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div className="telemetry-kv-row">
+                <span>Oxígeno Medicinal</span>
+                <strong>8 Balones</strong>
+              </div>
+              <div className="telemetry-kv-row">
+                <span>Validación Clínica</span>
+                <strong>MINSA Loreto</strong>
+              </div>
+            </div>
           </div>
-          <p>
-            Protocolos paso a paso sobre qué hacer y qué NUNCA hacer mientras se organiza el traslado a la posta médica.
-          </p>
+
+          <div className="herb-science-center">
+            <span className="herb-eyebrow">LA CIENCIA EN LA SELVA • URGENCIAS FRECUENTES</span>
+            <BotanicalSubtitle as="h2" text="Primeros Auxilios Inmediatos" size="md" icon="🌿" />
+            <p>
+              Protocolos paso a paso sobre qué hacer y qué NUNCA hacer mientras se organiza el traslado fluvial a la posta médica más cercana.
+            </p>
+            <div>
+              <button className="btn-herb-lime" onClick={() => scrollToId('botiquin-section')}>
+                <span>Explorar Botiquín Natural</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="herb-4pillars-col">
+            <div className="herb-pillar-item">
+              <div className="herb-pillar-icon">🛡️</div>
+              <div>
+                <strong>Suero Antiofídico 24/7</strong>
+                <small>Stock verificado en postas de red</small>
+              </div>
+            </div>
+            <div className="herb-pillar-item">
+              <div className="herb-pillar-icon">💧</div>
+              <div>
+                <strong>Hidratación Oral Segura</strong>
+                <small>Suero casero ante dengue y diarrea</small>
+              </div>
+            </div>
+            <div className="herb-pillar-item">
+              <div className="herb-pillar-icon">🩹</div>
+              <div>
+                <strong>Control de Hemorragias</strong>
+                <small>Atención de cortes en chacra</small>
+              </div>
+            </div>
+            <div className="herb-pillar-item">
+              <div className="herb-pillar-icon">📡</div>
+              <div>
+                <strong>Radiofonía HF Activa</strong>
+                <small>Canal 5215 kHz y SAMU 106</small>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="bundles-3grid">
-          {/* Card 1: Mordedura de Serpiente (Imagen 2) */}
           <div className="bundle-card">
             <div className="bundle-card-img-wrap">
               <span className="bundle-pill-alert">URGENCIA CRÍTICA</span>
@@ -1012,25 +1089,19 @@ export default function App() {
             <div className="bundle-card-body">
               <BotanicalSubtitle as="h3" text="Mordedura de Serpiente" size="sm" />
               <div className="bundle-sub-tag">Jergón, Shushupe y Loromachaco</div>
-
               <ul className="bundle-checklist">
                 <li className="positive"><span className="bullet">✔</span> Inmovilizar con tablilla a nivel del corazón</li>
                 <li className="positive"><span className="bullet">✔</span> Lavar suavemente con agua y jabón neutro</li>
                 <li className="positive"><span className="bullet">✔</span> Retirar anillos, botas y ropa ajustada</li>
                 <li className="negative"><span className="bullet">✖</span> NUNCA hacer torniquetes ni tajear con machete</li>
               </ul>
-
               <div className="bundle-footer-strip">
                 <div className="bundle-time-badge">⏱️ Menos de 4 a 6 horas</div>
-                <button className="btn-bundle-view" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[0])}>
-                  <span>Ver Protocolo</span>
-                  <span>→</span>
-                </button>
+                <button className="herb-circle-arrow-btn" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[0])} title="Ver Protocolo">→</button>
               </div>
             </div>
           </div>
 
-          {/* Card 2: Fiebre Alta y Dengue (Imagen 3) */}
           <div className="bundle-card">
             <div className="bundle-card-img-wrap">
               <span className="bundle-pill-alert">ALERTA HEMORRÁGICA</span>
@@ -1039,25 +1110,19 @@ export default function App() {
             <div className="bundle-card-body">
               <BotanicalSubtitle as="h3" text="Fiebre Alta y Dengue" size="sm" />
               <div className="bundle-sub-tag">Zancudo Aedes y Época de Creciente</div>
-
               <ul className="bundle-checklist">
                 <li className="positive"><span className="bullet">✔</span> Paños húmedos a temperatura de río</li>
                 <li className="positive"><span className="bullet">✔</span> Hidratación continua con suero o agua de coco</li>
                 <li className="positive"><span className="bullet">✔</span> Para dolor y fiebre: ÚNICAMENTE Paracetamol</li>
                 <li className="negative"><span className="bullet">✖</span> NUNCA tomar Ibuprofeno, Aspirina ni Metamizol</li>
               </ul>
-
               <div className="bundle-footer-strip">
                 <div className="bundle-time-badge">⏱️ Atención en 24 horas</div>
-                <button className="btn-bundle-view" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[1])}>
-                  <span>Ver Protocolo</span>
-                  <span>→</span>
-                </button>
+                <button className="herb-circle-arrow-btn" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[1])} title="Ver Protocolo">→</button>
               </div>
             </div>
           </div>
 
-          {/* Card 3: Cortes por Machete (Imagen 4) */}
           <div className="bundle-card">
             <div className="bundle-card-img-wrap">
               <span className="bundle-pill-alert">PRIMEROS 10 MINUTOS</span>
@@ -1066,280 +1131,177 @@ export default function App() {
             <div className="bundle-card-body">
               <BotanicalSubtitle as="h3" text="Cortes por Machete" size="sm" />
               <div className="bundle-sub-tag">Trauma en Chacra y Hemorragias</div>
-
               <ul className="bundle-checklist">
                 <li className="positive"><span className="bullet">✔</span> Presión directa firme por 15 min sin soltar</li>
                 <li className="positive"><span className="bullet">✔</span> Elevar el miembro por encima del corazón</li>
                 <li className="positive"><span className="bullet">✔</span> Si empapa, poner otra tela encima</li>
                 <li className="negative"><span className="bullet">✖</span> NUNCA aplicar café, tabaco, cenizas ni tierra</li>
               </ul>
-
               <div className="bundle-footer-strip">
                 <div className="bundle-time-badge">⏱️ Contener en 10 min</div>
-                <button className="btn-bundle-view" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[2])}>
-                  <span>Ver Protocolo</span>
-                  <span>→</span>
-                </button>
+                <button className="herb-circle-arrow-btn" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[2])} title="Ver Protocolo">→</button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 7. DIVISOR DE OLA HACIA SECCIÓN OSCURA ("SHOP BY COLLECTION") */}
-      <div className="wave-divider" style={{ background: 'var(--ocean-light-bg)' }}>
-        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-          <path d="M0,0 C200,100 450,20 700,90 C950,160 1100,30 1200,60 L1200,120 L0,120 Z" fill="#02232c"></path>
-        </svg>
-      </div>
-
-      {/* 8. SECCIÓN "SHOP BY COLLECTION" (GUÍAS RÁPIDAS POR SÍNTOMA) */}
-      <section id="collection-section" className="section-shop-collection">
-        <div className="collection-header-row">
-          <div>
-            <BotanicalSubtitle as="h2" text="Guías Rápidas por Síntoma" size="md" icon="🌿" />
-            <p>Toca cualquier tarjeta para abrir el protocolo médico con voz guiada sin conexión.</p>
-          </div>
-        </div>
-
-        <div className="collection-cards-grid">
-          {/* Card 1: Serpiente (Foto 2) */}
-          <div className="collection-pill-card" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[0])}>
-            <div className="collection-card-img-thumb">
-              <img src="images/mordedura-serpiente.jpg" alt="Mordedura" />
-            </div>
-            <BotanicalSubtitle as="h4" text="Mordedura Serpiente" size="xs" />
-            <p>Jergón, shushupe y traslado con suero.</p>
-            <div className="collection-card-arrow-row">
-              <div className="collection-circle-arrow">→</div>
+      {/* 6. BANDA "FROM FERTILE LANDS" ARCO FLUVIAL + CALCULADORA + HOJA ORGÁNICA DE RED */}
+      <section id="calc-section" className="herb-sourcing-section">
+        <div className="herb-sourcing-grid">
+          <div className="herb-arched-photo">
+            <img src="images/red-fluvial.jpg" alt="Rutas Fluviales de Loreto" />
+            <div className="herb-arched-caption">
+              🚤 Navegación segura hacia postas de Napo, Nanay, Marañón e Itaya
             </div>
           </div>
 
-          {/* Card 2: Fiebre (Foto 3) */}
-          <div className="collection-pill-card" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[1])}>
-            <div className="collection-card-img-thumb">
-              <img src="images/fiebre-dengue.jpg" alt="Fiebre" />
-            </div>
-            <BotanicalSubtitle as="h4" text="Fiebre y Dengue" size="xs" />
-            <p>Manejo térmico y prevención hemorrágica.</p>
-            <div className="collection-card-arrow-row">
-              <div className="collection-circle-arrow">→</div>
-            </div>
-          </div>
+          <div className="herb-calc-panel">
+            <span className="herb-eyebrow">RUTAS Y TIEMPOS DE RÍO</span>
+            <BotanicalSubtitle as="h2" text="Una Ruta Segura en el Río Loreto" size="md" icon="🌿" />
+            <p>
+              Calcula las horas y minutos exactos de navegación según tu cuenca, embarcación y corriente para llegar a tiempo con suero y oxígeno.
+            </p>
 
-          {/* Card 3: Cortes (Foto 4) */}
-          <div className="collection-pill-card" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[2])}>
-            <div className="collection-card-img-thumb">
-              <img src="images/cortes-machete.jpg" alt="Cortes" />
-            </div>
-            <BotanicalSubtitle as="h4" text="Cortes Machete" size="xs" />
-            <p>Presión continua y vendaje en chacra.</p>
-            <div className="collection-card-arrow-row">
-              <div className="collection-circle-arrow">→</div>
-            </div>
-          </div>
-
-          {/* Card 4: Diarrea (Foto 5) */}
-          <div className="collection-pill-card" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[3])}>
-            <div className="collection-card-img-thumb">
-              <img src="images/diarrea-deshidratacion.jpg" alt="Diarrea" />
-            </div>
-            <BotanicalSubtitle as="h4" text="Diarrea y Suero" size="xs" />
-            <p>Fórmula de rehidratación oral infantil.</p>
-            <div className="collection-card-arrow-row">
-              <div className="collection-circle-arrow">→</div>
-            </div>
-          </div>
-
-          {/* Card 5: Chuzo (Foto 6) */}
-          <div className="collection-pill-card" onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[4])}>
-            <div className="collection-card-img-thumb">
-              <img src="images/chuzo-raya.jpg" alt="Chuzo Raya" />
-            </div>
-            <BotanicalSubtitle as="h4" text="Chuzo de Raya" size="xs" />
-            <p>Inmersión en agua caliente para alivio.</p>
-            <div className="collection-card-arrow-row">
-              <div className="collection-circle-arrow">→</div>
-            </div>
-          </div>
-
-          {/* Card 6: Botiquín Plantas (Foto 1) */}
-          <div className="collection-pill-card" onClick={() => scrollToId('botiquin-section')}>
-            <div className="collection-card-img-thumb">
-              <img src="images/red-fluvial.jpg" alt="Plantas Medicinales" />
-            </div>
-            <BotanicalSubtitle as="h4" text="Botiquín Natural" size="xs" />
-            <p>Sangre de grado, matico y uña de gato.</p>
-            <div className="collection-card-arrow-row">
-              <div className="collection-circle-arrow">→</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. SECCIÓN PANORÁMICA DE LA CALCULADORA FLUVIAL ("MORE THAN A PURCHASE" MODEL) */}
-      <section id="calc-section" className="section-panoramic-calc">
-        <div className="panoramic-header-box">
-          <BotanicalSubtitle as="h2" text="Una Ruta Segura en el Río Loreto" size="lg" icon="🌿" />
-          <p>
-            Calcula con precisión las horas y minutos de navegación según tu río, embarcación y corriente para llegar a tiempo a la posta con suero y oxígeno.
-          </p>
-        </div>
-
-        <div className="fluvial-calc-card">
-          {/* LADO IZQUIERDO: SELECTORES INTERACTIVOS */}
-          <div className="calc-controls-col">
-            <div className="calc-input-group">
-              <label htmlFor="selCuenca">1. Cuenca o Río de Origen:</label>
-              <select 
-                id="selCuenca" 
-                className="calc-select-ocean"
-                value={calcCuenca}
-                onChange={(e) => setCalcCuenca(e.target.value)}
-              >
-                {RUTAS_CUENCAS.map(r => (
-                  <option key={r.id} value={r.id}>
-                    {r.nombre} — {r.subtitulo} ({r.distanciaKm} km)
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="calc-input-group">
-              <label htmlFor="selBote">2. Tipo de Embarcación:</label>
-              <select 
-                id="selBote" 
-                className="calc-select-ocean"
-                value={calcVelocidad}
-                onChange={(e) => setCalcVelocidad(Number(e.target.value))}
-              >
-                <option value={12}>Peque-peque artesanal (12 km/h)</option>
-                <option value={24}>Bote con motor fuera de borda (24 km/h)</option>
-                <option value={45}>Deslizador rápido de emergencia (45 km/h)</option>
-              </select>
-            </div>
-
-            <div className="calc-input-group">
-              <label htmlFor="selCorriente">3. Sentido de la Corriente del Río:</label>
-              <select 
-                id="selCorriente" 
-                className="calc-select-ocean"
-                value={calcCorriente}
-                onChange={(e) => setCalcCorriente(Number(e.target.value))}
-              >
-                <option value={1.2}>Aguas abajo (Corriente a favor +20%)</option>
-                <option value={1.0}>Aguas tranquilas / Remanso normal</option>
-                <option value={0.75}>Aguas arriba (Contra corriente -25%)</option>
-              </select>
-            </div>
-          </div>
-
-          {/* LADO DERECHO: RESULTADOS Y DISPONIBILIDAD DE POSTA */}
-          <div className="calc-results-col">
-            <div className="calc-time-display">
-              <small>Tiempo Estimado de Viaje</small>
-              <div className="time-big">
-                {calculoNavegacion.horas > 0 && `${calculoNavegacion.horas} h `}
-                {calculoNavegacion.minutos} min
+            <div className="calc-inputs-stack">
+              <div className="calc-input-group">
+                <label htmlFor="selCuenca">1. Cuenca o Río de Origen:</label>
+                <select id="selCuenca" className="calc-select-herb" value={calcCuenca} onChange={(e) => setCalcCuenca(e.target.value)}>
+                  {RUTAS_CUENCAS.map(r => (
+                    <option key={r.id} value={r.id}>{r.nombre} — {r.subtitulo} ({r.distanciaKm} km)</option>
+                  ))}
+                </select>
               </div>
-              <p>
-                Destino: <strong>{rutaSeleccionada.posta}</strong> (~{calculoNavegacion.distancia} km a ~{calculoNavegacion.velReal} km/h)
-              </p>
-            </div>
 
-            <div className="supplies-tags-grid">
-              <div className="supply-tag-card">
-                <span>💉</span>
-                <span>{rutaSeleccionada.suero}</span>
+              <div className="calc-input-group">
+                <label htmlFor="selBote">2. Tipo de Embarcación:</label>
+                <select id="selBote" className="calc-select-herb" value={calcVelocidad} onChange={(e) => setCalcVelocidad(Number(e.target.value))}>
+                  <option value={12}>Peque-peque artesanal (12 km/h)</option>
+                  <option value={24}>Bote con motor fuera de borda (24 km/h)</option>
+                  <option value={45}>Deslizador rápido de emergencia (45 km/h)</option>
+                </select>
               </div>
-              <div className="supply-tag-card">
-                <span>🫧</span>
-                <span>{rutaSeleccionada.oxigeno}</span>
-              </div>
-              <div className="supply-tag-card">
-                <span>🦟</span>
-                <span>{rutaSeleccionada.pruebasDengue}</span>
-              </div>
-              <div className="supply-tag-card">
-                <span>📻</span>
-                <span>HF: {rutaSeleccionada.radio}</span>
+
+              <div className="calc-input-group">
+                <label htmlFor="selCorriente">3. Sentido de la Corriente del Río:</label>
+                <select id="selCorriente" className="calc-select-herb" value={calcCorriente} onChange={(e) => setCalcCorriente(Number(e.target.value))}>
+                  <option value={1.2}>Aguas abajo (Corriente a favor +20%)</option>
+                  <option value={1.0}>Aguas tranquilas / Remanso normal</option>
+                  <option value={0.75}>Aguas arriba (Contra corriente -25%)</option>
+                </select>
               </div>
             </div>
 
-            <button 
-              className="btn-emergency-action"
+            <div className="calc-result-banner">
+              <div>
+                <small style={{ fontWeight: 700, display: 'block' }}>Tiempo Estimado de Viaje</small>
+                <div className="calc-time-big">
+                  {calculoNavegacion.horas > 0 && `${calculoNavegacion.horas} h `}{calculoNavegacion.minutos} min
+                </div>
+              </div>
+              <div className="calc-dest-txt">
+                Destino: <strong>{rutaSeleccionada.posta}</strong><br />
+                ~{calculoNavegacion.distancia} km a ~{calculoNavegacion.velReal} km/h
+              </div>
+            </div>
+
+            <div className="supplies-mini-row">
+              <div className="supply-chip">💉 {rutaSeleccionada.suero}</div>
+              <div className="supply-chip">🫧 {rutaSeleccionada.oxigeno}</div>
+              <div className="supply-chip">🦟 {rutaSeleccionada.pruebasDengue}</div>
+              <div className="supply-chip">📻 HF: {rutaSeleccionada.radio}</div>
+            </div>
+
+            <button
+              className="btn-emergency-nav btn-emergency-high-contrast"
+              style={{ justifyContent: 'center', width: '100%', padding: '13px 20px' }}
               onClick={() => alert(`🚨 ALERTA FLUVIAL ACTIVADA:\nDestino: ${rutaSeleccionada.posta}\nFrecuencia Radio: ${rutaSeleccionada.radio}\nLlamada SAMU: 106\nDistancia de río: ${rutaSeleccionada.distanciaKm} km\nTiempo calculado: ${calculoNavegacion.horas}h ${calculoNavegacion.minutos}m`)}
             >
               <span>🚨 Activar Alerta Fluvial SAMU 106</span>
             </button>
           </div>
+
+          <div className="herb-leaf-pod">
+            <BotanicalSubtitle as="h3" text="Nuestra Red de Salud Fluvial" size="sm" />
+            <div className="herb-pod-row">
+              <div className="herb-pod-ico">🏥</div>
+              <div>
+                <strong>4 Postas Conectadas</strong>
+                <small>Santa Clotilde, Nauta y Nanay</small>
+              </div>
+            </div>
+            <div className="herb-pod-row">
+              <div className="herb-pod-ico">💉</div>
+              <div>
+                <strong>16+ Sueros Polivalentes</strong>
+                <small>Stock antiofídico permanente</small>
+              </div>
+            </div>
+            <div className="herb-pod-row">
+              <div className="herb-pod-ico">🫧</div>
+              <div>
+                <strong>8 Balones de Oxígeno</strong>
+                <small>Recarga fluvial garantizada</small>
+              </div>
+            </div>
+            <div className="herb-pod-row">
+              <div className="herb-pod-ico">📻</div>
+              <div>
+                <strong>Radio HF 24/7 • SAMU 106</strong>
+                <small>Enlace directo 5215 kHz</small>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 10. SECCIÓN BOTIQUÍN NATURAL AMAZÓNICO (CATÁLOGO COMPLETO DE 30 ESPECIES) */}
-      <section id="botiquin-section" className="section-botiquin-natural">
-        <div className="botiquin-header-row">
-          <BotanicalSubtitle as="h2" text="Botiquín Natural Amazónico" size="md" icon="🌿" />
+      {/* 7. BANDA BOTIQUÍN NATURAL AMAZÓNICO */}
+      <section id="botiquin-section" className="herb-botiquin-section">
+        <div className="herb-botiquin-header">
+          <div>
+            <span className="herb-eyebrow">ETNOBOTÁNICA DE LORETO • 20 FICHAS CON FOTOS REALES</span>
+            <BotanicalSubtitle as="h2" text="Botiquín Natural Amazónico" size="md" icon="🌿" />
+          </div>
           <p>
-            Catálogo etnobotánico verificado de Loreto: fichas prácticas de 20 remedios tradicionales, tabla de 10 especies adicionales, advertencias sanitarias y fuentes bibliográficas oficiales.
+            Catálogo etnobotánico verificado de Loreto: fichas prácticas de 20 remedios tradicionales con fotos reales, tabla de 10 especies adicionales, advertencias sanitarias y fuentes bibliográficas oficiales.
           </p>
         </div>
 
-        {/* Buscador y Pestañas de Categoría */}
-        <div className="botiquin-controls-wrap">
-          <div className="botiquin-search-bar">
-            <span className="botiquin-search-icon">🔍</span>
-            <input 
-              type="text" 
+        <div className="herb-controls-bar">
+          <div className="herb-search-box">
+            <span className="herb-search-ico">🔍</span>
+            <input
+              type="text"
               placeholder="Buscar planta, síntoma (ej. kion, tos, fiebre, estómago, uña de gato)..."
               value={botiquinBusqueda}
               onChange={(e) => setBotiquinBusqueda(e.target.value)}
             />
           </div>
 
-          <div className="botiquin-tabs-row">
-            <button 
-              className={`btn-botiquin-tab ${botiquinFiltro === 'todos' ? 'active' : ''}`}
-              onClick={() => setBotiquinFiltro('todos')}
-            >
-              🌿 Todas las Fichas (20)
+          <div className="herb-filter-tabs">
+            <button className={`btn-herb-tab ${botiquinFiltro === 'todos' ? 'active' : ''}`} onClick={() => setBotiquinFiltro('todos')}>
+              🌿 Todas (20)
             </button>
-            <button 
-              className={`btn-botiquin-tab ${botiquinFiltro === 'tos' ? 'active' : ''}`}
-              onClick={() => setBotiquinFiltro('tos')}
-            >
-              🫁 Tos, Gripe y Garganta (8)
+            <button className={`btn-herb-tab ${botiquinFiltro === 'tos' ? 'active' : ''}`} onClick={() => setBotiquinFiltro('tos')}>
+              🍵 Tos, Gripe y Garganta (8)
             </button>
-            <button 
-              className={`btn-botiquin-tab ${botiquinFiltro === 'estomago' ? 'active' : ''}`}
-              onClick={() => setBotiquinFiltro('estomago')}
-            >
-              🥣 Estómago y Digestión (5)
+            <button className={`btn-herb-tab ${botiquinFiltro === 'estomago' ? 'active' : ''}`} onClick={() => setBotiquinFiltro('estomago')}>
+              🌱 Estómago y Digestión (5)
             </button>
-            <button 
-              className={`btn-botiquin-tab ${botiquinFiltro === 'cortezas' ? 'active' : ''}`}
-              onClick={() => setBotiquinFiltro('cortezas')}
-            >
-              🌳 Cortezas y Frutos (7)
+            <button className={`btn-herb-tab ${botiquinFiltro === 'cortezas' ? 'active' : ''}`} onClick={() => setBotiquinFiltro('cortezas')}>
+              🪵 Cortezas y Frutos (7)
             </button>
-            <button 
-              className={`btn-botiquin-tab ${botiquinFiltro === 'tabla' ? 'active' : ''}`}
-              onClick={() => {
-                setBotiquinFiltro('tabla');
-                scrollToId('tabla-especies');
-              }}
-            >
-              📋 Tabla Especies 21-30 (10)
+            <button className={`btn-herb-tab ${botiquinFiltro === 'tabla' ? 'active' : ''}`} onClick={() => setBotiquinFiltro('tabla')}>
+              📋 Ver Tabla Loreto (10)
             </button>
           </div>
         </div>
 
-        {/* Fichas Botánicas (Primeros 20 elementos) */}
         {botiquinFiltro !== 'tabla' && (
           <div className="botiquin-cards-grid">
             {plantasFiltradas.map((p) => (
-              <div 
-                key={p.id} 
+              <div
+                key={p.id}
                 className="botanical-card"
                 onClick={() => setActiveModalItem({
                   titulo: p.nombre,
@@ -1361,14 +1323,14 @@ export default function App() {
               >
                 <div className="card-top-meta">
                   <span className="card-cat-badge">{p.categoriaNombre}</span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-dark-muted)', fontWeight: 700 }}>#{p.id}</span>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, opacity: 0.75 }}>#{p.id}</span>
                 </div>
 
                 <div className="botanical-card-header">
                   <div className="botanical-photo-orb">
-                    <img 
-                      src={p.imagen} 
-                      alt={p.nombre} 
+                    <img
+                      src={p.imagen}
+                      alt={p.nombre}
                       className="botanical-photo-thumb"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
@@ -1403,22 +1365,33 @@ export default function App() {
                   <strong>⚠️ Precaución:</strong> {p.precaucion}
                 </div>
 
-                <button 
-                  className="btn-card-listen"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    hablarTexto(`${p.nombre}. Uso tradicional: ${p.uso}. Preparación: ${p.preparacion}. Precaución importante: ${p.precaucion}`);
-                  }}
-                >
-                  <span>🔊</span>
-                  <span>Escuchar Ficha</span>
-                </button>
+                <div className="botanical-card-actions">
+                  <button
+                    className="btn-card-listen"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      hablarTexto(`${p.nombre}. Uso tradicional: ${p.uso}. Preparación: ${p.preparacion}. Precaución importante: ${p.precaucion}`);
+                    }}
+                  >
+                    <span>🔊</span>
+                    <span>Escuchar Ficha</span>
+                  </button>
+                  <button className="herb-circle-arrow-btn" aria-label={`Ver ficha de ${p.nombre}`}>›</button>
+                </div>
               </div>
             ))}
+
+            {plantasFiltradas.length === 0 && (
+              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px', borderRadius: '20px', border: '1px dashed var(--herb-lime)' }}>
+                <p style={{ marginBottom: '12px' }}>No se encontraron plantas medicinales con "{botiquinBusqueda}".</p>
+                <button className="btn-herb-lime" onClick={() => { setBotiquinBusqueda(''); setBotiquinFiltro('todos'); }}>
+                  Ver todo el catálogo
+                </button>
+              </div>
+            )}
           </div>
         )}
 
-        {/* Tabla de Especies Adicionales de Loreto (Elementos 21 al 30) */}
         <div id="tabla-especies" className="botiquin-table-wrapper">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
             <span style={{ fontSize: '1.4rem' }}>📋</span>
@@ -1440,7 +1413,7 @@ export default function App() {
               <tbody>
                 {ESPECIES_LORETO_TABLA.map((item, idx) => (
                   <tr key={idx}>
-                    <td style={{ fontWeight: 700, color: 'var(--ocean-deep)' }}>{item.nombre}</td>
+                    <td style={{ fontWeight: 800, color: 'var(--herb-lime-bright)' }}>{item.nombre}</td>
                     <td>{item.parte}</td>
                     <td>{item.uso}</td>
                   </tr>
@@ -1450,15 +1423,13 @@ export default function App() {
           </div>
         </div>
 
-        {/* Cuadro de Seguridad y Recomendaciones Importantes */}
         <div className="safety-guidelines-box">
-          <h3>
+          <h3 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span>🛡️</span>
             <BotanicalSubtitle as="span" text="Recomendaciones Importantes para la Guía Verde de Salud" size="sm" />
           </h3>
-
           <p>
-            En el contexto ribereño y rural de Loreto, es fundamental que la población y los promotores de salud diferencien con total claridad tres aspectos al utilizar medicina natural:
+            En el contexto ribereño y rural de Loreto, es fundamental diferenciar con total claridad tres aspectos al utilizar medicina natural:
           </p>
 
           <div className="safety-triad-grid">
@@ -1477,591 +1448,291 @@ export default function App() {
           </div>
 
           <ul className="safety-rules-list">
-            <li><strong>Para diarrea aguda:</strong> Priorizar siempre el suero de rehidratación oral (casero o en sobre). Las plantas astringentes no reemplazan los líquidos y electrolitos perdidos, especialmente en niños.</li>
-            <li><strong>Para fiebre alta:</strong> Evaluar inmediatamente la causa. En Loreto circulan dengue, malaria y leptospirosis. NUNCA administrar ibuprofeno ni aspirina por riesgo de hemorragia fatal.</li>
-            <li><strong>Para heridas y cortes:</strong> Lavar con agua hervida limpia y jabón. Si son profundas, infectadas o causadas por machete sucio, trasladar a la posta para sutura y vacuna antitetánica.</li>
-            <li><strong>Para mordeduras de serpientes o rayas:</strong> ¡ACUDIR URGENTEMENTE A LA POSTA MÉDICA! NUNCA aplicar plantas, barro ni torniquetes sobre la mordedura. El único tratamiento eficaz contra el veneno es el suero antiofídico del MINSA.</li>
+            <li><strong>Para diarrea aguda:</strong> Priorizar siempre el suero de rehidratación oral. Las plantas astringentes no reemplazan líquidos ni electrolitos.</li>
+            <li><strong>Para fiebre alta:</strong> En Loreto circulan dengue, malaria y leptospirosis. NUNCA administrar ibuprofeno ni aspirina por riesgo de hemorragia fatal.</li>
+            <li><strong>Para heridas y cortes:</strong> Lavar con agua hervida limpia y jabón. Si son profundas o por machete sucio, trasladar a la posta para sutura y vacuna antitetánica.</li>
+            <li><strong>Para mordeduras de serpientes o rayas:</strong> ¡ACUDIR URGENTEMENTE A LA POSTA MÉDICA! El único tratamiento eficaz contra el veneno es el suero antiofídico del MINSA.</li>
           </ul>
         </div>
 
-        {/* Fuentes Bibliográficas */}
         <div className="sources-bibliography-box">
-          <h4>
-            <span>📚</span>
-            <span>Fuentes Bibliográficas e Investigaciones Científicas</span>
-          </h4>
+          <h4>📚 Fuentes Bibliográficas e Investigaciones Científicas</h4>
           <ol className="sources-ol">
-            {FUENTES_BIBLIOGRAFICAS.map((f, i) => (
-              <li key={i}>{f}</li>
+            {FUENTES_BIBLIOGRAFICAS.map((fuente, idx) => (
+              <li key={idx}>{fuente}</li>
             ))}
           </ol>
-          <div style={{ marginTop: '18px', padding: '14px 18px', background: 'rgba(8, 97, 113, 0.08)', borderRadius: '12px', borderLeft: '4px solid var(--ocean-teal)', fontSize: '0.88rem', color: 'var(--ocean-deep)', lineHeight: 1.5 }}>
-            <strong>💡 Recomendación científica de la Guía Verde:</strong> En este catálogo cada remedio tradicional cuenta con ficha individualizada, ingredientes, preparación documentada, uso popular y advertencias clínicas para un uso ordenado, responsable y seguro, sin presentar los remedios caseros como sustitutos de la atención médica de urgencia.
-          </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          11. SECCIÓN COMUNITARIA: TESTIMONIOS, MOTIVACIÓN Y RECETARIO COLABORATIVO
-          ===================================================================== */}
-      <section id="comunidad-section" className="section-community-space">
+      {/* 8. BANDA COMUNITARIA: TESTIMONIOS + CÁPSULA MOTIVACIÓN + RECETARIO COLABORATIVO */}
+      <section id="comunidad-section" className="herb-community-section">
         <div className="community-header-wrap">
           <BotanicalSubtitle as="h2" text="Comunidad, Saberes y Aliento" size="md" icon="🌿" />
           <p>
-            Un espacio interactivo y colaborativo para compartir testimonios, encontrar palabras de aliento en momentos difíciles y registrar recetas botánicas familiares de nuestra Amazonía.
+            Espacio interactivo offline para compartir testimonios, recibir palabras de aliento en momentos difíciles y guardar recetas botánicas familiares.
           </p>
         </div>
 
-        {/* Pestañas de Navegación Comunitaria */}
         <div className="community-nav-tabs">
-          <button 
-            className={`btn-community-tab ${activeCommunityTab === 'todos' ? 'active' : ''}`}
-            onClick={() => setActiveCommunityTab('todos')}
-          >
-            <span>🌐</span>
-            <span>Ver Todo el Espacio</span>
+          <button className={`btn-community-tab ${activeCommunityTab === 'todos' ? 'active' : ''}`} onClick={() => setActiveCommunityTab('todos')}>
+            🌐 Ver Todo ({testimonios.length + frases.length + recetas.length})
           </button>
-          <button 
-            className={`btn-community-tab ${activeCommunityTab === 'testimonios' ? 'active' : ''}`}
-            onClick={() => setActiveCommunityTab('testimonios')}
-          >
-            <span>💬</span>
-            <span>Opiniones y Testimonios ({testimonios.length})</span>
+          <button className={`btn-community-tab ${activeCommunityTab === 'testimonios' ? 'active' : ''}`} onClick={() => setActiveCommunityTab('testimonios')}>
+            💬 Opiniones ({testimonios.length})
           </button>
-          <button 
-            className={`btn-community-tab ${activeCommunityTab === 'motivacion' ? 'active' : ''}`}
-            onClick={() => setActiveCommunityTab('motivacion')}
-          >
-            <span>✨</span>
-            <span>Rincón de la Motivación ({frases.length})</span>
+          <button className={`btn-community-tab ${activeCommunityTab === 'motivacion' ? 'active' : ''}`} onClick={() => setActiveCommunityTab('motivacion')}>
+            ✨ Motivación ({frases.length})
           </button>
-          <button 
-            className={`btn-community-tab ${activeCommunityTab === 'recetario' ? 'active' : ''}`}
-            onClick={() => setActiveCommunityTab('recetario')}
-          >
-            <span>🌿</span>
-            <span>Recetario Colaborativo ({recetas.length})</span>
+          <button className={`btn-community-tab ${activeCommunityTab === 'recetario' ? 'active' : ''}`} onClick={() => setActiveCommunityTab('recetario')}>
+            🌿 Recetario ({recetas.length})
           </button>
         </div>
 
-        {/* =====================================================================
-            COMPONENTE 1: TESTIMONIOS Y OPINIONES DE USUARIOS
-            ===================================================================== */}
         {(activeCommunityTab === 'todos' || activeCommunityTab === 'testimonios') && (
-          <div style={{ marginBottom: '65px' }}>
-            <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-              <BotanicalSubtitle as="h3" text="Opiniones y Testimonios de Nuestras Comunidades" size="sm" icon="💬" />
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-dark-muted)' }}>
-                Experiencias reales de pobladores, maestros y promotores que utilizan la Guía Verde en el río y en la chacra.
-              </p>
-            </div>
-
-            <div className="testimonials-layout-grid">
-              {/* Formulario de Testimonio */}
-              <div className="community-form-card">
-                <BotanicalSubtitle as="h3" text="Deja tu Opinión o Testimonio" size="xs" icon="✍️" />
-                <p>Tu mensaje ayudará y orientará a más familias de Loreto. Funciona sin conexión.</p>
-
-                <form onSubmit={handlePublicarTestimonio}>
-                  <div className="form-field-group">
-                    <label>Tu Nombre o Apodo:</label>
-                    <input 
-                      type="text" 
-                      className="form-field-input" 
-                      placeholder="Ej. Rosaura Huamán" 
-                      value={testimonioNombre} 
-                      onChange={(e) => setTestimonioNombre(e.target.value)} 
-                      required 
-                    />
-                  </div>
-
-                  <div className="form-field-group">
-                    <label>Comunidad o Cuenca (Opcional):</label>
-                    <input 
-                      type="text" 
-                      className="form-field-input" 
-                      placeholder="Ej. Mazán - Río Napo" 
-                      value={testimonioComunidad} 
-                      onChange={(e) => setTestimonioComunidad(e.target.value)} 
-                    />
-                  </div>
-
-                  <div className="form-field-group">
-                    <label>Tu Puntuación:</label>
-                    <div className="stars-rating-selector">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <button
-                          key={star}
-                          type="button"
-                          className={`star-btn ${star <= testimonioEstrellas ? 'active' : ''}`}
-                          onClick={() => setTestimonioEstrellas(star)}
-                          title={`${star} estrellas`}
-                        >
-                          ★
-                        </button>
-                      ))}
-                      <span className="star-rating-label">
-                        {testimonioEstrellas === 5 && '5/5 Excelente / Salva vidas'}
-                        {testimonioEstrellas === 4 && '4/5 Muy Bueno'}
-                        {testimonioEstrellas === 3 && '3/5 Bueno'}
-                        {testimonioEstrellas === 2 && '2/5 Regular'}
-                        {testimonioEstrellas === 1 && '1/5 Por mejorar'}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="form-field-group">
-                    <label>Mensaje o Experiencia:</label>
-                    <textarea 
-                      className="form-field-textarea" 
-                      placeholder="Cuéntanos cómo te ayudó la guía, qué remedio usaste o qué sugerencia tienes para la comunidad..." 
-                      value={testimonioMensaje} 
-                      onChange={(e) => setTestimonioMensaje(e.target.value)} 
-                      required 
-                    />
-                  </div>
-
-                  <button type="submit" className="btn-community-submit">
-                    <span>💬</span>
-                    <span>Publicar Mi Testimonio</span>
-                  </button>
-                  <small style={{ display: 'block', textAlign: 'center', marginTop: '10px', color: 'var(--ocean-teal)', fontSize: '0.75rem', fontWeight: 600 }}>
-                    🟢 Guardado seguro en tu celular (Modo Offline)
-                  </small>
-                </form>
+          <div style={{ marginBottom: '48px' }}>
+            <div className="herb-testimonials-row">
+              <div>
+                <BotanicalSubtitle as="h3" text="Opiniones y Testimonios de Nuestras Comunidades" size="sm" icon="💬" />
+                <p style={{ fontSize: '0.88rem', color: 'var(--herb-text-soft)', marginTop: '8px' }}>
+                  Experiencias reales de pobladores, maestros y promotores en el río y la chacra.
+                </p>
               </div>
 
-              {/* Lista de Testimonios Recibidos */}
-              <div className="testimonials-cards-column">
+              <div className="testimonials-cards-grid">
                 {testimonios.map((t) => (
                   <div key={t.id} className="testimonial-display-card">
                     <div className="testimonial-card-header">
-                      <div className="testimonial-user-info">
-                        <div className="testimonial-avatar">
-                          {t.nombre.charAt(0).toUpperCase()}
-                        </div>
-                        <div className="testimonial-meta">
-                          <h5>{t.nombre}</h5>
-                          <small>📍 {t.comunidad} • ⏱️ {t.fecha}</small>
-                        </div>
-                      </div>
-
-                      <div className="testimonial-stars-display" aria-label={`${t.estrellas} estrellas`}>
-                        {'★'.repeat(t.estrellas)}{'☆'.repeat(5 - t.estrellas)}
+                      <div className="testimonial-avatar">{t.nombre.charAt(0).toUpperCase()}</div>
+                      <div className="testimonial-meta">
+                        <h5>{t.nombre}</h5>
+                        <small>📍 {t.comunidad} • {t.fecha}</small>
                       </div>
                     </div>
-
-                    <p className="testimonial-card-text">
-                      "{t.mensaje}"
-                    </p>
-
-                    <div className="testimonial-verified-badge">
-                      <span>✓</span>
-                      <span>Testimonio Comunitario Verificado</span>
-                    </div>
+                    <div className="testimonial-stars-display">{'★'.repeat(t.estrellas)}{'☆'.repeat(5 - t.estrellas)}</div>
+                    <p className="testimonial-card-text">“{t.mensaje}”</p>
+                    <div className="testimonial-verified-badge">✓ Testimonio Comunitario Verificado</div>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
-        )}
 
-        {/* =====================================================================
-            COMPONENTE 2: EL RINCÓN DE LA MOTIVACIÓN (FRASES DE ALIENTO)
-            ===================================================================== */}
-        {(activeCommunityTab === 'todos' || activeCommunityTab === 'motivacion') && (
-          <div style={{ marginBottom: '65px' }}>
-            <div className="motivation-corner-box">
-              <div className="motivation-content-wrap">
-                <span className="motivation-pill-tag">
-                  ✨ EL RINCÓN DE LA MOTIVACIÓN Y ESPERANZA
-                </span>
-
-                <div className="motivation-quote-text">
-                  “{frases[fraseActualIdx]?.frase || 'La salud y la calma florecen cuando cuidamos con amor de nuestra gente.'}”
-                </div>
-
-                <span className="motivation-author-tag">
-                  — {frases[fraseActualIdx]?.autor || 'Sabiduría Amazónica'}
-                </span>
-
-                <div style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.7)', marginBottom: '20px' }}>
-                  Inspiración {fraseActualIdx + 1} de {frases.length} compartidas por la comunidad
-                </div>
-
-                <div className="motivation-actions-row">
-                  <button className="btn-motivation-next" onClick={handleSiguienteFrase}>
-                    <span>✨</span>
-                    <span>Otra Frase de Aliento</span>
-                  </button>
-
-                  <button 
-                    className="btn-motivation-add"
-                    onClick={() => {
-                      const f = frases[fraseActualIdx];
-                      if (f) hablarTexto(`${f.frase}. ${f.autor}`);
-                    }}
-                  >
-                    <span>🔊</span>
-                    <span>Escuchar en Voz Alta</span>
-                  </button>
-
-                  <button 
-                    className="btn-motivation-add"
-                    onClick={() => setMostrarFormFrase(!mostrarFormFrase)}
-                  >
-                    <span>✍️</span>
-                    <span>{mostrarFormFrase ? 'Cerrar Formulario' : 'Aportar una Frase'}</span>
-                  </button>
-                </div>
-
-                {/* Formulario Expandible para Aportar Frase */}
-                {mostrarFormFrase && (
-                  <div className="motivation-form-expand">
-                    <h4 style={{ color: '#ffffff', fontSize: '1.1rem', marginBottom: '8px' }}>
-                      🌱 Comparte una palabra de fortaleza para quien está enfermo o preocupado
-                    </h4>
-                    <form onSubmit={handlePublicarFrase}>
-                      <div className="form-field-group">
-                        <label style={{ color: '#ffffff' }}>Tu Frase Motivacional:</label>
-                        <textarea 
-                          className="form-field-textarea"
-                          rows="3"
-                          placeholder="Escribe un mensaje de ánimo, fe o serenidad para las familias de la ribera..."
-                          value={fraseTexto}
-                          onChange={(e) => setFraseTexto(e.target.value)}
-                          required
-                        />
-                      </div>
-                      <div className="form-field-group">
-                        <label style={{ color: '#ffffff' }}>Tu Nombre o Dedicatoria (Opcional):</label>
-                        <input 
-                          type="text"
-                          className="form-field-input"
-                          placeholder="Ej. Un vecino de Bellavista Nanay"
-                          value={fraseAutor}
-                          onChange={(e) => setFraseAutor(e.target.value)}
-                        />
-                      </div>
-                      <button type="submit" className="btn-community-submit" style={{ background: '#14b8a6' }}>
-                        <span>✨</span>
-                        <span>Publicar Frase en el Rincón</span>
-                      </button>
-                    </form>
+            <div className="community-form-card">
+              <BotanicalSubtitle as="h3" text="Deja tu Opinión o Testimonio" size="xs" icon="✍️" />
+              <p>Tu mensaje ayudará y orientará a más familias de Loreto. Funciona sin conexión.</p>
+              <form onSubmit={handlePublicarTestimonio}>
+                <div className="recipe-fields-grid">
+                  <div className="form-field-group">
+                    <label>Tu Nombre o Apodo:</label>
+                    <input type="text" className="form-field-input" placeholder="Ej. Rosaura Huamán" value={testimonioNombre} onChange={(e) => setTestimonioNombre(e.target.value)} required />
                   </div>
-                )}
-              </div>
+                  <div className="form-field-group">
+                    <label>Comunidad o Cuenca (Opcional):</label>
+                    <input type="text" className="form-field-input" placeholder="Ej. Mazán - Río Napo" value={testimonioComunidad} onChange={(e) => setTestimonioComunidad(e.target.value)} />
+                  </div>
+                </div>
+                <div className="form-field-group">
+                  <label>Tu Puntuación:</label>
+                  <div className="stars-rating-selector">
+                    {[1, 2, 3, 4, 5].map(num => (
+                      <button key={num} type="button" className={`star-btn ${testimonioEstrellas >= num ? 'active' : ''}`} onClick={() => setTestimonioEstrellas(num)}>★</button>
+                    ))}
+                    <span className="star-rating-label">{testimonioEstrellas}/5 Excelente</span>
+                  </div>
+                </div>
+                <div className="form-field-group">
+                  <label>Mensaje o Experiencia:</label>
+                  <textarea className="form-field-textarea" placeholder="Cuéntanos cómo te ayudó la guía..." value={testimonioMensaje} onChange={(e) => setTestimonioMensaje(e.target.value)} required />
+                </div>
+                <button type="submit" className="btn-herb-lime">💬 Publicar Mi Testimonio →</button>
+              </form>
             </div>
           </div>
         )}
 
-        {/* =====================================================================
-            COMPONENTE 3: RECETARIO COLABORATIVO DE MEDICINA NATURAL
-            ===================================================================== */}
+        {(activeCommunityTab === 'todos' || activeCommunityTab === 'motivacion') && (
+          <div className="herb-motivation-capsule">
+            <span className="motivation-pill-tag">✨ EL RINCÓN DE LA MOTIVACIÓN Y ESPERANZA</span>
+            <div className="motivation-quote-text">
+              “{frases[fraseActualIdx]?.frase || 'La salud y la calma florecen cuando cuidamos con amor de nuestra gente.'}”
+            </div>
+            <span className="motivation-author-tag">— {frases[fraseActualIdx]?.autor || 'Sabiduría Amazónica'}</span>
+            <div className="motivation-actions-row">
+              <button className="btn-herb-lime" onClick={handleSiguienteFrase}>✨ Otra Frase de Aliento →</button>
+              <button className="btn-herb-glass" onClick={() => { const f = frases[fraseActualIdx]; if (f) hablarTexto(`${f.frase}. ${f.autor}`); }}>
+                🔊 Escuchar en Voz Alta
+              </button>
+              <button className="btn-herb-glass" onClick={() => setMostrarFormFrase(!mostrarFormFrase)}>
+                ✍️ {mostrarFormFrase ? 'Cerrar' : 'Aportar una Frase'}
+              </button>
+            </div>
+
+            {mostrarFormFrase && (
+              <div className="motivation-form-expand">
+                <form onSubmit={handlePublicarFrase}>
+                  <div className="form-field-group">
+                    <label>Tu Frase Motivacional:</label>
+                    <textarea className="form-field-textarea" rows="3" placeholder="Escribe un mensaje de ánimo para las familias..." value={fraseTexto} onChange={(e) => setFraseTexto(e.target.value)} required />
+                  </div>
+                  <div className="form-field-group">
+                    <label>Tu Nombre o Dedicatoria (Opcional):</label>
+                    <input type="text" className="form-field-input" placeholder="Ej. Un vecino de Bellavista Nanay" value={fraseAutor} onChange={(e) => setFraseAutor(e.target.value)} />
+                  </div>
+                  <button type="submit" className="btn-herb-lime" style={{ width: '100%', justifyContent: 'center' }}>✨ Publicar Frase</button>
+                </form>
+              </div>
+            )}
+          </div>
+        )}
+
         {(activeCommunityTab === 'todos' || activeCommunityTab === 'recetario') && (
-          <div className="recetario-wrapper">
+          <div>
             <div className="recetario-top-actions">
               <div>
                 <BotanicalSubtitle as="h3" text="Recetario Colaborativo de Saberes Tradicionales" size="sm" icon="🌿" />
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-dark-muted)' }}>
-                  Aportes ordenados de vecinos y sabios de las cuencas con ingredientes exactos, preparación y advertencias responsables.
-                </p>
+                <p style={{ fontSize: '0.88rem', color: 'var(--herb-text-soft)' }}>Aportes de familias de Loreto con ingredientes exactos y precauciones responsables.</p>
               </div>
-
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-                <input 
-                  type="text" 
-                  className="form-field-input"
-                  style={{ width: '260px', padding: '10px 14px' }}
-                  placeholder="🔍 Buscar receta o planta..."
-                  value={busquedaReceta}
-                  onChange={(e) => setBusquedaReceta(e.target.value)}
-                />
-                <button 
-                  className="btn-toggle-recipe-form"
-                  onClick={() => setMostrarFormReceta(!mostrarFormReceta)}
-                >
-                  <span>{mostrarFormReceta ? '✕ Cerrar Formulario' : '➕ Compartir Nueva Receta'}</span>
+                <input type="text" className="form-field-input" style={{ width: '240px' }} placeholder="🔍 Buscar receta o planta..." value={busquedaReceta} onChange={(e) => setBusquedaReceta(e.target.value)} />
+                <button className="btn-herb-lime" onClick={() => setMostrarFormReceta(!mostrarFormReceta)}>
+                  {mostrarFormReceta ? '✕ Cerrar Formulario' : '➕ Compartir Receta'}
                 </button>
               </div>
             </div>
 
-            {/* Formulario Estructurado y Detallado */}
             {mostrarFormReceta && (
               <div className="recipe-form-container">
                 <BotanicalSubtitle as="h3" text="Nueva Ficha Botánica Comunitaria" size="xs" icon="🌱" />
-                <p>
-                  Por favor detalla cantidades e indicaciones claras para que cualquier familia pueda preparar el remedio con seguridad.
-                </p>
-
+                <p>Detalla cantidades e indicaciones claras para un uso familiar seguro.</p>
                 <form onSubmit={handlePublicarReceta}>
                   <div className="recipe-fields-grid">
                     <div className="form-field-group">
-                      <label>1. Nombre de la Planta, Fruto o Remedio:</label>
-                      <input 
-                        type="text" 
-                        className="form-field-input" 
-                        placeholder="Ej. Té de Hojas de Guayaba y Cogollos de Matico" 
-                        value={recetaNombre} 
-                        onChange={(e) => setRecetaNombre(e.target.value)} 
-                        required 
-                      />
+                      <label>1. Nombre de la Planta o Remedio:</label>
+                      <input type="text" className="form-field-input" placeholder="Ej. Té de Hojas de Guayaba" value={recetaNombre} onChange={(e) => setRecetaNombre(e.target.value)} required />
                     </div>
-
                     <div className="form-field-group">
-                      <label>Tu Nombre o Comunidad (Autor):</label>
-                      <input 
-                        type="text" 
-                        className="form-field-input" 
-                        placeholder="Ej. Familia Murayari - Santa María del Ojeal" 
-                        value={recetaAutor} 
-                        onChange={(e) => setRecetaAutor(e.target.value)} 
-                      />
+                      <label>Tu Nombre o Comunidad:</label>
+                      <input type="text" className="form-field-input" placeholder="Ej. Familia Murayari" value={recetaAutor} onChange={(e) => setRecetaAutor(e.target.value)} />
                     </div>
-
                     <div className="form-field-group recipe-field-full">
-                      <label>2. Ingredientes Necesarios (con cantidades exactas):</label>
-                      <textarea 
-                        className="form-field-textarea" 
-                        rows="2"
-                        placeholder="Ej. 6 hojas tiernas de guayabo de huerto, 1 litro de agua hervida, 1 cucharada de miel de abeja." 
-                        value={recetaIngredientes} 
-                        onChange={(e) => setRecetaIngredientes(e.target.value)} 
-                        required 
-                      />
+                      <label>2. Ingredientes Necesarios (con cantidades):</label>
+                      <textarea className="form-field-textarea" rows="2" placeholder="Ej. 6 hojas tiernas de guayabo, 1 litro de agua hervida..." value={recetaIngredientes} onChange={(e) => setRecetaIngredientes(e.target.value)} required />
                     </div>
-
                     <div className="form-field-group recipe-field-full">
                       <label>3. Preparación Paso a Paso:</label>
-                      <textarea 
-                        className="form-field-textarea" 
-                        rows="3"
-                        placeholder="Ej. 1. Lavar las hojas con agua hervida. 2. Hervir 5 minutos en olla tapada. 3. Dejar entibiar y colar con paño limpio." 
-                        value={recetaPreparacion} 
-                        onChange={(e) => setRecetaPreparacion(e.target.value)} 
-                        required 
-                      />
+                      <textarea className="form-field-textarea" rows="3" placeholder="1. Lavar las hojas. 2. Hervir 5 minutos..." value={recetaPreparacion} onChange={(e) => setRecetaPreparacion(e.target.value)} required />
                     </div>
-
                     <div className="form-field-group">
-                      <label>4. Posología (Frecuencia y Dosis):</label>
-                      <input 
-                        type="text" 
-                        className="form-field-input" 
-                        placeholder="Ej. Tomar 1/2 taza tibia 2 veces al día tras alimentos" 
-                        value={recetaPosologia} 
-                        onChange={(e) => setRecetaPosologia(e.target.value)} 
-                        required 
-                      />
+                      <label>4. Posología / Frecuencia:</label>
+                      <input type="text" className="form-field-input" placeholder="Ej. 1/2 taza tibia 2 veces al día" value={recetaPosologia} onChange={(e) => setRecetaPosologia(e.target.value)} />
                     </div>
-
                     <div className="form-field-group">
-                      <label>6. Recomendaciones de Dieta o Estilo de Vida:</label>
-                      <input 
-                        type="text" 
-                        className="form-field-input" 
-                        placeholder="Ej. Beber suero de agua de coco verde, guardar reposo y evitar grasas" 
-                        value={recetaDieta} 
-                        onChange={(e) => setRecetaDieta(e.target.value)} 
-                      />
+                      <label>5. Dieta o Estilo de Vida:</label>
+                      <input type="text" className="form-field-input" placeholder="Ej. Guardar reposo y tomar agua limpia" value={recetaDieta} onChange={(e) => setRecetaDieta(e.target.value)} />
                     </div>
-
                     <div className="form-field-group recipe-field-full">
-                      <label style={{ color: '#b91c1c' }}>5. Precauciones Importantes, Contraindicaciones y Alertas:</label>
-                      <textarea 
-                        className="form-field-textarea" 
-                        rows="2"
-                        style={{ borderColor: '#fca5a5', background: '#fff5f5' }}
-                        placeholder="Ej. ¡ADVERTENCIA! No administrar en diarreas con sangre ni a mujeres gestantes. Si los síntomas persisten más de 24 horas acudir a la posta." 
-                        value={recetaPrecauciones} 
-                        onChange={(e) => setRecetaPrecauciones(e.target.value)} 
-                        required 
-                      />
+                      <label>6. Precauciones e Incompatibilidades:</label>
+                      <textarea className="form-field-textarea" rows="2" placeholder="Ej. No dar a menores de 1 año..." value={recetaPrecauciones} onChange={(e) => setRecetaPrecauciones(e.target.value)} />
                     </div>
                   </div>
-
-                  <button type="submit" className="btn-community-submit" style={{ background: '#059669', marginTop: '16px' }}>
-                    <span>🌿</span>
-                    <span>Guardar y Publicar en el Recetario Comunitario</span>
-                  </button>
-                  <small style={{ display: 'block', textAlign: 'center', marginTop: '10px', color: 'var(--ocean-teal)', fontSize: '0.78rem' }}>
-                    🟢 Guardado localmente en tu dispositivo. Funciona sin internet en cualquier cuenca.
-                  </small>
+                  <button type="submit" className="btn-herb-lime">🌱 Guardar Ficha Botánica →</button>
                 </form>
               </div>
             )}
 
-            {/* Grilla de Fichas Botánicas Colaborativas */}
             <div className="recipes-cards-grid">
-              {recetasFiltradas.length === 0 ? (
-                <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px', background: '#ffffff', borderRadius: '18px', border: '1px dashed #b0d4de' }}>
-                  <p style={{ color: 'var(--text-dark-muted)', fontSize: '1rem' }}>No se encontraron recetas con el término "{busquedaReceta}".</p>
-                  <button className="btn-community-tab active" style={{ margin: '12px auto 0 auto' }} onClick={() => setBusquedaReceta('')}>
-                    Ver todas las recetas
+              {recetasFiltradas.map((r) => (
+                <div key={r.id} className="recipe-botanical-card">
+                  <div className="recipe-card-header">
+                    <div className="recipe-icon-orb">{r.icono || '🌿'}</div>
+                    <div className="recipe-header-title-box">
+                      <h4>{r.nombre}</h4>
+                      <div className="recipe-community-badge">🌱 Ficha Botánica • Por: {r.autor}</div>
+                    </div>
+                  </div>
+                  <div className="recipe-detail-block"><strong>🥣 Ingredientes:</strong> {r.ingredientes}</div>
+                  <div className="recipe-detail-block"><strong>⚗️ Preparación:</strong> {r.preparacion}</div>
+                  <div className="recipe-detail-block"><strong>⏱️ Posología:</strong> {r.posologia}</div>
+                  <div className="recipe-diet-box"><strong>🥗 Dieta y Cuidado:</strong> {r.dieta}</div>
+                  <div className="recipe-alert-warning"><strong>⚠️ Precauciones:</strong> {r.precauciones}</div>
+                  <button className="btn-card-listen" onClick={() => hablarTexto(`${r.nombre}. Ingredientes: ${r.ingredientes}. Preparación: ${r.preparacion}. Precauciones: ${r.precauciones}`)}>
+                    🔊 Escuchar Receta en Voz Alta
                   </button>
                 </div>
-              ) : (
-                recetasFiltradas.map((r) => (
-                  <div key={r.id} className="recipe-botanical-card">
-                    <div className="recipe-card-header">
-                      <div className="recipe-icon-orb">{r.icono || '🌿'}</div>
-                      <div className="recipe-header-title-box">
-                        <h4>{r.nombre}</h4>
-                        <div className="recipe-community-badge">
-                          <span>🌱</span>
-                          <span>Ficha Botánica Comunitaria</span>
-                        </div>
-                        <small style={{ display: 'block', marginTop: '3px', color: 'var(--text-dark-muted)', fontSize: '0.78rem' }}>
-                          Aportado por: {r.autor}
-                        </small>
-                      </div>
-                    </div>
-
-                    <div className="recipe-card-content">
-                      <div className="recipe-section-row">
-                        <strong><span>🥗</span> Ingredientes necesarios:</strong>
-                        <span>{r.ingredientes}</span>
-                      </div>
-
-                      <div className="recipe-section-row">
-                        <strong><span>🥣</span> Preparación paso a paso:</strong>
-                        <span style={{ whiteSpace: 'pre-line' }}>{r.preparacion}</span>
-                      </div>
-
-                      <div className="recipe-card-posology">
-                        <strong>⏰ Posología recomendada:</strong>
-                        <div>{r.posologia}</div>
-                      </div>
-
-                      <div className="recipe-card-alert">
-                        <strong>⚠️ Precauciones y Advertencias:</strong>
-                        <div>{r.precauciones}</div>
-                      </div>
-
-                      {r.dieta && (
-                        <div className="recipe-card-diet">
-                          <strong>🍎 Dieta y Cuidados Complementarios:</strong>
-                          <div>{r.dieta}</div>
-                        </div>
-                      )}
-                    </div>
-
-                    <button 
-                      className="btn-card-listen"
-                      onClick={() => hablarTexto(`Receta de ${r.nombre}. Ingredientes: ${r.ingredientes}. Preparación: ${r.preparacion}. Posología: ${r.posologia}. Precauciones: ${r.precauciones}`)}
-                    >
-                      <span>🔊</span>
-                      <span>Escuchar Receta en Voz Alta</span>
-                    </button>
-                  </div>
-                ))
-              )}
+              ))}
             </div>
           </div>
         )}
       </section>
 
-      {/* 11. BARRA DE 4 VALORES (OCEANKIND BOTTOM BADGES BAR) */}
-      <section className="ocean-bottom-badges-bar">
-        <div className="bottom-badges-container">
-          <div className="bottom-value-badge">
-            <span className="badge-icon">🌿</span>
-            <div className="badge-text">
-              <h5>100% Autónomo y Offline</h5>
-              <small>No requiere conexión en el río</small>
-            </div>
-          </div>
-
-          <div className="bottom-value-badge">
-            <span className="badge-icon">🩺</span>
-            <div className="badge-text">
-              <h5>Protocolos Médicos Validados</h5>
-              <small>Basados en directivas oficiales MINSA</small>
-            </div>
-          </div>
-
-          <div className="bottom-value-badge">
-            <span className="badge-icon">🛶</span>
-            <div className="badge-text">
-              <h5>Tiempos Reales de Navegación</h5>
-              <small>Cuencas de Napo, Nanay, Marañón e Itaya</small>
-            </div>
-          </div>
-
-          <div className="bottom-value-badge">
-            <span className="badge-icon">📡</span>
-            <div className="badge-text">
-              <h5>Red Fluvial de Auxilio 24/7</h5>
-              <small>Enlace SAMU 106 y Radio HF 5215 kHz</small>
-            </div>
-          </div>
+      {/* 9. FRANJA DE 5 GARANTÍAS (HERBORIA TRUST STRIP) */}
+      <section className="herb-trust-strip">
+        <div className="herb-trust-grid">
+          <div className="herb-trust-item"><span className="t-ico">📡</span><span>100% Offline Sin Internet</span></div>
+          <div className="herb-trust-item"><span className="t-ico">🌿</span><span>20 Plantas Verificadas</span></div>
+          <div className="herb-trust-item"><span className="t-ico">⏱️</span><span>Rutas Fluviales Exactas</span></div>
+          <div className="herb-trust-item"><span className="t-ico">🩺</span><span>Protocolos MINSA</span></div>
+          <div className="herb-trust-item"><span className="t-ico">☀️</span><span>Modo Sol Alto Contraste</span></div>
         </div>
       </section>
 
-      {/* 12. FOOTER OSCURO ESTILO OCEANKIND */}
-      <footer className="ocean-footer">
-        <div className="footer-main-grid">
-          <div className="footer-col">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-              <span style={{ fontSize: '1.6rem' }}>🌿</span>
-              <h4 style={{ color: '#ffffff', fontSize: '1.3rem', fontWeight: 800 }}>Guía Verde de Salud</h4>
+      {/* 10. FOOTER HERBORIA */}
+      <footer className="herb-footer">
+        <div className="herb-footer-grid">
+          <div className="herb-footer-col">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+              <span style={{ fontSize: '1.5rem' }}>🌿</span>
+              <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: '#ffffff' }}>Guía Verde de Salud</h4>
             </div>
-            <p style={{ fontSize: '0.88rem', lineHeight: 1.5 }}>
-              Salud Río Loreto: Plataforma de asistencia médica rural, sabiduría botánica tradicional y tiempos de auxilio fluvial para comunidades de la Amazonía peruana.
+            <p style={{ fontSize: '0.84rem', color: 'var(--herb-text-muted)', lineHeight: 1.55 }}>
+              Plataforma de asistencia médica rural, botiquín amazónico con fotos reales y tiempos fluviales para comunidades de Loreto.
             </p>
           </div>
 
-          <div className="footer-col">
-            <h5>Navegación Rápida</h5>
+          <div className="herb-footer-col">
+            <h5>Navegación</h5>
             <ul>
-              <li onClick={() => scrollToId('hero-section')}>Inicio</li>
-              <li onClick={() => scrollToId('bundles-section')}>Primeros Auxilios</li>
-              <li onClick={() => scrollToId('collection-section')}>Guías Rápidas</li>
-              <li onClick={() => scrollToId('calc-section')}>Calculadora Fluvial</li>
-              <li onClick={() => scrollToId('botiquin-section')}>Botiquín Natural</li>
-              <li onClick={() => scrollToId('comunidad-section')}>Comunidad y Recetario</li>
+              <li style={{ cursor: 'pointer' }} onClick={() => scrollToId('hero-section')}>Inicio</li>
+              <li style={{ cursor: 'pointer' }} onClick={() => scrollToId('bundles-section')}>Primeros Auxilios</li>
+              <li style={{ cursor: 'pointer' }} onClick={() => scrollToId('calc-section')}>Calculadora Fluvial</li>
+              <li style={{ cursor: 'pointer' }} onClick={() => scrollToId('botiquin-section')}>Botiquín Natural</li>
+              <li style={{ cursor: 'pointer' }} onClick={() => scrollToId('comunidad-section')}>Comunidad y Recetario</li>
             </ul>
           </div>
 
-          <div className="footer-col">
+          <div className="herb-footer-col">
             <h5>Urgencias</h5>
             <ul>
-              <li onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[0])}>Mordedura de Serpiente</li>
-              <li onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[1])}>Fiebre Alta y Dengue</li>
-              <li onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[2])}>Cortes de Machete</li>
-              <li onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[3])}>Diarrea y Deshidratación</li>
-              <li onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[4])}>Chuzo de Raya</li>
+              <li style={{ cursor: 'pointer' }} onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[0])}>Mordedura de Serpiente</li>
+              <li style={{ cursor: 'pointer' }} onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[1])}>Fiebre Alta y Dengue</li>
+              <li style={{ cursor: 'pointer' }} onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[2])}>Cortes de Machete</li>
+              <li style={{ cursor: 'pointer' }} onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[3])}>Diarrea y Suero</li>
+              <li style={{ cursor: 'pointer' }} onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[4])}>Chuzo de Raya</li>
             </ul>
           </div>
 
-          <div className="footer-col">
-            <h5>Canales de Emergencia</h5>
-            <ul>
-              <li>📞 SAMU Loreto: 106 (Gratuito)</li>
-              <li>📻 Radio HF Fluvial: 5215 kHz</li>
-              <li>🏥 Hospital Regional Iquitos: (065) 26-4444</li>
-              <li>🚤 Posta Santa Clotilde: HF 5215 kHz</li>
-            </ul>
+          <div className="herb-footer-col">
+            <h5>Emergencias 24/7</h5>
+            <div className="herb-footer-emergency-box">
+              <div className="herb-emergency-num">📞 SAMU: 106</div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, marginTop: '4px' }}>📻 Radio HF: 5215 kHz</div>
+              <div style={{ fontSize: '0.8rem', marginTop: '4px' }}>🏥 Hospital Iquitos: (065) 26-4444</div>
+            </div>
           </div>
         </div>
 
-        <div className="footer-bottom-copy">
-          <div>© 2026 Guía Verde de Salud — Desarrollado para comunidades y pueblos de Loreto.</div>
-          <div style={{ color: 'var(--ocean-cyan-glow)', fontWeight: 700 }}>
-            🟢 100% Funcional sin Internet ni Señal
-          </div>
+        <div className="herb-footer-copy">
+          <div>© 2026 Guía Verde de Salud — Salud Río Loreto.</div>
+          <div style={{ color: 'var(--herb-lime)', fontWeight: 700 }}>🟢 100% Funcional sin Internet ni Señal</div>
         </div>
       </footer>
 
-      {/* 13. MODAL INTERACTIVO CON VOZ */}
+      {/* 11. MODAL INTERACTIVO CON VOZ */}
       {activeModalItem && (
-        <div className="ocean-modal-overlay" onClick={() => setActiveModalItem(null)}>
-          <div className="ocean-modal-card" onClick={(e) => e.stopPropagation()}>
+        <div className="herb-modal-overlay" onClick={() => setActiveModalItem(null)}>
+          <div className="herb-modal-card" onClick={(e) => e.stopPropagation()}>
             <button className="btn-modal-close" onClick={() => setActiveModalItem(null)}>✕</button>
-
-            <span style={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '1.5px', color: 'var(--ocean-cyan-glow)', textTransform: 'uppercase' }}>
-              PROTOCOLO MÉDICO VERIFICADO
-            </span>
+            <span className="herb-eyebrow">PROTOCOLO MÉDICO VERIFICADO</span>
 
             <div className="modal-header-with-img">
               {activeModalItem.imagen && (
@@ -2070,18 +1741,18 @@ export default function App() {
                 </div>
               )}
               <div>
-                <h3 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#ffffff', marginBottom: '4px' }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.85rem', fontWeight: 700, marginBottom: '4px' }}>
                   {activeModalItem.titulo}
                 </h3>
-                <div style={{ color: 'var(--text-muted)', fontWeight: 600 }}>
+                <div style={{ color: 'var(--herb-lime)', fontWeight: 700 }}>
                   ⏱️ {activeModalItem.tiempoMax}
                 </div>
               </div>
             </div>
 
-            <div style={{ marginBottom: '20px' }}>
-              <button 
-                className="btn-coral-pill"
+            <div style={{ marginBottom: '18px' }}>
+              <button
+                className="btn-herb-lime"
                 onClick={() => hablarTexto(`${activeModalItem.titulo}. Qué hacer: ${activeModalItem.queHacer.join('. ')}. Qué no hacer: ${activeModalItem.queNoHacer.join('. ')}`)}
               >
                 <span>{isSpeaking ? '⏹️' : '🔊'}</span>
@@ -2090,8 +1761,8 @@ export default function App() {
             </div>
 
             <div className="modal-box-positive">
-              <h4 style={{ color: '#34d399', marginBottom: '8px', fontSize: '0.95rem' }}>✅ QUÉ SÍ HACER:</h4>
-              <ol style={{ paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.92rem', color: '#ffffff' }}>
+              <h4 style={{ color: '#4ade80', marginBottom: '8px', fontSize: '0.95rem' }}>✅ QUÉ SÍ HACER:</h4>
+              <ol style={{ paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.92rem' }}>
                 {activeModalItem.queHacer.map((paso, idx) => (
                   <li key={idx}>{paso}</li>
                 ))}
@@ -2100,7 +1771,7 @@ export default function App() {
 
             <div className="modal-box-negative">
               <h4 style={{ color: '#f87171', marginBottom: '8px', fontSize: '0.95rem' }}>❌ QUÉ NUNCA DEBES HACER:</h4>
-              <ul style={{ paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.92rem', color: '#fee2e2' }}>
+              <ul style={{ paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.92rem' }}>
                 {activeModalItem.queNoHacer.map((prohibicion, idx) => (
                   <li key={idx}>{prohibicion}</li>
                 ))}
