@@ -187,6 +187,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Jengibre (Kion)',
     nombreCientifico: 'Zingiber officinale',
     icono: '🫚',
+    imagen: 'images/plantas/1_jengibre.jpg',
     ingredientes: 'Jengibre fresco, agua limpia, jugo de limón criollo y miel de abeja.',
     preparacion: 'Cocinar pequeños trozos de jengibre en agua hirviendo; dejar entibiar y añadir jugo de limón y miel pura.',
     uso: 'Alivio de molestias de garganta, irritación y tos húmeda.',
@@ -199,6 +200,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Cebolla con Ajo',
     nombreCientifico: 'Allium cepa & Allium sativum',
     icono: '🧅',
+    imagen: 'images/plantas/2_cebolla_ajo.jpg',
     ingredientes: 'Cebolla morada, 3 dientes de ajo y agua potable.',
     preparacion: 'Preparación tradicional Ticuna: cortar una cebolla en cuatro partes y cocinarla durante cinco minutos con tres dientes de ajo machacados.',
     uso: 'Tos rebelde y malestar febril.',
@@ -211,6 +213,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Limón con Miel y Ajo',
     nombreCientifico: 'Citrus aurantiifolia & Miel',
     icono: '🍋',
+    imagen: 'images/plantas/3_limon_miel_ajo.jpg',
     ingredientes: 'Jugo de limón criollo, miel pura de monte y ajo machacado.',
     preparacion: 'Mezclar el jugo fresco de 2 limones con 2 cucharadas de miel y un diente de ajo machacado. Tomar por cucharaditas.',
     uso: 'Molestias de garganta, inflamación y tos seca.',
@@ -223,6 +226,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Matico Amazónico',
     nombreCientifico: 'Piper aduncum',
     icono: '🍃',
+    imagen: 'images/plantas/4_matico.jpg',
     ingredientes: 'Hojas frescas y limpias de matico y agua.',
     preparacion: 'Preparación tradicional documentada: cocinar las hojas en agua limpia durante 5 minutos y dejar entibiar antes de tomar o hacer gárgaras.',
     uso: 'Fiebre, dolor corporal y afecciones respiratorias leves.',
@@ -235,6 +239,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Ajo Sacha',
     nombreCientifico: 'Mansoa alliacea',
     icono: '🌿',
+    imagen: 'images/plantas/5_ajo_sacha.jpg',
     ingredientes: 'Hojas de ajo sacha y cáscara de limón.',
     preparacion: 'Cocinar las hojas con la cáscara de limón para realizar prácticas tradicionales de vaporización o baños tibios.',
     uso: 'Tos seca y fiebre mediante vahos y prácticas tradicionales de vapor.',
@@ -247,6 +252,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Mucura',
     nombreCientifico: 'Petiveria alliacea (Anamú)',
     icono: '☘️',
+    imagen: 'images/plantas/6_mucura.jpg',
     ingredientes: 'Hojas frescas de mucura y agua fresca de río.',
     preparacion: 'Preparación tradicional Ticuna: estrujar las hojas en agua fresca para preparar un baño tradicional en la cabeza y cuerpo.',
     uso: 'Refrescar la cabeza y aliviar la sensación intensa de fiebre.',
@@ -259,6 +265,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Sacha Culantro',
     nombreCientifico: 'Eryngium foetidum',
     icono: '🌱',
+    imagen: 'images/plantas/7_sacha_culantro.jpg',
     ingredientes: 'Hojas, tallos, raíces y agua hervida.',
     preparacion: 'Cocinar la planta completa en agua hervida durante 5 minutos.',
     uso: 'Fiebre y dolor de cabeza.',
@@ -271,6 +278,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Menta Tradicional Amazónica',
     nombreCientifico: 'Lantana sp. local',
     icono: '🌿',
+    imagen: 'images/plantas/8_menta_tradicional.jpg',
     ingredientes: 'Hojas identificadas de menta local y agua hervida.',
     preparacion: 'Infusión de 3 a 4 hojas en agua hervida caliente reposada durante 8 minutos.',
     uso: 'Molestias de estómago, dolor de cabeza y fiebre leve.',
@@ -285,6 +293,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Hojas de Casho',
     nombreCientifico: 'Anacardium occidentale',
     icono: '🌳',
+    imagen: 'images/plantas/9_hojas_casho.jpg',
     ingredientes: 'Hojas tiernas de casho (marañón) y agua.',
     preparacion: 'Preparación documentada: cocimiento de hojas limpias durante cinco minutos a fuego lento.',
     uso: 'Molestias de garganta y diarrea acuosa leve.',
@@ -297,6 +306,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Basuri o Ñucño Pichana',
     nombreCientifico: 'Scoparia dulcis',
     icono: '🌾',
+    imagen: 'images/plantas/10_basuri.jpg',
     ingredientes: 'Hojas, ramitas tiernas y agua limpia.',
     preparacion: 'Preparación tradicional: estrujar suavemente las hojas en agua hervida fría y colar con lienzo limpio.',
     uso: 'Alivio de tos seca y malestar digestivo.',
@@ -309,6 +319,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Guayaba',
     nombreCientifico: 'Psidium guajava',
     icono: '🍈',
+    imagen: 'images/plantas/11_guayaba.jpg',
     ingredientes: 'Cogollos y hojas tiernas de guayabo con agua.',
     preparacion: 'Infusión de 4 a 6 hojas en 1 litro de agua hervida; dejar reposar 10 minutos y beber tibio.',
     uso: 'Molestias digestivas, retortijones y diarrea leve.',
@@ -321,6 +332,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Hierba Luisa',
     nombreCientifico: 'Cymbopogon citratus',
     icono: '🌾',
+    imagen: 'images/plantas/12_hierba_luisa.jpg',
     ingredientes: 'Hojas frescas aromáticas de hierba luisa y agua caliente.',
     preparacion: 'Infusión aromática de hojas frescas reposadas durante 5 minutos en agua hervida.',
     uso: 'Molestias digestivas, cólicos leves, gases y digestión pesada.',
@@ -333,6 +345,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Paico',
     nombreCientifico: 'Dysphania ambrosioides',
     icono: '🌿',
+    imagen: 'images/plantas/13_paico.jpg',
     ingredientes: 'Hojas y tallos tiernos (uso extremadamente controlado).',
     preparacion: 'Preparación registrada en medicina tradicional: infusión muy suave de pocas hojas.',
     uso: 'Cólicos leves y expulsión tradicional de parásitos intestinales.',
@@ -347,6 +360,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Sangre de Grado',
     nombreCientifico: 'Croton lechleri',
     icono: '🩸',
+    imagen: 'images/plantas/14_sangre_grado.jpg',
     ingredientes: 'Látex rojizo puro del tronco del árbol.',
     preparacion: 'Recolección del látex mediante incisión diagonal en la corteza; aplicación externa directa frotando hasta hacer película blanca.',
     uso: 'Cuidado externo de la piel, raspaduras y heridas superficiales limpias (cicatrizante natural).',
@@ -359,6 +373,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Copaiba',
     nombreCientifico: 'Copaifera reticulata / paupera',
     icono: '🪵',
+    imagen: 'images/plantas/15_copaiba.jpg',
     ingredientes: 'Oleorresina translúcida del corazón del tronco.',
     preparacion: 'Extracción tradicional mediante orificio cuidadoso en el tronco y recolección limpia.',
     uso: 'Cuidado dérmico externo, molestias inflamatorias y picaduras de insectos.',
@@ -371,6 +386,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Uña de Gato',
     nombreCientifico: 'Uncaria tomentosa',
     icono: '🐾',
+    imagen: 'images/plantas/16_una_gato.jpg',
     ingredientes: 'Corteza interna fibrosa de la liana.',
     preparacion: 'Cocimiento: hervir 15 a 20 gramos de corteza en 1 litro de agua a fuego lento durante 20 minutos. Tomar colado.',
     uso: 'Molestias articulares, dolores reumáticos y procesos inflamatorios.',
@@ -383,6 +399,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Chuchuhuasi',
     nombreCientifico: 'Maytenus macrocarpa',
     icono: '🌳',
+    imagen: 'images/plantas/17_chuchuhuasi.jpg',
     ingredientes: 'Corteza gruesa del tronco.',
     preparacion: 'Cocimientos tradicionales de la corteza en agua a fuego moderado.',
     uso: 'Molestias musculares, dolor lumbar y fatiga física.',
@@ -395,6 +412,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Achiote',
     nombreCientifico: 'Bixa orellana',
     icono: '🔴',
+    imagen: 'images/plantas/18_achiote.jpg',
     ingredientes: 'Hojas secas y semillas con pigmento rojo (bixina).',
     preparacion: 'Infusión tradicional de hojas secas o cataplasmas tópicos con las semillas molidas.',
     uso: 'Cuidado de la piel, molestias inflamatorias y bienestar prostático tradicional.',
@@ -407,6 +425,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Bolsa Mullaca',
     nombreCientifico: 'Physalis angulata',
     icono: '🏮',
+    imagen: 'images/plantas/19_bolsa_mullaca.jpg',
     ingredientes: 'Hojas y frutos protegidos en vesícula membranosa.',
     preparacion: 'Infusión de hojas o consumo moderado del fruto fresco cuando está completamente maduro.',
     uso: 'Molestias inflamatorias, afecciones dérmicas y vías urinarias.',
@@ -419,6 +438,7 @@ const CATALOGO_BOTIQUIN_20 = [
     nombre: 'Amasisa',
     nombreCientifico: 'Erythrina fusca',
     icono: '🌺',
+    imagen: 'images/plantas/20_amasisa.jpg',
     ingredientes: 'Hojas y corteza según la práctica etnobotánica ribereña.',
     preparacion: 'Emplastos y baños externos documentados en medicina popular amazónica.',
     uso: 'Distintos malestares corporales, inflamaciones externas y golpes en faenas de monte.',
@@ -1325,6 +1345,7 @@ export default function App() {
                 onClick={() => setActiveModalItem({
                   titulo: p.nombre,
                   subtitulo: `${p.nombreCientifico} • ${p.categoriaNombre}`,
+                  imagen: p.imagen,
                   tiempoMax: 'Uso Tradicional Seguro',
                   queHacer: [
                     `Ingredientes / Parte utilizada: ${p.ingredientes}`,
@@ -1345,7 +1366,19 @@ export default function App() {
                 </div>
 
                 <div className="botanical-card-header">
-                  <div className="botanical-icon-orb">{p.icono}</div>
+                  <div className="botanical-photo-orb">
+                    <img 
+                      src={p.imagen} 
+                      alt={p.nombre} 
+                      className="botanical-photo-thumb"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        const fallback = e.currentTarget.nextElementSibling;
+                        if (fallback) fallback.style.display = 'flex';
+                      }}
+                    />
+                    <span className="botanical-photo-fallback" style={{ display: 'none' }}>{p.icono}</span>
+                  </div>
                   <div className="botanical-title-wrap">
                     <h4>{p.nombre}</h4>
                     <small>{p.nombreCientifico}</small>

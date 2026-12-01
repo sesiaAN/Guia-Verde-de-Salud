@@ -1260,6 +1260,49 @@
       flex-shrink: 0;
     }
 
+    .botanical-photo-orb {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: #f0fdf4;
+      border: 2px solid rgba(20, 184, 166, 0.45);
+      box-shadow: 0 4px 12px rgba(8, 97, 113, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .botanical-card:hover .botanical-photo-orb {
+      transform: scale(1.05);
+      border-color: var(--ocean-teal);
+      box-shadow: 0 6px 16px rgba(8, 97, 113, 0.2);
+    }
+
+    .botanical-photo-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.08);
+      transition: transform 0.3s ease;
+    }
+
+    .botanical-card:hover .botanical-photo-thumb {
+      transform: scale(1.15);
+    }
+
+    .botanical-photo-fallback {
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
     .botanical-title-wrap h4 {
       font-size: 1.2rem;
       font-weight: 800;
@@ -2822,7 +2865,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#1</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🫚</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/1_jengibre.jpg" alt="Jengibre (Kion)" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🫚</span></div>
           <div class="botanical-title-wrap">
             <h4>Jengibre (Kion)</h4>
             <small>Zingiber officinale</small>
@@ -2844,7 +2887,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#2</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🧅</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/2_cebolla_ajo.jpg" alt="Cebolla con Ajo" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🧅</span></div>
           <div class="botanical-title-wrap">
             <h4>Cebolla con Ajo</h4>
             <small>Allium cepa & Allium sativum</small>
@@ -2866,7 +2909,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#3</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🍋</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/3_limon_miel_ajo.jpg" alt="Limón con Miel y Ajo" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🍋</span></div>
           <div class="botanical-title-wrap">
             <h4>Limón con Miel y Ajo</h4>
             <small>Citrus aurantiifolia & Miel</small>
@@ -2888,7 +2931,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#4</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🍃</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/4_matico.jpg" alt="Matico Amazónico" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🍃</span></div>
           <div class="botanical-title-wrap">
             <h4>Matico Amazónico</h4>
             <small>Piper aduncum</small>
@@ -2910,7 +2953,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#5</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🌿</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/5_ajo_sacha.jpg" alt="Ajo Sacha" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🌿</span></div>
           <div class="botanical-title-wrap">
             <h4>Ajo Sacha</h4>
             <small>Mansoa alliacea</small>
@@ -2932,7 +2975,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#6</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">☘️</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/6_mucura.jpg" alt="Mucura" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">☘️</span></div>
           <div class="botanical-title-wrap">
             <h4>Mucura</h4>
             <small>Petiveria alliacea (Anamú)</small>
@@ -2954,7 +2997,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#7</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🌱</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/7_sacha_culantro.jpg" alt="Sacha Culantro" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🌱</span></div>
           <div class="botanical-title-wrap">
             <h4>Sacha Culantro</h4>
             <small>Eryngium foetidum</small>
@@ -2976,7 +3019,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#8</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🌿</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/8_menta_tradicional.jpg" alt="Menta Tradicional Amazónica" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🌿</span></div>
           <div class="botanical-title-wrap">
             <h4>Menta Tradicional Amazónica</h4>
             <small>Lantana sp. local</small>
@@ -2998,7 +3041,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#9</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🌳</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/9_hojas_casho.jpg" alt="Hojas de Casho" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🌳</span></div>
           <div class="botanical-title-wrap">
             <h4>Hojas de Casho</h4>
             <small>Anacardium occidentale</small>
@@ -3020,7 +3063,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#10</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🌾</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/10_basuri.jpg" alt="Basuri o Ñucño Pichana" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🌾</span></div>
           <div class="botanical-title-wrap">
             <h4>Basuri o Ñucño Pichana</h4>
             <small>Scoparia dulcis</small>
@@ -3042,7 +3085,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#11</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🍈</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/11_guayaba.jpg" alt="Guayaba" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🍈</span></div>
           <div class="botanical-title-wrap">
             <h4>Guayaba</h4>
             <small>Psidium guajava</small>
@@ -3064,7 +3107,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#12</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🌾</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/12_hierba_luisa.jpg" alt="Hierba Luisa" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🌾</span></div>
           <div class="botanical-title-wrap">
             <h4>Hierba Luisa</h4>
             <small>Cymbopogon citratus</small>
@@ -3086,7 +3129,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#13</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🌿</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/13_paico.jpg" alt="Paico" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🌿</span></div>
           <div class="botanical-title-wrap">
             <h4>Paico</h4>
             <small>Dysphania ambrosioides</small>
@@ -3108,7 +3151,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#14</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🩸</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/14_sangre_grado.jpg" alt="Sangre de Grado" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🩸</span></div>
           <div class="botanical-title-wrap">
             <h4>Sangre de Grado</h4>
             <small>Croton lechleri</small>
@@ -3130,7 +3173,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#15</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🪵</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/15_copaiba.jpg" alt="Copaiba" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🪵</span></div>
           <div class="botanical-title-wrap">
             <h4>Copaiba</h4>
             <small>Copaifera reticulata / paupera</small>
@@ -3152,7 +3195,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#16</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🐾</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/16_una_gato.jpg" alt="Uña de Gato" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🐾</span></div>
           <div class="botanical-title-wrap">
             <h4>Uña de Gato</h4>
             <small>Uncaria tomentosa</small>
@@ -3174,7 +3217,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#17</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🌳</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/17_chuchuhuasi.jpg" alt="Chuchuhuasi" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🌳</span></div>
           <div class="botanical-title-wrap">
             <h4>Chuchuhuasi</h4>
             <small>Maytenus macrocarpa</small>
@@ -3196,7 +3239,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#18</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🔴</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/18_achiote.jpg" alt="Achiote" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🔴</span></div>
           <div class="botanical-title-wrap">
             <h4>Achiote</h4>
             <small>Bixa orellana</small>
@@ -3218,7 +3261,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#19</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🏮</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/19_bolsa_mullaca.jpg" alt="Bolsa Mullaca" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🏮</span></div>
           <div class="botanical-title-wrap">
             <h4>Bolsa Mullaca</h4>
             <small>Physalis angulata</small>
@@ -3240,7 +3283,7 @@
           <span style="font-size: 0.75rem; color: var(--text-dark-muted); font-weight: 700;">#20</span>
         </div>
         <div class="botanical-card-header">
-          <div class="botanical-icon-orb">🌺</div>
+          <div class="botanical-photo-orb"><img src="images/plantas/20_amasisa.jpg" alt="Amasisa" class="botanical-photo-thumb" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" /><span class="botanical-photo-fallback" style="display: none;">🌺</span></div>
           <div class="botanical-title-wrap">
             <h4>Amasisa</h4>
             <small>Erythrina fusca</small>
@@ -4055,6 +4098,7 @@
         nombre: 'Jengibre (Kion)',
         nombreCientifico: 'Zingiber officinale',
         icono: '🫚',
+        imagen: 'images/plantas/1_jengibre.jpg',
         ingredientes: 'Jengibre fresco, agua limpia, jugo de limón criollo y miel de abeja.',
         preparacion: 'Cocinar pequeños trozos de jengibre en agua hirviendo; dejar entibiar y añadir jugo de limón y miel pura.',
         uso: 'Alivio de molestias de garganta, irritación y tos húmeda.',
@@ -4067,6 +4111,7 @@
         nombre: 'Cebolla con Ajo',
         nombreCientifico: 'Allium cepa & Allium sativum',
         icono: '🧅',
+        imagen: 'images/plantas/2_cebolla_ajo.jpg',
         ingredientes: 'Cebolla morada, 3 dientes de ajo y agua potable.',
         preparacion: 'Preparación tradicional Ticuna: cortar una cebolla en cuatro partes y cocinarla durante cinco minutos con tres dientes de ajo machacados.',
         uso: 'Tos rebelde y malestar febril.',
@@ -4079,6 +4124,7 @@
         nombre: 'Limón con Miel y Ajo',
         nombreCientifico: 'Citrus aurantiifolia & Miel',
         icono: '🍋',
+        imagen: 'images/plantas/3_limon_miel_ajo.jpg',
         ingredientes: 'Jugo de limón criollo, miel pura de monte y ajo machacado.',
         preparacion: 'Mezclar el jugo fresco de 2 limones con 2 cucharadas de miel y un diente de ajo machacado. Tomar por cucharaditas.',
         uso: 'Molestias de garganta, inflamación y tos seca.',
@@ -4091,6 +4137,7 @@
         nombre: 'Matico Amazónico',
         nombreCientifico: 'Piper aduncum',
         icono: '🍃',
+        imagen: 'images/plantas/4_matico.jpg',
         ingredientes: 'Hojas frescas y limpias de matico y agua.',
         preparacion: 'Preparación tradicional documentada: cocinar las hojas en agua limpia durante 5 minutos y dejar entibiar antes de tomar o hacer gárgaras.',
         uso: 'Fiebre, dolor corporal y afecciones respiratorias leves.',
@@ -4103,6 +4150,7 @@
         nombre: 'Ajo Sacha',
         nombreCientifico: 'Mansoa alliacea',
         icono: '🌿',
+        imagen: 'images/plantas/5_ajo_sacha.jpg',
         ingredientes: 'Hojas de ajo sacha y cáscara de limón.',
         preparacion: 'Cocinar las hojas con la cáscara de limón para realizar prácticas tradicionales de vaporización o baños tibios.',
         uso: 'Tos seca y fiebre mediante vahos y prácticas tradicionales de vapor.',
@@ -4115,6 +4163,7 @@
         nombre: 'Mucura',
         nombreCientifico: 'Petiveria alliacea (Anamú)',
         icono: '☘️',
+        imagen: 'images/plantas/6_mucura.jpg',
         ingredientes: 'Hojas frescas de mucura y agua fresca de río.',
         preparacion: 'Preparación tradicional Ticuna: estrujar las hojas en agua fresca para preparar un baño tradicional en la cabeza y cuerpo.',
         uso: 'Refrescar la cabeza y aliviar la sensación intensa de fiebre.',
@@ -4127,6 +4176,7 @@
         nombre: 'Sacha Culantro',
         nombreCientifico: 'Eryngium foetidum',
         icono: '🌱',
+        imagen: 'images/plantas/7_sacha_culantro.jpg',
         ingredientes: 'Hojas, tallos, raíces y agua hervida.',
         preparacion: 'Cocinar la planta completa en agua hervida durante 5 minutos.',
         uso: 'Fiebre y dolor de cabeza.',
@@ -4139,6 +4189,7 @@
         nombre: 'Menta Tradicional Amazónica',
         nombreCientifico: 'Lantana sp. local',
         icono: '🌿',
+        imagen: 'images/plantas/8_menta_tradicional.jpg',
         ingredientes: 'Hojas identificadas de menta local y agua hervida.',
         preparacion: 'Infusión de 3 a 4 hojas en agua hervida caliente reposada durante 8 minutos.',
         uso: 'Molestias de estómago, dolor de cabeza y fiebre leve.',
@@ -4153,6 +4204,7 @@
         nombre: 'Hojas de Casho',
         nombreCientifico: 'Anacardium occidentale',
         icono: '🌳',
+        imagen: 'images/plantas/9_hojas_casho.jpg',
         ingredientes: 'Hojas tiernas de casho (marañón) y agua.',
         preparacion: 'Preparación documentada: cocimiento de hojas limpias durante cinco minutos a fuego lento.',
         uso: 'Molestias de garganta y diarrea acuosa leve.',
@@ -4165,6 +4217,7 @@
         nombre: 'Basuri o Ñucño Pichana',
         nombreCientifico: 'Scoparia dulcis',
         icono: '🌾',
+        imagen: 'images/plantas/10_basuri.jpg',
         ingredientes: 'Hojas, ramitas tiernas y agua limpia.',
         preparacion: 'Preparación tradicional: estrujar suavemente las hojas en agua hervida fría y colar con lienzo limpio.',
         uso: 'Alivio de tos seca y malestar digestivo.',
@@ -4177,6 +4230,7 @@
         nombre: 'Guayaba',
         nombreCientifico: 'Psidium guajava',
         icono: '🍈',
+        imagen: 'images/plantas/11_guayaba.jpg',
         ingredientes: 'Cogollos y hojas tiernas de guayabo con agua.',
         preparacion: 'Infusión de 4 a 6 hojas en 1 litro de agua hervida; dejar reposar 10 minutos y beber tibio.',
         uso: 'Molestias digestivas, retortijones y diarrea leve.',
@@ -4189,6 +4243,7 @@
         nombre: 'Hierba Luisa',
         nombreCientifico: 'Cymbopogon citratus',
         icono: '🌾',
+        imagen: 'images/plantas/12_hierba_luisa.jpg',
         ingredientes: 'Hojas frescas aromáticas de hierba luisa y agua caliente.',
         preparacion: 'Infusión aromática de hojas frescas reposadas durante 5 minutos en agua hervida.',
         uso: 'Molestias digestivas, cólicos leves, gases y digestión pesada.',
@@ -4201,6 +4256,7 @@
         nombre: 'Paico',
         nombreCientifico: 'Dysphania ambrosioides',
         icono: '🌿',
+        imagen: 'images/plantas/13_paico.jpg',
         ingredientes: 'Hojas y tallos tiernos (uso extremadamente controlado).',
         preparacion: 'Preparación registrada en medicina tradicional: infusión muy suave de pocas hojas.',
         uso: 'Cólicos leves y expulsión tradicional de parásitos intestinales.',
@@ -4215,6 +4271,7 @@
         nombre: 'Sangre de Grado',
         nombreCientifico: 'Croton lechleri',
         icono: '🩸',
+        imagen: 'images/plantas/14_sangre_grado.jpg',
         ingredientes: 'Látex rojizo puro del tronco del árbol.',
         preparacion: 'Recolección del látex mediante incisión diagonal en la corteza; aplicación externa directa frotando hasta hacer película blanca.',
         uso: 'Cuidado externo de la piel, raspaduras y heridas superficiales limpias (cicatrizante natural).',
@@ -4227,6 +4284,7 @@
         nombre: 'Copaiba',
         nombreCientifico: 'Copaifera reticulata / paupera',
         icono: '🪵',
+        imagen: 'images/plantas/15_copaiba.jpg',
         ingredientes: 'Oleorresina translúcida del corazón del tronco.',
         preparacion: 'Extracción tradicional mediante orificio cuidadoso en el tronco y recolección limpia.',
         uso: 'Cuidado dérmico externo, molestias inflamatorias y picaduras de insectos.',
@@ -4239,6 +4297,7 @@
         nombre: 'Uña de Gato',
         nombreCientifico: 'Uncaria tomentosa',
         icono: '🐾',
+        imagen: 'images/plantas/16_una_gato.jpg',
         ingredientes: 'Corteza interna fibrosa de la liana.',
         preparacion: 'Cocimiento: hervir 15 a 20 gramos de corteza en 1 litro de agua a fuego lento durante 20 minutos. Tomar colado.',
         uso: 'Molestias articulares, dolores reumáticos y procesos inflamatorios.',
@@ -4251,6 +4310,7 @@
         nombre: 'Chuchuhuasi',
         nombreCientifico: 'Maytenus macrocarpa',
         icono: '🌳',
+        imagen: 'images/plantas/17_chuchuhuasi.jpg',
         ingredientes: 'Corteza gruesa del tronco.',
         preparacion: 'Cocimientos tradicionales de la corteza en agua a fuego moderado.',
         uso: 'Molestias musculares, dolor lumbar y fatiga física.',
@@ -4263,6 +4323,7 @@
         nombre: 'Achiote',
         nombreCientifico: 'Bixa orellana',
         icono: '🔴',
+        imagen: 'images/plantas/18_achiote.jpg',
         ingredientes: 'Hojas secas y semillas con pigmento rojo (bixina).',
         preparacion: 'Infusión tradicional de hojas secas o cataplasmas tópicos con las semillas molidas.',
         uso: 'Cuidado de la piel, molestias inflamatorias y bienestar prostático tradicional.',
@@ -4275,6 +4336,7 @@
         nombre: 'Bolsa Mullaca',
         nombreCientifico: 'Physalis angulata',
         icono: '🏮',
+        imagen: 'images/plantas/19_bolsa_mullaca.jpg',
         ingredientes: 'Hojas y frutos protegidos en vesícula membranosa.',
         preparacion: 'Infusión de hojas o consumo moderado del fruto fresco cuando está completamente maduro.',
         uso: 'Molestias inflamatorias, afecciones dérmicas y vías urinarias.',
@@ -4287,6 +4349,7 @@
         nombre: 'Amasisa',
         nombreCientifico: 'Erythrina fusca',
         icono: '🌺',
+        imagen: 'images/plantas/20_amasisa.jpg',
         ingredientes: 'Hojas y corteza según la práctica etnobotánica ribereña.',
         preparacion: 'Emplastos y baños externos documentados en medicina popular amazónica.',
         uso: 'Distintos malestares corporales, inflamaciones externas y golpes en faenas de monte.',
@@ -4352,7 +4415,15 @@
           </div>
 
           <div class="botanical-card-header">
-            <div class="botanical-icon-orb">${p.icono}</div>
+            <div class="botanical-photo-orb">
+              <img 
+                src="${p.imagen}" 
+                alt="${p.nombre}" 
+                class="botanical-photo-thumb"
+                onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+              />
+              <span class="botanical-photo-fallback" style="display: none;">${p.icono}</span>
+            </div>
             <div class="botanical-title-wrap">
               <h4>${p.nombre}</h4>
               <small>${p.nombreCientifico}</small>
@@ -4459,7 +4530,7 @@
         titulo: p.nombre,
         subtitulo: `${p.nombreCientifico} • ${p.categoriaNombre}`,
         tiempoMax: 'Uso Tradicional Seguro',
-        imagen: 'images/red-fluvial.jpg',
+        imagen: p.imagen || 'images/red-fluvial.jpg',
         queHacer: [
           `Ingredientes / Parte utilizada: ${p.ingredientes}`,
           `Preparación tradicional: ${p.preparacion}`,
