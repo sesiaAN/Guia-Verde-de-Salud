@@ -1912,39 +1912,52 @@ export default function App() {
         </div>
       </section>
 
-      {/* 10. FOOTER HERBORIA */}
+      {/* 10. FOOTER OSCURO PROFESIONAL CON ESTADO OFFLINE, ENLACES Y NOTAS LEGALES */}
       <footer className="herb-footer">
         <div className="herb-footer-grid">
           <div className="herb-footer-col">
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-              <span style={{ fontSize: '1.5rem' }}>🌿</span>
-              <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: '#ffffff' }}>Guía Verde de Salud</h4>
+              <span style={{ fontSize: '1.6rem' }}>🌿</span>
+              <div>
+                <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.45rem', color: '#ffffff', lineHeight: 1.05 }}>
+                  Guía Verde de Salud
+                </h4>
+                <small style={{ color: 'var(--herb-lime)', fontWeight: 700, letterSpacing: '1.2px', textTransform: 'uppercase', fontSize: '0.68rem' }}>
+                  Salud Río Loreto
+                </small>
+              </div>
             </div>
-            <p style={{ fontSize: '0.84rem', color: 'var(--herb-text-muted)', lineHeight: 1.55 }}>
-              Plataforma de asistencia médica rural, botiquín amazónico con fotos reales y tiempos fluviales para comunidades de Loreto.
+            <p style={{ fontSize: '0.84rem', color: 'var(--herb-text-soft)', lineHeight: 1.55 }}>
+              Plataforma de orientación médica rural, botiquín amazónico ilustrado con fotos reales y cálculo de rutas fluviales diseñada para zonas sin cobertura móvil.
             </p>
+            <div className="footer-offline-status-badge" role="status" aria-live="polite">
+              <span className="footer-offline-dot" aria-hidden="true"></span>
+              <span>Estado: Listo para usar SIN INTERNET (Offline)</span>
+            </div>
           </div>
 
           <div className="herb-footer-col">
-            <h5>Navegación</h5>
+            <h5>Enlaces Rápidos</h5>
             <ul>
-              <li style={{ cursor: 'pointer' }} onClick={() => scrollToId('hero-section')}>Inicio</li>
-              <li style={{ cursor: 'pointer' }} onClick={() => scrollToId('bundles-section')}>Primeros Auxilios</li>
-              <li style={{ cursor: 'pointer' }} onClick={() => scrollToId('calc-section')}>Calculadora Fluvial</li>
-              <li style={{ cursor: 'pointer' }} onClick={() => scrollToId('botiquin-section')}>Botiquín Natural</li>
-              <li style={{ cursor: 'pointer' }} onClick={() => scrollToId('comunidad-section')}>Comunidad y Recetario</li>
+              <li><button className="footer-nav-link" onClick={() => scrollToId('hero-section')}>→ Inicio</button></li>
+              <li><button className="footer-nav-link" onClick={() => scrollToId('bundles-section')}>→ Primeros Auxilios</button></li>
+              <li><button className="footer-nav-link" onClick={() => scrollToId('collection-section')}>→ Guías Rápidas</button></li>
+              <li><button className="footer-nav-link" onClick={() => scrollToId('calc-section')}>→ Rutas Fluviales</button></li>
+              <li><button className="footer-nav-link" onClick={() => scrollToId('botiquin-section')}>→ Botiquín Natural</button></li>
+              <li><button className="footer-nav-link" onClick={() => scrollToId('comunidad-section')}>→ Comunidad y Recetario</button></li>
             </ul>
           </div>
 
           <div className="herb-footer-col">
-            <h5>Urgencias</h5>
-            <ul>
-              <li style={{ cursor: 'pointer' }} onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[0])}>Mordedura de Serpiente</li>
-              <li style={{ cursor: 'pointer' }} onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[1])}>Fiebre Alta y Dengue</li>
-              <li style={{ cursor: 'pointer' }} onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[2])}>Cortes de Machete</li>
-              <li style={{ cursor: 'pointer' }} onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[3])}>Diarrea y Suero</li>
-              <li style={{ cursor: 'pointer' }} onClick={() => setActiveModalItem(EMERGENCIAS_DATOS[4])}>Chuzo de Raya</li>
-            </ul>
+            <h5>Notas Legales y Autoría</h5>
+            <div className="herb-footer-legal-box">
+              <p>
+                Contenido elaborado con base en <strong>directrices oficiales de salud rural (MINSA / SAMU)</strong> e investigaciones etnobotánicas del <strong>IIAP y saberes tradicionales ancestrales de la Amazonía</strong> (comunidades Ticuna, Shawi y ribereñas).
+              </p>
+              <p>
+                <em>Aviso responsable:</em> La información botánica tiene carácter orientativo y preventivo; ante emergencias graves, acude siempre al centro de salud más cercano.
+              </p>
+            </div>
           </div>
 
           <div className="herb-footer-col">
@@ -1958,8 +1971,10 @@ export default function App() {
         </div>
 
         <div className="herb-footer-copy">
-          <div>© 2026 Guía Verde de Salud — Salud Río Loreto.</div>
-          <div style={{ color: 'var(--herb-lime)', fontWeight: 700 }}>🟢 100% Funcional sin Internet ni Señal</div>
+          <div>© 2026 Guía Verde de Salud — Todos los derechos reservados.</div>
+          <div style={{ color: 'var(--herb-lime)', fontWeight: 700 }}>
+            🛶 Herramienta comunitaria en apoyo a las comunidades ribereñas de Loreto.
+          </div>
         </div>
       </footer>
 
