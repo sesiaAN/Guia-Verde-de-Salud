@@ -995,37 +995,196 @@ a {
 
 .herb-sourcing-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.3fr 0.8fr;
+  grid-template-columns: 1.12fr 1.12fr 0.72fr;
+  align-items: stretch;
+  gap: 24px;
+}
+
+/* MAPA FLUVIAL INTERACTIVO SVG */
+.herb-map-card {
+  background: linear-gradient(155deg, rgba(12, 33, 18, 0.9), rgba(5, 16, 9, 0.96));
+  backdrop-filter: blur(20px);
+  border: 1.5px solid var(--herb-border);
+  border-radius: 28px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.52);
+}
+
+.herb-map-header {
+  display: flex;
   align-items: center;
-  gap: 32px;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.herb-arched-photo {
-  position: relative;
-  border-radius: 220px 220px 30px 30px;
-  overflow: hidden;
-  border: 2px solid rgba(200, 233, 84, 0.35);
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
-  height: 360px;
+.herb-map-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--herb-lime);
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.herb-arched-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.herb-arched-caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 18px 16px 14px 16px;
-  background: linear-gradient(180deg, transparent, rgba(5, 14, 7, 0.94));
-  font-size: 0.8rem;
-  font-weight: 700;
+.herb-map-speed-badge {
+  background: rgba(200, 233, 84, 0.16);
+  border: 1px solid rgba(200, 233, 84, 0.45);
   color: var(--herb-lime-bright);
-  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.herb-map-svg-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid rgba(56, 189, 248, 0.25);
+  background: #061812;
+}
+
+.herb-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-river-base {
+  fill: none;
+  stroke: #155e75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease, opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.map-river-base:hover {
+  stroke: #0ea5e9;
+}
+
+.map-river-sheen {
+  fill: none;
+  stroke: rgba(125, 211, 252, 0.32);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.map-river-active-glow {
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.38;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.map-river-active-core {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px #10b981);
+  pointer-events: none;
+}
+
+.map-river-flow-dashes {
+  fill: none;
+  stroke: #dcf772;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 8 12;
+  animation: riverFlowDash 1.4s linear infinite;
+  pointer-events: none;
+}
+
+.map-river-flow-dashes.upstream {
+  animation-direction: reverse;
+}
+
+@keyframes riverFlowDash {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+
+.map-beacon-ring {
+  fill: none;
+  stroke: #f97316;
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beaconPulseRing 1.6s ease-out infinite;
+}
+
+.map-beacon-ring-delay {
+  animation-delay: 0.8s;
+}
+
+@keyframes beaconPulseRing {
+  0% { transform: scale(0.7); opacity: 0.95; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.map-town-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  fill: #f0fdf4;
+  paint-order: stroke fill;
+  stroke: #04130a;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+
+.map-river-label {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  fill: #7dd3fc;
+  paint-order: stroke fill;
+  stroke: #04130a;
+  stroke-width: 2.8px;
+  pointer-events: none;
+}
+
+.herb-map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--herb-text-soft);
+  padding-top: 2px;
+}
+
+.herb-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
 }
 
 /* Calculadora Fluvial en Cristal */
@@ -2159,6 +2318,7 @@ body.modo-sol-activo html {
 .herb-app-root.modo-sol-activo .herb-pillar-item,
 .herb-app-root.modo-sol-activo .bundle-card,
 .herb-app-root.modo-sol-activo .herb-calc-panel,
+.herb-app-root.modo-sol-activo .herb-map-card,
 .herb-app-root.modo-sol-activo .herb-leaf-pod,
 .herb-app-root.modo-sol-activo .botanical-card,
 .herb-app-root.modo-sol-activo .botiquin-table-wrapper,
@@ -2270,6 +2430,46 @@ body.modo-sol-activo html {
 
 .herb-app-root.modo-sol-activo .plantas-loreto-table td {
   border: 1.5px solid #000000 !important;
+}
+
+/* Mapa Fluvial en Modo Sol */
+.herb-app-root.modo-sol-activo .herb-map-svg-wrap {
+  background: #ecfdf5 !important;
+  border: 2.5px solid #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .map-land-bg {
+  fill: #f0fdf4 !important;
+}
+
+.herb-app-root.modo-sol-activo .map-jungle-patch {
+  fill: #dcfce7 !important;
+  stroke: #166534 !important;
+}
+
+.herb-app-root.modo-sol-activo .map-river-base {
+  stroke: #0369a1 !important;
+}
+
+.herb-app-root.modo-sol-activo .map-river-active-core {
+  stroke: #ea580c !important;
+  filter: none !important;
+}
+
+.herb-app-root.modo-sol-activo .map-river-flow-dashes {
+  stroke: #fef08a !important;
+}
+
+.herb-app-root.modo-sol-activo .map-town-label,
+.herb-app-root.modo-sol-activo .map-river-label {
+  fill: #000000 !important;
+  stroke: #ffffff !important;
+}
+
+.herb-app-root.modo-sol-activo .herb-map-speed-badge {
+  background: #fde047 !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
 }
 
 /* ==========================================================================

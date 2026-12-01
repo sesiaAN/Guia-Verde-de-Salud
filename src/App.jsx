@@ -1,4 +1,4 @@
-import { Fragment, useState, useMemo, useEffect } from 'react';
+import { Fragment, useState, useMemo, useEffect, useRef } from 'react';
 import './App.css';
 
 // ============================================================================
@@ -567,6 +567,241 @@ function BotanicalSubtitle({ as: Tag = 'h2', text, size = 'md', icon = '', class
   );
 }
 
+const MAPA_FLUVIAL_RUTAS = {
+  napo: {
+    riverPath: 'M 38 44 C 92 64, 130 78, 162 94 C 218 122, 280 142, 336 160 L 368 182',
+    boatPath: 'M 336 160 C 280 142, 218 122, 162 94',
+    destino: { x: 162, y: 94, label: 'C.S. Santa Clotilde' },
+    nombreRio: 'Río Napo'
+  },
+  nanay: {
+    riverPath: 'M 34 178 C 88 186, 128 206, 168 214 C 212 222, 248 230, 286 244',
+    boatPath: 'M 42 180 C 90 187, 130 206, 168 214',
+    destino: { x: 168, y: 214, label: 'P.S. Santa María' },
+    nombreRio: 'Río Nanay'
+  },
+  itaya: {
+    riverPath: 'M 158 308 C 194 292, 226 278, 250 266 C 268 256, 278 249, 286 244',
+    boatPath: 'M 164 306 C 198 290, 226 278, 250 266',
+    destino: { x: 250, y: 266, label: 'P.S. San Juan / Belén' },
+    nombreRio: 'Río Itaya'
+  },
+  maranon: {
+    riverPath: 'M 24 368 C 76 356, 118 344, 156 332 C 196 318, 228 302, 264 282',
+    boatPath: 'M 30 366 C 78 355, 118 344, 156 332',
+    destino: { x: 156, y: 332, label: 'C.S. Nauta' },
+    nombreRio: 'Río Marañón'
+  }
+};
+
+/**
+ * Mapa Fluvial Interactivo SVG 100% Offline:
+ * Ilumina la cuenca elegida, pulsa en la posta de destino y anima el barquito
+ * en tiempo real según el tipo de embarcación y la corriente del río.
+ */
+function FluvialInteractiveMap({ cuenca, velocidad, corriente, velReal, onSelectCuenca }) {
+  const activeRoute = MAPA_FLUVIAL_RUTAS[cuenca] || MAPA_FLUVIAL_RUTAS.napo;
+  const boatPathRef = useRef(null);
+  const boatGroupRef = useRef(null);
+  const speedRef = useRef(velocidad * corriente);
+  const distRef = useRef(0);
+
+  useEffect(() => {
+    speedRef.current = velocidad * corriente;
+  }, [velocidad, corriente]);
+
+  useEffect(() => {
+    distRef.current = 0;
+  }, [cuenca]);
+
+  useEffect(() => {
+    let rafId = null;
+    let lastTime = performance.now();
+
+    const animate = (now) => {
+      const dt = Math.min(0.08, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const pathEl = boatPathRef.current;
+      const boatEl = boatGroupRef.current;
+      if (pathEl && boatEl) {
+        const totalLen = pathEl.getTotalLength();
+        if (totalLen > 0) {
+          const pxPerSec = Math.max(8, speedRef.current * 1.45);
+          distRef.current = (distRef.current + pxPerSec * dt) % totalLen;
+          const d = distRef.current;
+          const p1 = pathEl.getPointAtLength(d);
+          const p2 = d + 2 <= totalLen
+            ? pathEl.getPointAtLength(d + 2)
+            : pathEl.getPointAtLength(Math.max(0, d - 2));
+          const angle = d + 2 <= totalLen
+            ? Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI)
+            : Math.atan2(p1.y - p2.y, p1.x - p2.x) * (180 / Math.PI);
+
+          boatEl.setAttribute('transform', `translate(${p1.x.toFixed(1)}, ${p1.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+        }
+      }
+      rafId = requestAnimationFrame(animate);
+    };
+
+    rafId = requestAnimationFrame(animate);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [cuenca]);
+
+  const corrienteTexto = corriente > 1 ? 'Aguas abajo' : corriente < 1 ? 'Aguas arriba' : 'Remanso';
+
+  return (
+    <div className="herb-map-card">
+      <div className="herb-map-header">
+        <div className="herb-map-title">
+          <span>🗺️</span>
+          <span>Mapa Fluvial de Loreto</span>
+        </div>
+        <div className="herb-map-speed-badge">
+          🚤 ~{velReal} km/h • {corrienteTexto}
+        </div>
+      </div>
+
+      <div className="herb-map-svg-wrap">
+        <svg className="herb-map-svg" viewBox="0 0 480 390" role="img" aria-label="Mapa fluvial interactivo de los ríos Napo, Nanay, Marañón, Itaya y Amazonas en Loreto">
+          {/* Fondo selva amazónica */}
+          <rect className="map-land-bg" x="0" y="0" width="480" height="390" fill="#071a0e" />
+
+          {/* Masas de vegetación estilizadas */}
+          <path className="map-jungle-patch" d="M0,0 L240,0 C200,55 150,70 110,120 C70,150 30,155 0,145 Z" fill="#0c2a16" stroke="#14532d" strokeWidth="1" />
+          <path className="map-jungle-patch" d="M270,0 L480,0 L480,125 C420,135 375,155 325,130 C275,105 245,55 270,0 Z" fill="#0e2f19" stroke="#14532d" strokeWidth="1" />
+          <path className="map-jungle-patch" d="M0,210 C65,220 135,235 165,275 C120,315 55,335 0,340 Z" fill="#0d2b17" stroke="#14532d" strokeWidth="1" />
+          <path className="map-jungle-patch" d="M315,245 C375,215 435,205 480,210 L480,390 L225,390 C245,335 280,275 315,245 Z" fill="#0b2614" stroke="#14532d" strokeWidth="1" />
+
+          {/* Grilla topográfica sutil */}
+          <g stroke="rgba(167, 243, 208, 0.06)" strokeWidth="1">
+            <line x1="0" y1="98" x2="480" y2="98" />
+            <line x1="0" y1="195" x2="480" y2="195" />
+            <line x1="0" y1="292" x2="480" y2="292" />
+            <line x1="120" y1="0" x2="120" y2="390" />
+            <line x1="240" y1="0" x2="240" y2="390" />
+            <line x1="360" y1="0" x2="360" y2="390" />
+          </g>
+
+          {/* RÍO AMAZONAS (Eje troncal principal) */}
+          <path
+            className="map-river-base"
+            d="M 264 282 C 276 266, 282 254, 286 244 C 308 218, 336 198, 368 182 C 405 166, 438 156, 474 146"
+            strokeWidth="12"
+            style={{ cursor: 'default' }}
+          />
+          <path
+            className="map-river-sheen"
+            d="M 264 282 C 276 266, 282 254, 286 244 C 308 218, 336 198, 368 182 C 405 166, 438 156, 474 146"
+            strokeWidth="3.5"
+          />
+
+          {/* CUENCAS SECUNDARIAS / SELECCIONABLES (Clickeables) */}
+          {Object.entries(MAPA_FLUVIAL_RUTAS).map(([id, cfg]) => (
+            <g key={id} onClick={() => onSelectCuenca(id)}>
+              <path
+                className="map-river-base"
+                d={cfg.riverPath}
+                strokeWidth={id === 'napo' || id === 'maranon' ? 9 : 7}
+              />
+              <path
+                className="map-river-sheen"
+                d={cfg.riverPath}
+                strokeWidth="2.5"
+              />
+            </g>
+          ))}
+
+          {/* ILUMINACIÓN NEÓN DE LA RUTA ACTIVA */}
+          <path className="map-river-active-glow" d={activeRoute.riverPath} />
+          <path className="map-river-active-core" d={activeRoute.riverPath} />
+          <path
+            ref={boatPathRef}
+            className={`map-river-flow-dashes ${corriente < 1 ? 'upstream' : ''}`}
+            d={activeRoute.boatPath}
+          />
+
+          {/* ETIQUETAS DE LOS RÍOS */}
+          <text className="map-river-label" x="78" y="42">Río Napo</text>
+          <text className="map-river-label" x="70" y="168">Río Nanay</text>
+          <text className="map-river-label" x="172" y="294">Río Itaya</text>
+          <text className="map-river-label" x="62" y="336">Río Marañón</text>
+          <text className="map-river-label" x="372" y="196">Río Amazonas</text>
+
+          {/* PUNTOS CLAVE Y POSTAS MÉDICAS */}
+          {/* Santa Clotilde (Napo) */}
+          <g onClick={() => onSelectCuenca('napo')} style={{ cursor: 'pointer' }}>
+            <circle cx="162" cy="94" r={cuenca === 'napo' ? 6.5 : 5} fill={cuenca === 'napo' ? '#fde047' : '#38bdf8'} stroke="#04130a" strokeWidth="2" />
+            <text className="map-town-label" x="170" y="84">Santa Clotilde 🏥</text>
+          </g>
+
+          {/* Mazán (Confluencia Napo) */}
+          <g onClick={() => onSelectCuenca('napo')} style={{ cursor: 'pointer' }}>
+            <circle cx="336" cy="160" r="5" fill="#94d82d" stroke="#04130a" strokeWidth="2" />
+            <text className="map-town-label" x="330" y="146">Mazán</text>
+          </g>
+
+          {/* Santa María (Nanay) */}
+          <g onClick={() => onSelectCuenca('nanay')} style={{ cursor: 'pointer' }}>
+            <circle cx="168" cy="214" r={cuenca === 'nanay' ? 6.5 : 5} fill={cuenca === 'nanay' ? '#fde047' : '#38bdf8'} stroke="#04130a" strokeWidth="2" />
+            <text className="map-town-label" x="122" y="232">Santa María 🏥</text>
+          </g>
+
+          {/* San Juan / Belén (Itaya) */}
+          <g onClick={() => onSelectCuenca('itaya')} style={{ cursor: 'pointer' }}>
+            <circle cx="250" cy="266" r={cuenca === 'itaya' ? 6.5 : 5} fill={cuenca === 'itaya' ? '#fde047' : '#38bdf8'} stroke="#04130a" strokeWidth="2" />
+            <text className="map-town-label" x="256" y="284">San Juan 🏥</text>
+          </g>
+
+          {/* Nauta (Marañón) */}
+          <g onClick={() => onSelectCuenca('maranon')} style={{ cursor: 'pointer' }}>
+            <circle cx="156" cy="332" r={cuenca === 'maranon' ? 6.5 : 5} fill={cuenca === 'maranon' ? '#fde047' : '#38bdf8'} stroke="#04130a" strokeWidth="2" />
+            <text className="map-town-label" x="136" y="354">Nauta 🏥</text>
+          </g>
+
+          {/* Iquitos (Hub Principal Amazonas) */}
+          <g>
+            <circle cx="286" cy="244" r="6.5" fill="#ffffff" stroke="#04130a" strokeWidth="2.5" />
+            <circle cx="286" cy="244" r="2.8" fill="#dc2626" />
+            <text className="map-town-label" x="297" y="246">Iquitos (Hosp.)</text>
+          </g>
+
+          {/* BEACON PULSANTE EN LA POSTA DE DESTINO ELEGIDA */}
+          <g transform={`translate(${activeRoute.destino.x}, ${activeRoute.destino.y})`} style={{ pointerEvents: 'none' }}>
+            <circle className="map-beacon-ring" cx="0" cy="0" r="10" />
+            <circle className="map-beacon-ring map-beacon-ring-delay" cx="0" cy="0" r="10" />
+            <circle cx="0" cy="0" r="7" fill="#f97316" stroke="#ffffff" strokeWidth="2" />
+            <path d="M -3 0 L 3 0 M 0 -3 L 0 3" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" />
+          </g>
+
+          {/* BARQUITO ANIMADO EN SVG */}
+          <g ref={boatGroupRef} transform={`translate(${activeRoute.destino.x}, ${activeRoute.destino.y})`} style={{ pointerEvents: 'none' }}>
+            {/* Estela de agua detrás del bote */}
+            <path d="M -16 -3 Q -21 0 -16 3" fill="none" stroke="#bae6fd" strokeWidth="1.5" strokeLinecap="round" opacity="0.85" />
+            <path d="M -20 -5 Q -26 0 -20 5" fill="none" stroke="#7dd3fc" strokeWidth="1.1" strokeLinecap="round" opacity="0.55" />
+            {/* Casco estilizado de embarcación amazónica */}
+            <path d="M -11 -4.5 L 5 -4.5 L 13 0 L 5 4.5 L -11 4.5 Q -13 0 -11 -4.5 Z" fill="#fde047" stroke="#04130a" strokeWidth="1.8" />
+            {/* Techo / Cabina médica */}
+            <rect x="-6" y="-2.6" width="8" height="5.2" rx="1.5" fill="#ffffff" stroke="#04130a" strokeWidth="1.1" />
+            {/* Cruz médica roja sobre el bote */}
+            <path d="M -3.5 0 L -0.5 0 M -2 -1.5 L -2 1.5" stroke="#dc2626" strokeWidth="1.4" strokeLinecap="round" />
+            {/* Luz de proa */}
+            <circle cx="11" cy="0" r="1.8" fill="#ffffff" />
+          </g>
+        </svg>
+      </div>
+
+      <div className="herb-map-legend">
+        <span className="herb-legend-item"><span className="legend-dot" style={{ background: '#34d399' }}></span> Ruta Iluminada</span>
+        <span className="herb-legend-item"><span className="legend-dot" style={{ background: '#f97316' }}></span> Posta Destino</span>
+        <span className="herb-legend-item">🚤 Toca un río o usa el selector</span>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [activeModalItem, setActiveModalItem] = useState(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -752,7 +987,7 @@ export default function App() {
   // Estados de la Calculadora Fluvial
   const [calcCuenca, setCalcCuenca] = useState('napo');
   const [calcVelocidad, setCalcVelocidad] = useState(24);
-  const [calcCorriente, setCalcCorriente] = useState(1.15);
+  const [calcCorriente, setCalcCorriente] = useState(1.2);
 
   const rutaSeleccionada = useMemo(() => {
     return RUTAS_CUENCAS.find(r => r.id === calcCuenca) || RUTAS_CUENCAS[0];
@@ -1146,15 +1381,16 @@ export default function App() {
         </div>
       </section>
 
-      {/* 6. BANDA "FROM FERTILE LANDS" ARCO FLUVIAL + CALCULADORA + HOJA ORGÁNICA DE RED */}
+      {/* 6. BANDA FLUVIAL INTERACTIVA: MAPA SVG ANIMADO + CALCULADORA + HOJA ORGÁNICA */}
       <section id="calc-section" className="herb-sourcing-section">
         <div className="herb-sourcing-grid">
-          <div className="herb-arched-photo">
-            <img src="images/red-fluvial.jpg" alt="Rutas Fluviales de Loreto" />
-            <div className="herb-arched-caption">
-              🚤 Navegación segura hacia postas de Napo, Nanay, Marañón e Itaya
-            </div>
-          </div>
+          <FluvialInteractiveMap
+            cuenca={calcCuenca}
+            velocidad={calcVelocidad}
+            corriente={calcCorriente}
+            velReal={calculoNavegacion.velReal}
+            onSelectCuenca={setCalcCuenca}
+          />
 
           <div className="herb-calc-panel">
             <span className="herb-eyebrow">RUTAS Y TIEMPOS DE RÍO</span>
