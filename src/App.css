@@ -3595,3 +3595,97 @@ a {
       font-size: 1.25rem;
     }
   }
+
+  /* ==========================================================================
+     12. CURSOR PERSONALIZADO SAPITO KAWAII + RASTRO DE FLORES (SOLO MOUSE FINO)
+     ========================================================================== */
+  @media (hover: hover) and (pointer: fine) {
+    html.sapito-cursor-activo,
+    html.sapito-cursor-activo * {
+      cursor: none !important;
+    }
+
+    .sapito-cursor-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99999;
+      overflow: hidden;
+    }
+
+    .sapito-trail-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99998;
+      overflow: hidden;
+    }
+
+    .sapito-cursor-follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 44px;
+      height: 38px;
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.18s ease;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .sapito-cursor-follower.is-visible {
+      opacity: 1;
+    }
+
+    .sapito-cursor-follower img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sapito-cursor-follower.is-hovering img {
+      transform: scale(1.12);
+    }
+
+    .sapito-cursor-follower.is-pressed img {
+      transform: scale(0.86);
+    }
+
+    .sapito-flower-particle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: sapitoFlowerDrift 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+    }
+  }
+
+  @keyframes sapitoFlowerDrift {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+    }
+    22% {
+      opacity: 0.96;
+      transform: translate(calc(-50% + (var(--tx) * 0.25)), calc(-50% + (var(--ty) * 0.25))) scale(1.06) rotate(calc(var(--rot) * 0.3));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.45) rotate(var(--rot));
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .sapito-cursor-layer,
+    .sapito-trail-container,
+    .sapito-cursor-follower,
+    .sapito-flower-particle {
+      display: none !important;
+    }
+  }

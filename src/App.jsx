@@ -977,6 +977,186 @@ function FluvialInteractiveMap({ cuenca, velocidad, corriente, velReal, onSelect
   );
 }
 
+const SAPITO_FLOWER_WHITE =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffffff" stroke="#1f2937" stroke-width="0.9"><circle cx="12" cy="6.2" r="3.4"/><circle cx="17.5" cy="10.2" r="3.4"/><circle cx="15.4" cy="16.6" r="3.4"/><circle cx="8.6" cy="16.6" r="3.4"/><circle cx="6.5" cy="10.2" r="3.4"/></g><circle cx="12" cy="11.8" r="2.7" fill="#fde047" stroke="#ca8a04" stroke-width="0.6"/></svg>';
+
+const SAPITO_FLOWER_PINK =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fbcfe8" stroke="#be185d" stroke-width="0.75"><circle cx="12" cy="6.2" r="3.4"/><circle cx="17.5" cy="10.2" r="3.4"/><circle cx="15.4" cy="16.6" r="3.4"/><circle cx="8.6" cy="16.6" r="3.4"/><circle cx="6.5" cy="10.2" r="3.4"/></g><circle cx="12" cy="11.8" r="2.6" fill="#fef08a" stroke="#eab308" stroke-width="0.6"/></svg>';
+
+/**
+ * Cursor personalizado con el sapito de referencia y estela mágica de flores blancas y rosadas.
+ * Se desactiva automáticamente en dispositivos táctiles para no interferir con scroll ni toques.
+ */
+function SapitoCursorTrail() {
+  const followerRef = useRef(null);
+  const trailRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const fineMouseQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (!fineMouseQuery.matches) return;
+
+    const htmlEl = document.documentElement;
+    const followerEl = followerRef.current;
+    const trailEl = trailRef.current;
+    if (!followerEl || !trailEl) return;
+
+    let enabled = true;
+    let visible = false;
+    let targetX = -100;
+    let targetY = -100;
+    let currX = -100;
+    let currY = -100;
+    let lastFlowerX = -999;
+    let lastFlowerY = -999;
+    let lastFlowerTime = 0;
+    let flowerStep = 0;
+    let rafId = null;
+
+    const enableCursor = () => {
+      enabled = true;
+      htmlEl.classList.add('sapito-cursor-activo');
+    };
+
+    const disableCursor = () => {
+      enabled = false;
+      visible = false;
+      followerEl.classList.remove('is-visible');
+      htmlEl.classList.remove('sapito-cursor-activo');
+    };
+
+    enableCursor();
+
+    const spawnFlower = (x, y) => {
+      if (!enabled) return;
+      while (trailEl.childElementCount >= 18) {
+        trailEl.firstElementChild.remove();
+      }
+      const p = document.createElement('div');
+      p.className = 'sapito-flower-particle';
+      const size = 14 + (flowerStep % 4) * 2;
+      const spreadX = ((flowerStep % 5) - 2) * 8;
+      const spreadY = ((flowerStep % 3) - 1) * 7 + 8;
+      const driftX = (((flowerStep * 7) % 9) - 4) * 5;
+      const driftY = 12 + (flowerStep % 4) * 5;
+      const rot = ((flowerStep % 2 === 0 ? 1 : -1) * (32 + (flowerStep % 4) * 14));
+
+      p.style.left = `${x + spreadX}px`;
+      p.style.top = `${y + spreadY}px`;
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.setProperty('--tx', `${driftX}px`);
+      p.style.setProperty('--ty', `${driftY}px`);
+      p.style.setProperty('--rot', `${rot}deg`);
+      p.innerHTML = flowerStep % 2 === 0 ? SAPITO_FLOWER_WHITE : SAPITO_FLOWER_PINK;
+      flowerStep += 1;
+
+      trailEl.appendChild(p);
+      setTimeout(() => {
+        if (p.parentNode) p.remove();
+      }, 940);
+    };
+
+    const handlePointerMove = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') {
+        disableCursor();
+        return;
+      }
+      if (!enabled) enableCursor();
+
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!visible) {
+        currX = targetX;
+        currY = targetY;
+        visible = true;
+        followerEl.classList.add('is-visible');
+      }
+
+      const interactiveTarget = e.target && e.target.closest
+        ? e.target.closest('button, a, input, select, textarea, [role="button"], .botanical-card, .herb-intent-tile, .bundle-card, .map-river-base, .herb-scroll-cue')
+        : null;
+      followerEl.classList.toggle('is-hovering', Boolean(interactiveTarget));
+
+      const now = performance.now();
+      const dist = Math.hypot(targetX - lastFlowerX, targetY - lastFlowerY);
+      if (dist >= 24 && now - lastFlowerTime >= 42) {
+        lastFlowerX = targetX;
+        lastFlowerY = targetY;
+        lastFlowerTime = now;
+        spawnFlower(targetX + 8, targetY + 12);
+      }
+    };
+
+    const handlePointerDown = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      followerEl.classList.add('is-pressed');
+      if (visible) spawnFlower(e.clientX + 6, e.clientY + 10);
+    };
+
+    const handlePointerUp = () => {
+      followerEl.classList.remove('is-pressed');
+    };
+
+    const handleMouseLeave = () => {
+      visible = false;
+      followerEl.classList.remove('is-visible');
+    };
+
+    const handleTouchStart = () => {
+      disableCursor();
+    };
+
+    const handleMediaChange = (ev) => {
+      if (!ev.matches) disableCursor();
+      else enableCursor();
+    };
+
+    const tick = () => {
+      if (enabled && visible) {
+        currX += (targetX - currX) * 0.28;
+        currY += (targetY - currY) * 0.28;
+        const tilt = Math.max(-14, Math.min(14, (targetX - currX) * 0.45));
+        followerEl.style.transform = `translate3d(${currX - 12}px, ${currY - 8}px, 0) rotate(${tilt.toFixed(1)}deg)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('pointerup', handlePointerUp, { passive: true });
+    document.documentElement.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    if (fineMouseQuery.addEventListener) {
+      fineMouseQuery.addEventListener('change', handleMediaChange);
+    }
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      htmlEl.classList.remove('sapito-cursor-activo');
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointerup', handlePointerUp);
+      document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('touchstart', handleTouchStart);
+      if (fineMouseQuery.removeEventListener) {
+        fineMouseQuery.removeEventListener('change', handleMediaChange);
+      }
+      trailEl.innerHTML = '';
+    };
+  }, []);
+
+  return (
+    <div className="sapito-cursor-layer" aria-hidden="true">
+      <div ref={trailRef} className="sapito-trail-container" />
+      <div ref={followerRef} className="sapito-cursor-follower">
+        <img src="images/sapito_cursor.png" alt="" draggable={false} />
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [activeModalItem, setActiveModalItem] = useState(null);
   const [speakingTargetId, setSpeakingTargetId] = useState(null);
@@ -2592,6 +2772,8 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <SapitoCursorTrail />
     </div>
   );
 }

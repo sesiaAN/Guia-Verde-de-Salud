@@ -3613,6 +3613,100 @@ a {
       font-size: 1.25rem;
     }
   }
+
+  /* ==========================================================================
+     12. CURSOR PERSONALIZADO SAPITO KAWAII + RASTRO DE FLORES (SOLO MOUSE FINO)
+     ========================================================================== */
+  @media (hover: hover) and (pointer: fine) {
+    html.sapito-cursor-activo,
+    html.sapito-cursor-activo * {
+      cursor: none !important;
+    }
+
+    .sapito-cursor-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99999;
+      overflow: hidden;
+    }
+
+    .sapito-trail-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99998;
+      overflow: hidden;
+    }
+
+    .sapito-cursor-follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 44px;
+      height: 38px;
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.18s ease;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .sapito-cursor-follower.is-visible {
+      opacity: 1;
+    }
+
+    .sapito-cursor-follower img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sapito-cursor-follower.is-hovering img {
+      transform: scale(1.12);
+    }
+
+    .sapito-cursor-follower.is-pressed img {
+      transform: scale(0.86);
+    }
+
+    .sapito-flower-particle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: sapitoFlowerDrift 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+    }
+  }
+
+  @keyframes sapitoFlowerDrift {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+    }
+    22% {
+      opacity: 0.96;
+      transform: translate(calc(-50% + (var(--tx) * 0.25)), calc(-50% + (var(--ty) * 0.25))) scale(1.06) rotate(calc(var(--rot) * 0.3));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.45) rotate(var(--rot));
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .sapito-cursor-layer,
+    .sapito-trail-container,
+    .sapito-cursor-follower,
+    .sapito-flower-particle {
+      display: none !important;
+    }
+  }
   </style>
 </head>
 
@@ -4611,6 +4705,14 @@ a {
         </div>
 
         <div id="modalAlarm" class="modal-box-alert"></div>
+      </div>
+    </div>
+
+    <!-- 12. CURSOR PERSONALIZADO SAPITO KAWAII + ESTELA DE FLORES -->
+    <div id="sapitoCursorLayer" class="sapito-cursor-layer" aria-hidden="true">
+      <div id="sapitoTrailContainer" class="sapito-trail-container"></div>
+      <div id="sapitoCursorFollower" class="sapito-cursor-follower">
+        <img src="images/sapito_cursor.png" alt="" draggable="false" />
       </div>
     </div>
   </div>
@@ -6174,6 +6276,144 @@ a {
       });
     }
 
+    const SAPITO_FLOWER_WHITE_HTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffffff" stroke="#1f2937" stroke-width="0.9"><circle cx="12" cy="6.2" r="3.4"/><circle cx="17.5" cy="10.2" r="3.4"/><circle cx="15.4" cy="16.6" r="3.4"/><circle cx="8.6" cy="16.6" r="3.4"/><circle cx="6.5" cy="10.2" r="3.4"/></g><circle cx="12" cy="11.8" r="2.7" fill="#fde047" stroke="#ca8a04" stroke-width="0.6"/></svg>';
+
+    const SAPITO_FLOWER_PINK_HTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fbcfe8" stroke="#be185d" stroke-width="0.75"><circle cx="12" cy="6.2" r="3.4"/><circle cx="17.5" cy="10.2" r="3.4"/><circle cx="15.4" cy="16.6" r="3.4"/><circle cx="8.6" cy="16.6" r="3.4"/><circle cx="6.5" cy="10.2" r="3.4"/></g><circle cx="12" cy="11.8" r="2.6" fill="#fef08a" stroke="#eab308" stroke-width="0.6"/></svg>';
+
+    function iniciarCursorSapito() {
+      if (!window.matchMedia) return;
+      const fineMouseQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+      if (!fineMouseQuery.matches) return;
+
+      const htmlEl = document.documentElement;
+      const followerEl = document.getElementById('sapitoCursorFollower');
+      const trailEl = document.getElementById('sapitoTrailContainer');
+      if (!followerEl || !trailEl) return;
+
+      let enabled = true;
+      let visible = false;
+      let targetX = -100;
+      let targetY = -100;
+      let currX = -100;
+      let currY = -100;
+      let lastFlowerX = -999;
+      let lastFlowerY = -999;
+      let lastFlowerTime = 0;
+      let flowerStep = 0;
+
+      const enableCursor = () => {
+        enabled = true;
+        htmlEl.classList.add('sapito-cursor-activo');
+      };
+
+      const disableCursor = () => {
+        enabled = false;
+        visible = false;
+        followerEl.classList.remove('is-visible');
+        htmlEl.classList.remove('sapito-cursor-activo');
+      };
+
+      enableCursor();
+
+      const spawnFlower = (x, y) => {
+        if (!enabled) return;
+        while (trailEl.childElementCount >= 18) {
+          trailEl.firstElementChild.remove();
+        }
+        const p = document.createElement('div');
+        p.className = 'sapito-flower-particle';
+        const size = 14 + (flowerStep % 4) * 2;
+        const spreadX = ((flowerStep % 5) - 2) * 8;
+        const spreadY = ((flowerStep % 3) - 1) * 7 + 8;
+        const driftX = (((flowerStep * 7) % 9) - 4) * 5;
+        const driftY = 12 + (flowerStep % 4) * 5;
+        const rot = ((flowerStep % 2 === 0 ? 1 : -1) * (32 + (flowerStep % 4) * 14));
+
+        p.style.left = `${x + spreadX}px`;
+        p.style.top = `${y + spreadY}px`;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.setProperty('--tx', `${driftX}px`);
+        p.style.setProperty('--ty', `${driftY}px`);
+        p.style.setProperty('--rot', `${rot}deg`);
+        p.innerHTML = flowerStep % 2 === 0 ? SAPITO_FLOWER_WHITE_HTML : SAPITO_FLOWER_PINK_HTML;
+        flowerStep += 1;
+
+        trailEl.appendChild(p);
+        setTimeout(() => {
+          if (p.parentNode) p.remove();
+        }, 940);
+      };
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') {
+          disableCursor();
+          return;
+        }
+        if (!enabled) enableCursor();
+
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!visible) {
+          currX = targetX;
+          currY = targetY;
+          visible = true;
+          followerEl.classList.add('is-visible');
+        }
+
+        const interactiveTarget = e.target && e.target.closest
+          ? e.target.closest('button, a, input, select, textarea, [role="button"], .botanical-card, .herb-intent-tile, .bundle-card, .map-river-base, .herb-scroll-cue')
+          : null;
+        followerEl.classList.toggle('is-hovering', Boolean(interactiveTarget));
+
+        const now = performance.now();
+        const dist = Math.hypot(targetX - lastFlowerX, targetY - lastFlowerY);
+        if (dist >= 24 && now - lastFlowerTime >= 42) {
+          lastFlowerX = targetX;
+          lastFlowerY = targetY;
+          lastFlowerTime = now;
+          spawnFlower(targetX + 8, targetY + 12);
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        followerEl.classList.add('is-pressed');
+        if (visible) spawnFlower(e.clientX + 6, e.clientY + 10);
+      }, { passive: true });
+
+      window.addEventListener('pointerup', () => {
+        followerEl.classList.remove('is-pressed');
+      }, { passive: true });
+
+      document.documentElement.addEventListener('mouseleave', () => {
+        visible = false;
+        followerEl.classList.remove('is-visible');
+      });
+
+      window.addEventListener('touchstart', disableCursor, { passive: true });
+
+      if (fineMouseQuery.addEventListener) {
+        fineMouseQuery.addEventListener('change', (ev) => {
+          if (!ev.matches) disableCursor();
+          else enableCursor();
+        });
+      }
+
+      const tick = () => {
+        if (enabled && visible) {
+          currX += (targetX - currX) * 0.28;
+          currY += (targetY - currY) * 0.28;
+          const tilt = Math.max(-14, Math.min(14, (targetX - currX) * 0.45));
+          followerEl.style.transform = `translate3d(${currX - 12}px, ${currY - 8}px, 0) rotate(${tilt.toFixed(1)}deg)`;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       cargarModoSol();
       aplicarEstilosSubtitulosBotanicos();
@@ -6186,6 +6426,7 @@ a {
       renderTestimonios();
       renderFraseActual();
       renderRecetas();
+      iniciarCursorSapito();
     });
   </script>
 </body>
