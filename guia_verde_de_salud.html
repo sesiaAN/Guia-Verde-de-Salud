@@ -506,159 +506,72 @@ a {
   filter: drop-shadow(0 0 2px rgba(220, 252, 231, 0.94)) drop-shadow(0 3px 0px #032b0d) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.58));
 }
 
-/* SUBTÍTULOS ESTILO COLLAGE / RECORTE DE PAPEL BOTÁNICO VERDE (SOLO SUBTÍTULOS) */
+/* SUBTÍTULOS ESTILO "ECO TEXT" 3D VERDE BRILLANTE Y REDONDEADO (SOLO SUBTÍTULOS) */
 .subtitle-botanical {
-  font-family: 'Georgia', 'Playfair Display', 'Times New Roman', serif;
-  font-weight: 900;
-  line-height: 1.35;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 9px;
+  gap: 6px;
   margin: 4px 0;
 }
 
-.herb-intention-intro .subtitle-botanical,
-.hero-left-col .subtitle-botanical {
-  justify-content: flex-start;
-}
-
-.community-header-wrap .subtitle-botanical,
-.herb-intent-tile .subtitle-botanical {
-  justify-content: center;
-}
-
-.sub-cutout-word {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 2.5px;
-}
-
-.sub-cutout-char {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-transform: uppercase;
-  font-weight: 900;
-  line-height: 1;
-  padding: 4px 7px;
-  min-width: 1.18em;
-  border-radius: 3px;
-  position: relative;
-  user-select: text;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.48), inset 0 0 10px rgba(0, 0, 0, 0.14);
-  background-blend-mode: overlay;
-}
-
-.sub-cutout-punct {
+.eco-sub-text {
   display: inline-block;
-  color: #d9f99d;
-  font-weight: 900;
-  padding: 0 2px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  background-color: #3dc91c;
+  background-image: linear-gradient(
+    180deg,
+    #9bf01f 0%,
+    #52cb18 26%,
+    #eafde1 45%,
+    #34b415 58%,
+    #147a16 88%,
+    #0b4d0c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-text-stroke: 2.2px #07380b;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35)) drop-shadow(1.5px 2.5px 0 #052808) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.44));
 }
-
-/* Paletas y tipografías variadas estilo recorte de papel verde */
-.cut-v0 {
-  font-family: Georgia, 'Times New Roman', serif;
-  background-color: #13461f;
-  background-image: repeating-linear-gradient(-12deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 5px), linear-gradient(145deg, #1a5828, #0f3818);
-  color: #eef8dc;
-  clip-path: polygon(3% 1%, 96% 0%, 100% 24%, 97% 97%, 68% 100%, 2% 96%, 0% 35%);
-}
-
-.cut-v1 {
-  font-family: 'Courier New', Georgia, serif;
-  background-color: #b7dc88;
-  background-image: repeating-linear-gradient(8deg, rgba(12, 51, 20, 0.04) 0 2px, transparent 2px 6px), linear-gradient(150deg, #cbeaa2, #9fd069);
-  color: #0e3a17;
-  text-shadow: none;
-  clip-path: polygon(0% 4%, 98% 1%, 99% 74%, 95% 99%, 4% 98%, 1% 52%);
-}
-
-.cut-v2 {
-  font-family: Georgia, 'Cormorant Garamond', serif;
-  font-style: italic;
-  background-color: #2f6822;
-  background-image: repeating-linear-gradient(15deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 5px), linear-gradient(135deg, #3c7d29, #235017);
-  color: #f3fbe4;
-  clip-path: polygon(2% 0%, 95% 3%, 100% 60%, 97% 100%, 4% 96%, 0% 28%);
-}
-
-.cut-v3 {
-  font-family: 'Trebuchet MS', 'Plus Jakarta Sans', sans-serif;
-  background-color: #95cc3d;
-  background-image: linear-gradient(145deg, #a7dc4a, #7db92a);
-  color: #0f3917;
-  -webkit-text-stroke: 0.7px #08240d;
-  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.42);
-  clip-path: polygon(1% 2%, 99% 0%, 96% 96%, 50% 100%, 2% 97%, 0% 42%);
-}
-
-.cut-v4 {
-  font-family: Impact, 'Arial Black', sans-serif;
-  letter-spacing: 0.5px;
-  background-color: #194d23;
-  background-image: linear-gradient(140deg, #21612c, #123c1a);
-  color: #d9f3a8;
-  -webkit-text-stroke: 0.6px rgba(255, 255, 255, 0.32);
-  clip-path: polygon(0% 1%, 97% 2%, 100% 44%, 98% 99%, 3% 97%, 1% 62%);
-}
-
-.cut-v5 {
-  font-family: 'Book Antiqua', Georgia, serif;
-  background-color: #639e2b;
-  background-image: repeating-linear-gradient(-8deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 5px), linear-gradient(150deg, #74b435, #4f8520);
-  color: #f7fdec;
-  clip-path: polygon(2% 3%, 98% 0%, 99% 68%, 94% 99%, 2% 98%, 0% 34%);
-}
-
-.cut-tilt-0 { transform: rotate(-2.4deg); }
-.cut-tilt-1 { transform: rotate(2deg) translateY(-1px); }
-.cut-tilt-2 { transform: rotate(-1.5deg) translateY(1px); }
-.cut-tilt-3 { transform: rotate(2.6deg); }
 
 .subtitle-botanical-lg {
-  font-size: 1.72rem;
-  gap: 8px 11px;
-}
-
-.subtitle-botanical-lg .sub-cutout-char {
-  padding: 5px 8px;
+  font-size: 2.18rem;
 }
 
 .subtitle-botanical-md {
-  font-size: 1.48rem;
-  gap: 7px 10px;
-}
-
-.subtitle-botanical-md .sub-cutout-char {
-  padding: 4px 7px;
+  font-size: 1.92rem;
 }
 
 .subtitle-botanical-sm {
-  font-size: 1.05rem;
-  gap: 5px 7px;
+  font-size: 1.32rem;
+  line-height: 1.26;
 }
 
-.subtitle-botanical-sm .sub-cutout-char {
-  padding: 3px 5px;
-  gap: 2px;
+.subtitle-botanical-sm .eco-sub-text {
+  -webkit-text-stroke-width: 1.6px;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.28)) drop-shadow(1px 2px 0 #052808) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.38));
 }
 
 .subtitle-botanical-xs {
-  font-size: 0.84rem;
-  gap: 4px 6px;
+  font-size: 1.02rem;
+  line-height: 1.24;
 }
 
-.subtitle-botanical-xs .sub-cutout-word {
-  gap: 1.5px;
+.subtitle-botanical-xs .eco-sub-text {
+  -webkit-text-stroke-width: 1.3px;
+  filter: drop-shadow(0 0.5px 0 rgba(255, 255, 255, 0.24)) drop-shadow(1px 1.5px 0 #052808);
 }
 
-.subtitle-botanical-xs .sub-cutout-char {
-  padding: 2px 3.8px;
+.herb-intent-tile .subtitle-botanical-xs {
+  justify-content: center;
+  font-size: 0.92rem;
 }
 
 .sparkle-icon {
@@ -2196,15 +2109,55 @@ a {
   }
 
   .testimonial-avatar {
-    width: 42px;
-    height: 42px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--herb-lime), #15803d);
+    border: 2px solid rgba(251, 191, 36, 0.55);
     color: #071209;
     font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .testimonial-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pod-photo-banner {
+    width: 100%;
+    height: 118px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid rgba(251, 191, 36, 0.3);
+    margin-bottom: 4px;
+  }
+
+  .pod-photo-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .table-species-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .table-species-thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1.5px solid rgba(251, 191, 36, 0.42);
     flex-shrink: 0;
   }
 
@@ -2533,10 +2486,46 @@ a {
     background: var(--herb-glass);
     border: 1.5px solid var(--herb-border);
     border-radius: var(--radius-card);
-    padding: 22px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 12px;
+  }
+
+  .recipe-photo-banner {
+    position: relative;
+    width: 100%;
+    height: 146px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid rgba(251, 191, 36, 0.28);
+    background: #08180b;
+  }
+
+  .recipe-photo-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .recipe-botanical-card:hover .recipe-photo-banner img {
+    transform: scale(1.05);
+  }
+
+  .recipe-photo-caption {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    background: rgba(5, 14, 7, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    color: #fde047;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
   }
 
   .recipe-card-header {
@@ -2546,14 +2535,10 @@ a {
   }
 
   .recipe-icon-orb {
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
     width: 54px;
     height: 54px;
     border-radius: 15px;
     background: rgba(200, 233, 84, 0.14);
-    border: 1px solid var(--herb-lime);
     border: 1.5px solid var(--herb-lime);
     color: var(--herb-lime-bright);
     display: flex;
@@ -3205,30 +3190,22 @@ a {
     filter: none !important;
   }
 
-  .herb-app-root.modo-sol-activo .sub-cutout-char {
-    box-shadow: none !important;
+  .herb-app-root.modo-sol-activo .eco-sub-text {
+    background-image: linear-gradient(180deg, #4ade80 0%, #22c55e 45%, #15803d 100%) !important;
+    -webkit-text-stroke: 2.2px #000000 !important;
+    filter: drop-shadow(1px 1.5px 0 #000000) !important;
+  }
+
+  .herb-app-root.modo-sol-activo .recipe-photo-banner,
+  .herb-app-root.modo-sol-activo .pod-photo-banner,
+  .herb-app-root.modo-sol-activo .table-species-thumb {
+    border: 2.5px solid #000000 !important;
+  }
+
+  .herb-app-root.modo-sol-activo .recipe-photo-caption {
+    background: #fde047 !important;
+    color: #000000 !important;
     border: 1.5px solid #000000 !important;
-    clip-path: none !important;
-  }
-
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v0,
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v2,
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v4 {
-    background: #14532d !important;
-    color: #ffffff !important;
-    -webkit-text-stroke: 0 !important;
-  }
-
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v1,
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v3,
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v5 {
-    background: #bbf7d0 !important;
-    color: #000000 !important;
-    -webkit-text-stroke: 0 !important;
-  }
-
-  .herb-app-root.modo-sol-activo .sub-cutout-punct {
-    color: #000000 !important;
   }
 
   .herb-app-root.modo-sol-activo .hero-leaf-title-wrapper {
@@ -3585,19 +3562,19 @@ a {
     }
 
     .subtitle-botanical-lg {
-      font-size: 1.32rem;
+      font-size: 1.58rem;
     }
 
     .subtitle-botanical-md {
-      font-size: 1.15rem;
+      font-size: 1.42rem;
     }
 
     .subtitle-botanical-sm {
-      font-size: 0.9rem;
+      font-size: 1.08rem;
     }
 
     .subtitle-botanical-xs {
-      font-size: 0.76rem;
+      font-size: 0.9rem;
     }
 
     .bundles-3grid,
@@ -3818,7 +3795,7 @@ a {
           </div>
 
           <div class="herb-intent-tile" onclick="document.getElementById('botiquin-section').scrollIntoView({behavior:'smooth'})">
-            <div class="herb-intent-img-box"><img src="images/red-fluvial.jpg" alt="Botiquín Natural"></div>
+            <div class="herb-intent-img-box"><img src="images/plantas/4_matico.jpg" alt="Botiquín Natural"></div>
             <h4 class="subtitle-botanical subtitle-botanical-xs">Botiquín Natural</h4>
             <span class="intent-sub">20 plantas amazónicas reales.</span>
           </div>
@@ -3831,7 +3808,7 @@ a {
       <div class="herb-science-showcase">
         <div class="herb-sphere-telemetry">
           <div class="herb-orb-frame">
-            <img src="images/mordedura-serpiente.jpg" alt="Protocolo Clínico Amazónico">
+            <img src="images/doctora_loreto.jpg" alt="Validación Clínica MINSA y Posta Médica Fluvial">
           </div>
           <div class="herb-telemetry-card">
             <div class="telemetry-top-row">
@@ -4145,6 +4122,9 @@ a {
         </div>
 
         <div class="herb-leaf-pod">
+          <div class="pod-photo-banner">
+            <img src="images/red-fluvial.jpg" alt="Red de Salud Fluvial y Transporte en Loreto" />
+          </div>
           <h3 class="subtitle-botanical subtitle-botanical-sm">Nuestra Red de Salud Fluvial</h3>
           <div class="herb-pod-row">
             <div class="herb-pod-ico">🏥</div>
@@ -5007,7 +4987,7 @@ a {
       { nombre: 'Amor seco', parte: 'Hojas y partes aéreas', uso: 'Inflamaciones leves y molestias urinarias tradicionales.' },
       { nombre: 'Abuta', parte: 'Corteza y raíces', uso: 'Cólicos menstruales y dolores de espalda en el bosque.' },
       { nombre: 'Clavo huasca', parte: 'Corteza', uso: 'Macerados tradicionales vigorizantes y dolor muscular.' },
-      { nombre: 'Amasisa', parte: 'Corteza y hojas', uso: 'Baños corporales externos y cicatrización de contusiones.' },
+      { nombre: 'Amasisa', imagen: 'images/plantas/20_amasisa.jpg', parte: 'Corteza y hojas', uso: 'Baños corporales externos y cicatrización de contusiones.' },
       { nombre: 'Ayahuma', parte: 'Fruto', uso: 'Emplastos tradicionales y baños contra dolores reumáticos.' },
       { nombre: 'Huito (Jagua)', parte: 'Fruto', uso: 'Tinte protector contra zancudos y cuidado dérmico y capilar.' },
       { nombre: 'Azúcar huayo', parte: 'Corteza', uso: 'Afecciones bronquiales y debilidad física general.' },
@@ -5190,7 +5170,12 @@ a {
         ).join('');
         return `
           <tr>
-            <td><strong style="color: var(--herb-lime-bright);">${sp.nombre}</strong></td>
+            <td>
+              <div class="table-species-cell">
+                ${sp.imagen ? `<img src="${sp.imagen}" alt="${sp.nombre}" class="table-species-thumb" />` : ''}
+                <strong style="color: var(--herb-lime-bright);">${sp.nombre}</strong>
+              </div>
+            </td>
             <td>
               <div class="parte-pills-wrap">
                 ${badgesHtml}
@@ -5532,6 +5517,7 @@ a {
       {
         id: 1,
         nombre: 'Doña Rosaura Huamán',
+        avatarImagen: 'images/sabio_kukama.jpg',
         comunidad: 'Comunidad Mazán, Río Napo',
         estrellas: 5,
         fecha: 'Hace 3 días',
@@ -5540,6 +5526,7 @@ a {
       {
         id: 2,
         nombre: 'Profesor Elmer Silva',
+        avatarImagen: 'images/sabio_ticuna.jpg',
         comunidad: 'Bellavista Nanay',
         estrellas: 5,
         fecha: 'Hace 1 semana',
@@ -5548,12 +5535,38 @@ a {
       {
         id: 3,
         nombre: 'Segundo Manihuari',
+        avatarImagen: 'images/red-fluvial.jpg',
         comunidad: 'Pueblo de Nauta, Río Marañón',
         estrellas: 4,
         fecha: 'Hace 2 semanas',
         mensaje: 'La calculadora de tiempo fluvial es muy exacta con peque-peque y bote a motor. Nos da tranquilidad saber cuántas ampollas y balones de oxígeno hay en el centro de salud.'
       }
     ];
+
+    function resolverTestimonioAvatar(t) {
+      if (t && t.avatarImagen) return t.avatarImagen;
+      if (t && t.id === 1) return 'images/sabio_kukama.jpg';
+      if (t && t.id === 2) return 'images/sabio_ticuna.jpg';
+      if (t && t.id === 3) return 'images/red-fluvial.jpg';
+      return '';
+    }
+
+    function resolverRecetaImagen(r) {
+      if (r && r.imagen) {
+        return { src: r.imagen, caption: r.imagenCaption || 'Planta Medicinal Amazónica' };
+      }
+      const meta = resolverRecetaMeta(r);
+      if (r && r.id === 1) return { src: 'images/plantas/11_guayaba.jpg', caption: 'Hojas y fruto real de Guayaba' };
+      if (r && r.id === 2) return { src: 'images/plantas/14_sangre_grado.jpg', caption: 'Látex natural de Sangre de Grado' };
+      const mapaImagenes = {
+        hoja: { src: 'images/plantas/4_matico.jpg', caption: 'Hojas medicinales del Botiquín Amazónico' },
+        fruto: { src: 'images/plantas/19_bolsa_mullaca.jpg', caption: 'Fruto medicinal del Botiquín Amazónico' },
+        corteza: { src: 'images/plantas/16_una_gato.jpg', caption: 'Corteza amazónica verificada' },
+        infusion: { src: 'images/plantas/12_hierba_luisa.jpg', caption: 'Planta aromática para infusión tradicional' },
+        emplasto: { src: 'images/plantas/20_amasisa.jpg', caption: 'Planta amazónica de uso externo tradicional' }
+      };
+      return mapaImagenes[meta.id] || mapaImagenes.hoja;
+    }
 
     const FRASES_MOTIVACIONALES_INICIALES = [
       {
@@ -5699,27 +5712,31 @@ a {
       if (badge) badge.innerText = `Opiniones y Testimonios (${testimoniosData.length})`;
       if (!c) return;
 
-      c.innerHTML = testimoniosData.map(t => `
-        <div class="testimonial-display-card">
-          <div class="testimonial-card-header">
-            <div class="testimonial-user-info">
-              <div class="testimonial-avatar">${t.nombre.charAt(0).toUpperCase()}</div>
-              <div class="testimonial-meta">
-                <h5>${t.nombre}</h5>
-                <small>📍 ${t.comunidad} • ⏱️ ${t.fecha}</small>
+      c.innerHTML = testimoniosData.map(t => {
+        const avatarSrc = resolverTestimonioAvatar(t);
+        const avatarInner = avatarSrc ? `<img src="${avatarSrc}" alt="${t.nombre}" />` : t.nombre.charAt(0).toUpperCase();
+        return `
+          <div class="testimonial-display-card">
+            <div class="testimonial-card-header">
+              <div class="testimonial-user-info">
+                <div class="testimonial-avatar">${avatarInner}</div>
+                <div class="testimonial-meta">
+                  <h5>${t.nombre}</h5>
+                  <small>📍 ${t.comunidad} • ⏱️ ${t.fecha}</small>
+                </div>
+              </div>
+              <div class="testimonial-stars-display">
+                ${'★'.repeat(t.estrellas)}${'☆'.repeat(5 - t.estrellas)}
               </div>
             </div>
-            <div class="testimonial-stars-display">
-              ${'★'.repeat(t.estrellas)}${'☆'.repeat(5 - t.estrellas)}
+            <p class="testimonial-card-text">"${t.mensaje}"</p>
+            <div class="testimonial-verified-badge">
+              <span>✓</span>
+              <span>Testimonio Comunitario Verificado</span>
             </div>
           </div>
-          <p class="testimonial-card-text">"${t.mensaje}"</p>
-          <div class="testimonial-verified-badge">
-            <span>✓</span>
-            <span>Testimonio Comunitario Verificado</span>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function publicarTestimonio(e) {
@@ -5862,10 +5879,15 @@ a {
 
       c.innerHTML = filtradas.map(r => {
         const metaIcono = resolverRecetaMeta(r);
+        const imgReceta = resolverRecetaImagen(r);
         const recetaAudioId = `receta-${r.id}`;
         const isRecetaSpeaking = speakingTargetId === recetaAudioId;
         return `
           <div class="recipe-botanical-card ${isRecetaSpeaking ? 'is-speaking-card' : ''}">
+            <div class="recipe-photo-banner">
+              <img src="${imgReceta.src}" alt="${r.nombre}" />
+              <span class="recipe-photo-caption">📷 ${imgReceta.caption}</span>
+            </div>
             <div class="recipe-card-header">
               <div class="recipe-icon-orb recipe-orb--${metaIcono.id}" title="${metaIcono.badge}">${metaIcono.svg}</div>
               <div class="recipe-header-title-box">
@@ -6143,23 +6165,10 @@ a {
         const icon = el.getAttribute('data-botanical-icon') || '';
         const text = el.textContent.trim();
         if (!text) return;
-        const words = text.split(/\s+/);
-        let globalIdx = 0;
         let html = '';
-        if (icon) html += `<span class="sparkle-icon" aria-hidden="true">${icon}</span> `;
-        html += words.map((w, wIdx) => {
-          const charsHtml = Array.from(w).map(ch => {
-            if (!/[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ0-9]/.test(ch)) {
-              return `<span class="sub-cutout-punct">${ch}</span>`;
-            }
-            const variant = globalIdx % 6;
-            const tilt = (globalIdx * 7 + wIdx) % 4;
-            globalIdx += 1;
-            return `<span class="sub-cutout-char cut-v${variant} cut-tilt-${tilt}">${ch}</span>`;
-          }).join('');
-          return `<span class="sub-cutout-word">${charsHtml}</span>`;
-        }).join(' ');
-        if (icon) html += ` <span class="sparkle-icon" aria-hidden="true">${icon}</span>`;
+        if (icon) html += `<span class="sparkle-icon" aria-hidden="true">${icon}</span>`;
+        html += `<span class="eco-sub-text">${text}</span>`;
+        if (icon) html += `<span class="sparkle-icon" aria-hidden="true">${icon}</span>`;
         el.innerHTML = html;
         el.dataset.botanicalReady = '1';
       });

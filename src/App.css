@@ -488,159 +488,72 @@ a {
   filter: drop-shadow(0 0 2px rgba(220, 252, 231, 0.94)) drop-shadow(0 3px 0px #032b0d) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.58));
 }
 
-/* SUBTÍTULOS ESTILO COLLAGE / RECORTE DE PAPEL BOTÁNICO VERDE (SOLO SUBTÍTULOS) */
+/* SUBTÍTULOS ESTILO "ECO TEXT" 3D VERDE BRILLANTE Y REDONDEADO (SOLO SUBTÍTULOS) */
 .subtitle-botanical {
-  font-family: 'Georgia', 'Playfair Display', 'Times New Roman', serif;
-  font-weight: 900;
-  line-height: 1.35;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 9px;
+  gap: 6px;
   margin: 4px 0;
 }
 
-.herb-intention-intro .subtitle-botanical,
-.hero-left-col .subtitle-botanical {
-  justify-content: flex-start;
-}
-
-.community-header-wrap .subtitle-botanical,
-.herb-intent-tile .subtitle-botanical {
-  justify-content: center;
-}
-
-.sub-cutout-word {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 2.5px;
-}
-
-.sub-cutout-char {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-transform: uppercase;
-  font-weight: 900;
-  line-height: 1;
-  padding: 4px 7px;
-  min-width: 1.18em;
-  border-radius: 3px;
-  position: relative;
-  user-select: text;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.48), inset 0 0 10px rgba(0, 0, 0, 0.14);
-  background-blend-mode: overlay;
-}
-
-.sub-cutout-punct {
+.eco-sub-text {
   display: inline-block;
-  color: #d9f99d;
-  font-weight: 900;
-  padding: 0 2px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  background-color: #3dc91c;
+  background-image: linear-gradient(
+    180deg,
+    #9bf01f 0%,
+    #52cb18 26%,
+    #eafde1 45%,
+    #34b415 58%,
+    #147a16 88%,
+    #0b4d0c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-text-stroke: 2.2px #07380b;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35)) drop-shadow(1.5px 2.5px 0 #052808) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.44));
 }
-
-/* Paletas y tipografías variadas estilo recorte de papel verde */
-.cut-v0 {
-  font-family: Georgia, 'Times New Roman', serif;
-  background-color: #13461f;
-  background-image: repeating-linear-gradient(-12deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 5px), linear-gradient(145deg, #1a5828, #0f3818);
-  color: #eef8dc;
-  clip-path: polygon(3% 1%, 96% 0%, 100% 24%, 97% 97%, 68% 100%, 2% 96%, 0% 35%);
-}
-
-.cut-v1 {
-  font-family: 'Courier New', Georgia, serif;
-  background-color: #b7dc88;
-  background-image: repeating-linear-gradient(8deg, rgba(12, 51, 20, 0.04) 0 2px, transparent 2px 6px), linear-gradient(150deg, #cbeaa2, #9fd069);
-  color: #0e3a17;
-  text-shadow: none;
-  clip-path: polygon(0% 4%, 98% 1%, 99% 74%, 95% 99%, 4% 98%, 1% 52%);
-}
-
-.cut-v2 {
-  font-family: Georgia, 'Cormorant Garamond', serif;
-  font-style: italic;
-  background-color: #2f6822;
-  background-image: repeating-linear-gradient(15deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 5px), linear-gradient(135deg, #3c7d29, #235017);
-  color: #f3fbe4;
-  clip-path: polygon(2% 0%, 95% 3%, 100% 60%, 97% 100%, 4% 96%, 0% 28%);
-}
-
-.cut-v3 {
-  font-family: 'Trebuchet MS', 'Plus Jakarta Sans', sans-serif;
-  background-color: #95cc3d;
-  background-image: linear-gradient(145deg, #a7dc4a, #7db92a);
-  color: #0f3917;
-  -webkit-text-stroke: 0.7px #08240d;
-  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.42);
-  clip-path: polygon(1% 2%, 99% 0%, 96% 96%, 50% 100%, 2% 97%, 0% 42%);
-}
-
-.cut-v4 {
-  font-family: Impact, 'Arial Black', sans-serif;
-  letter-spacing: 0.5px;
-  background-color: #194d23;
-  background-image: linear-gradient(140deg, #21612c, #123c1a);
-  color: #d9f3a8;
-  -webkit-text-stroke: 0.6px rgba(255, 255, 255, 0.32);
-  clip-path: polygon(0% 1%, 97% 2%, 100% 44%, 98% 99%, 3% 97%, 1% 62%);
-}
-
-.cut-v5 {
-  font-family: 'Book Antiqua', Georgia, serif;
-  background-color: #639e2b;
-  background-image: repeating-linear-gradient(-8deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 5px), linear-gradient(150deg, #74b435, #4f8520);
-  color: #f7fdec;
-  clip-path: polygon(2% 3%, 98% 0%, 99% 68%, 94% 99%, 2% 98%, 0% 34%);
-}
-
-.cut-tilt-0 { transform: rotate(-2.4deg); }
-.cut-tilt-1 { transform: rotate(2deg) translateY(-1px); }
-.cut-tilt-2 { transform: rotate(-1.5deg) translateY(1px); }
-.cut-tilt-3 { transform: rotate(2.6deg); }
 
 .subtitle-botanical-lg {
-  font-size: 1.72rem;
-  gap: 8px 11px;
-}
-
-.subtitle-botanical-lg .sub-cutout-char {
-  padding: 5px 8px;
+  font-size: 2.18rem;
 }
 
 .subtitle-botanical-md {
-  font-size: 1.48rem;
-  gap: 7px 10px;
-}
-
-.subtitle-botanical-md .sub-cutout-char {
-  padding: 4px 7px;
+  font-size: 1.92rem;
 }
 
 .subtitle-botanical-sm {
-  font-size: 1.05rem;
-  gap: 5px 7px;
+  font-size: 1.32rem;
+  line-height: 1.26;
 }
 
-.subtitle-botanical-sm .sub-cutout-char {
-  padding: 3px 5px;
-  gap: 2px;
+.subtitle-botanical-sm .eco-sub-text {
+  -webkit-text-stroke-width: 1.6px;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.28)) drop-shadow(1px 2px 0 #052808) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.38));
 }
 
 .subtitle-botanical-xs {
-  font-size: 0.84rem;
-  gap: 4px 6px;
+  font-size: 1.02rem;
+  line-height: 1.24;
 }
 
-.subtitle-botanical-xs .sub-cutout-word {
-  gap: 1.5px;
+.subtitle-botanical-xs .eco-sub-text {
+  -webkit-text-stroke-width: 1.3px;
+  filter: drop-shadow(0 0.5px 0 rgba(255, 255, 255, 0.24)) drop-shadow(1px 1.5px 0 #052808);
 }
 
-.subtitle-botanical-xs .sub-cutout-char {
-  padding: 2px 3.8px;
+.herb-intent-tile .subtitle-botanical-xs {
+  justify-content: center;
+  font-size: 0.92rem;
 }
 
 .sparkle-icon {
@@ -2178,15 +2091,55 @@ a {
   }
 
   .testimonial-avatar {
-    width: 42px;
-    height: 42px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--herb-lime), #15803d);
+    border: 2px solid rgba(251, 191, 36, 0.55);
     color: #071209;
     font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .testimonial-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pod-photo-banner {
+    width: 100%;
+    height: 118px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid rgba(251, 191, 36, 0.3);
+    margin-bottom: 4px;
+  }
+
+  .pod-photo-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .table-species-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .table-species-thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1.5px solid rgba(251, 191, 36, 0.42);
     flex-shrink: 0;
   }
 
@@ -2515,10 +2468,46 @@ a {
     background: var(--herb-glass);
     border: 1.5px solid var(--herb-border);
     border-radius: var(--radius-card);
-    padding: 22px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 12px;
+  }
+
+  .recipe-photo-banner {
+    position: relative;
+    width: 100%;
+    height: 146px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid rgba(251, 191, 36, 0.28);
+    background: #08180b;
+  }
+
+  .recipe-photo-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .recipe-botanical-card:hover .recipe-photo-banner img {
+    transform: scale(1.05);
+  }
+
+  .recipe-photo-caption {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    background: rgba(5, 14, 7, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    color: #fde047;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
   }
 
   .recipe-card-header {
@@ -2528,14 +2517,10 @@ a {
   }
 
   .recipe-icon-orb {
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
     width: 54px;
     height: 54px;
     border-radius: 15px;
     background: rgba(200, 233, 84, 0.14);
-    border: 1px solid var(--herb-lime);
     border: 1.5px solid var(--herb-lime);
     color: var(--herb-lime-bright);
     display: flex;
@@ -3187,30 +3172,22 @@ a {
     filter: none !important;
   }
 
-  .herb-app-root.modo-sol-activo .sub-cutout-char {
-    box-shadow: none !important;
+  .herb-app-root.modo-sol-activo .eco-sub-text {
+    background-image: linear-gradient(180deg, #4ade80 0%, #22c55e 45%, #15803d 100%) !important;
+    -webkit-text-stroke: 2.2px #000000 !important;
+    filter: drop-shadow(1px 1.5px 0 #000000) !important;
+  }
+
+  .herb-app-root.modo-sol-activo .recipe-photo-banner,
+  .herb-app-root.modo-sol-activo .pod-photo-banner,
+  .herb-app-root.modo-sol-activo .table-species-thumb {
+    border: 2.5px solid #000000 !important;
+  }
+
+  .herb-app-root.modo-sol-activo .recipe-photo-caption {
+    background: #fde047 !important;
+    color: #000000 !important;
     border: 1.5px solid #000000 !important;
-    clip-path: none !important;
-  }
-
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v0,
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v2,
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v4 {
-    background: #14532d !important;
-    color: #ffffff !important;
-    -webkit-text-stroke: 0 !important;
-  }
-
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v1,
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v3,
-  .herb-app-root.modo-sol-activo .sub-cutout-char.cut-v5 {
-    background: #bbf7d0 !important;
-    color: #000000 !important;
-    -webkit-text-stroke: 0 !important;
-  }
-
-  .herb-app-root.modo-sol-activo .sub-cutout-punct {
-    color: #000000 !important;
   }
 
   .herb-app-root.modo-sol-activo .hero-leaf-title-wrapper {
@@ -3567,19 +3544,19 @@ a {
     }
 
     .subtitle-botanical-lg {
-      font-size: 1.32rem;
+      font-size: 1.58rem;
     }
 
     .subtitle-botanical-md {
-      font-size: 1.15rem;
+      font-size: 1.42rem;
     }
 
     .subtitle-botanical-sm {
-      font-size: 0.9rem;
+      font-size: 1.08rem;
     }
 
     .subtitle-botanical-xs {
-      font-size: 0.76rem;
+      font-size: 0.9rem;
     }
 
     .bundles-3grid,

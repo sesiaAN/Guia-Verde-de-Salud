@@ -451,7 +451,7 @@ const ESPECIES_LORETO_TABLA = [
   { num: 22, nombre: 'Amor seco', parte: 'Hojas y partes aéreas', uso: 'Inflamaciones leves y molestias urinarias tradicionales.' },
   { num: 23, nombre: 'Abuta', parte: 'Corteza y raíces', uso: 'Cólicos menstruales y dolores de espalda en el bosque.' },
   { num: 24, nombre: 'Clavo huasca', parte: 'Corteza', uso: 'Macerados tradicionales vigorizantes y dolor muscular.' },
-  { num: 25, nombre: 'Amasisa', parte: 'Corteza y hojas', uso: 'Baños corporales externos y cicatrización de contusiones.' },
+  { num: 25, nombre: 'Amasisa', imagen: 'images/plantas/20_amasisa.jpg', parte: 'Corteza y hojas', uso: 'Baños corporales externos y cicatrización de contusiones.' },
   { num: 26, nombre: 'Ayahuma', parte: 'Fruto', uso: 'Emplastos tradicionales y baños contra dolores reumáticos.' },
   { num: 27, nombre: 'Huito (Jagua)', parte: 'Fruto', uso: 'Tinte protector contra zancudos y cuidado dérmico y capilar.' },
   { num: 28, nombre: 'Azúcar huayo', parte: 'Corteza', uso: 'Afecciones bronquiales y debilidad física general.' },
@@ -474,6 +474,7 @@ const TESTIMONIOS_INICIALES = [
   {
     id: 1,
     nombre: 'Doña Rosaura Huamán',
+    avatarImagen: 'images/sabio_kukama.jpg',
     comunidad: 'Comunidad Mazán, Río Napo',
     estrellas: 5,
     fecha: 'Hace 3 días',
@@ -482,6 +483,7 @@ const TESTIMONIOS_INICIALES = [
   {
     id: 2,
     nombre: 'Profesor Elmer Silva',
+    avatarImagen: 'images/sabio_ticuna.jpg',
     comunidad: 'Bellavista Nanay',
     estrellas: 5,
     fecha: 'Hace 1 semana',
@@ -490,12 +492,38 @@ const TESTIMONIOS_INICIALES = [
   {
     id: 3,
     nombre: 'Segundo Manihuari',
+    avatarImagen: 'images/red-fluvial.jpg',
     comunidad: 'Pueblo de Nauta, Río Marañón',
     estrellas: 4,
     fecha: 'Hace 2 semanas',
     mensaje: 'La calculadora de tiempo fluvial es muy exacta con peque-peque y bote a motor. Nos da tranquilidad saber cuántas ampollas y balones de oxígeno hay en el centro de salud.'
   }
 ];
+
+function resolverTestimonioAvatar(t) {
+  if (t?.avatarImagen) return t.avatarImagen;
+  if (t?.id === 1) return 'images/sabio_kukama.jpg';
+  if (t?.id === 2) return 'images/sabio_ticuna.jpg';
+  if (t?.id === 3) return 'images/red-fluvial.jpg';
+  return '';
+}
+
+function resolverRecetaImagen(r) {
+  if (r?.imagen) {
+    return { src: r.imagen, caption: r.imagenCaption || 'Planta Medicinal Amazónica' };
+  }
+  const meta = resolverRecetaMeta(r);
+  if (r?.id === 1) return { src: 'images/plantas/11_guayaba.jpg', caption: 'Hojas y fruto real de Guayaba' };
+  if (r?.id === 2) return { src: 'images/plantas/14_sangre_grado.jpg', caption: 'Látex natural de Sangre de Grado' };
+  const mapaImagenes = {
+    hoja: { src: 'images/plantas/4_matico.jpg', caption: 'Hojas medicinales del Botiquín Amazónico' },
+    fruto: { src: 'images/plantas/19_bolsa_mullaca.jpg', caption: 'Fruto medicinal del Botiquín Amazónico' },
+    corteza: { src: 'images/plantas/16_una_gato.jpg', caption: 'Corteza amazónica verificada' },
+    infusion: { src: 'images/plantas/12_hierba_luisa.jpg', caption: 'Planta aromática para infusión tradicional' },
+    emplasto: { src: 'images/plantas/20_amasisa.jpg', caption: 'Planta amazónica de uso externo tradicional' }
+  };
+  return mapaImagenes[meta.id] || mapaImagenes.hoja;
+}
 
 const FRASES_MOTIVACIONALES_INICIALES = [
   {
@@ -702,37 +730,13 @@ const SABIOS_COMUNIDAD = [
 ];
 
 /**
- * Renderiza subtítulos con el diseño de letras recortadas en papel verde estilo collage botánico (solo subtítulos).
+ * Renderiza subtítulos con el diseño "Eco Text" verde brillante y redondeado (solo subtítulos).
  */
 function BotanicalSubtitle({ as: Tag = 'h2', text, size = 'md', icon = '', className = '' }) {
-  const words = text.trim().split(/\s+/);
-  let globalIdx = 0;
-
   return (
     <Tag className={`subtitle-botanical subtitle-botanical-${size} ${className}`.trim()}>
       {icon && <span className="sparkle-icon" aria-hidden="true">{icon}</span>}
-      {words.map((word, wIdx) => (
-        <span key={wIdx} className="sub-cutout-word">
-          {Array.from(word).map((ch, cIdx) => {
-            const isAlphaNum = /[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ0-9]/.test(ch);
-            if (!isAlphaNum) {
-              return (
-                <span key={cIdx} className="sub-cutout-punct">
-                  {ch}
-                </span>
-              );
-            }
-            const variant = globalIdx % 6;
-            const tilt = (globalIdx * 7 + wIdx) % 4;
-            globalIdx += 1;
-            return (
-              <span key={cIdx} className={`sub-cutout-char cut-v${variant} cut-tilt-${tilt}`}>
-                {ch}
-              </span>
-            );
-          })}
-        </span>
-      ))}
+      <span className="eco-sub-text">{text.trim()}</span>
       {icon && <span className="sparkle-icon" aria-hidden="true">{icon}</span>}
     </Tag>
   );
@@ -1498,7 +1502,7 @@ export default function App() {
             </div>
 
             <div className="herb-intent-tile" onClick={() => scrollToId('botiquin-section')}>
-              <div className="herb-intent-img-box"><img src="images/red-fluvial.jpg" alt="Botiquín Natural" /></div>
+              <div className="herb-intent-img-box"><img src="images/plantas/4_matico.jpg" alt="Botiquín Natural" /></div>
               <BotanicalSubtitle as="h4" text="Botiquín Natural" size="xs" />
               <span className="intent-sub">20 plantas amazónicas reales.</span>
             </div>
@@ -1511,7 +1515,7 @@ export default function App() {
         <div className="herb-science-showcase">
           <div className="herb-sphere-telemetry">
             <div className="herb-orb-frame">
-              <img src="images/mordedura-serpiente.jpg" alt="Protocolo Clínico Amazónico" />
+              <img src="images/doctora_loreto.jpg" alt="Validación Clínica MINSA y Posta Médica Fluvial" />
             </div>
             <div className="herb-telemetry-card">
               <div className="telemetry-top-row">
@@ -1721,6 +1725,9 @@ export default function App() {
           </div>
 
           <div className="herb-leaf-pod">
+            <div className="pod-photo-banner">
+              <img src="images/red-fluvial.jpg" alt="Red de Salud Fluvial y Transporte en Loreto" />
+            </div>
             <BotanicalSubtitle as="h3" text="Nuestra Red de Salud Fluvial" size="sm" />
             <div className="herb-pod-row">
               <div className="herb-pod-ico">🏥</div>
@@ -1992,7 +1999,14 @@ export default function App() {
                   const badges = getParteBadges(item.parte);
                   return (
                     <tr key={idx}>
-                      <td style={{ fontWeight: 800, color: 'var(--herb-lime-bright)' }}>{item.nombre}</td>
+                      <td>
+                        <div className="table-species-cell">
+                          {item.imagen && (
+                            <img src={item.imagen} alt={item.nombre} className="table-species-thumb" />
+                          )}
+                          <span style={{ fontWeight: 800, color: 'var(--herb-lime-bright)' }}>{item.nombre}</span>
+                        </div>
+                      </td>
                       <td>
                         <div className="parte-pills-wrap">
                           {badges.map((b, bIdx) => (
@@ -2172,20 +2186,29 @@ export default function App() {
               </div>
 
               <div className="testimonials-cards-grid">
-                {testimonios.map((t) => (
-                  <div key={t.id} className="testimonial-display-card">
-                    <div className="testimonial-card-header">
-                      <div className="testimonial-avatar">{t.nombre.charAt(0).toUpperCase()}</div>
-                      <div className="testimonial-meta">
-                        <h5>{t.nombre}</h5>
-                        <small>📍 {t.comunidad} • {t.fecha}</small>
+                {testimonios.map((t) => {
+                  const avatarSrc = resolverTestimonioAvatar(t);
+                  return (
+                    <div key={t.id} className="testimonial-display-card">
+                      <div className="testimonial-card-header">
+                        <div className="testimonial-avatar">
+                          {avatarSrc ? (
+                            <img src={avatarSrc} alt={t.nombre} />
+                          ) : (
+                            t.nombre.charAt(0).toUpperCase()
+                          )}
+                        </div>
+                        <div className="testimonial-meta">
+                          <h5>{t.nombre}</h5>
+                          <small>📍 {t.comunidad} • {t.fecha}</small>
+                        </div>
                       </div>
+                      <div className="testimonial-stars-display">{'★'.repeat(t.estrellas)}{'☆'.repeat(5 - t.estrellas)}</div>
+                      <p className="testimonial-card-text">“{t.mensaje}”</p>
+                      <div className="testimonial-verified-badge">✓ Testimonio Comunitario Verificado</div>
                     </div>
-                    <div className="testimonial-stars-display">{'★'.repeat(t.estrellas)}{'☆'.repeat(5 - t.estrellas)}</div>
-                    <p className="testimonial-card-text">“{t.mensaje}”</p>
-                    <div className="testimonial-verified-badge">✓ Testimonio Comunitario Verificado</div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -2338,10 +2361,15 @@ export default function App() {
             <div className="recipes-cards-grid">
               {recetasFiltradas.map((r) => {
                 const metaIcono = resolverRecetaMeta(r);
+                const imgReceta = resolverRecetaImagen(r);
                 const recetaAudioId = `receta-${r.id}`;
                 const isRecetaSpeaking = speakingTargetId === recetaAudioId;
                 return (
                   <div key={r.id} className={`recipe-botanical-card ${isRecetaSpeaking ? 'is-speaking-card' : ''}`}>
+                    <div className="recipe-photo-banner">
+                      <img src={imgReceta.src} alt={r.nombre} />
+                      <span className="recipe-photo-caption">📷 {imgReceta.caption}</span>
+                    </div>
                     <div className="recipe-card-header">
                       <div className={`recipe-icon-orb recipe-orb--${metaIcono.id}`} title={metaIcono.badge}>
                         <RecetaTipoSvg tipo={metaIcono.id} />
