@@ -23,25 +23,25 @@
    ========================================================================== */
 
 :root {
-  --herb-bg-deep: #071209;
-  --herb-bg-mid: #0c1d10;
-  --herb-bg-glow: #132c18;
-  --herb-glass: rgba(16, 34, 19, 0.68);
-  --herb-glass-strong: rgba(12, 26, 15, 0.86);
-  --herb-glass-soft: rgba(24, 48, 28, 0.52);
+  --herb-bg-deep: #051007;
+  --herb-bg-mid: #09190d;
+  --herb-bg-glow: #102916;
+  --herb-glass: rgba(12, 28, 15, 0.64);
+  --herb-glass-strong: rgba(8, 20, 10, 0.84);
+  --herb-glass-soft: rgba(20, 44, 24, 0.5);
 
-  --herb-lime: #c8e954;
-  --herb-lime-bright: #dcf772;
-  --herb-lime-hover: #b4da38;
-  --herb-lime-glow: rgba(200, 233, 84, 0.32);
+  --herb-lime: #f5b82e;
+  --herb-lime-bright: #fde047;
+  --herb-lime-hover: #eab308;
+  --herb-lime-glow: rgba(245, 184, 46, 0.36);
 
   --herb-mint: #dcfce7;
   --herb-text: #f3f7f2;
-  --herb-text-soft: #bfd1bf;
-  --herb-text-muted: #8ea690;
+  --herb-text-soft: #c7d6c7;
+  --herb-text-muted: #93ab95;
 
-  --herb-border: rgba(212, 238, 117, 0.2);
-  --herb-border-light: rgba(255, 255, 255, 0.12);
+  --herb-border: rgba(251, 191, 36, 0.25);
+  --herb-border-light: rgba(255, 255, 255, 0.14);
 
   --alert-red: #f87171;
   --alert-red-solid: #dc2626;
@@ -97,11 +97,11 @@ a {
 .herb-app-root {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 75% 8%, rgba(168, 224, 82, 0.18) 0%, transparent 42%),
-    radial-gradient(circle at 18% 28%, rgba(62, 145, 76, 0.15) 0%, transparent 38%),
-    radial-gradient(circle at 82% 54%, rgba(145, 210, 80, 0.14) 0%, transparent 42%),
-    radial-gradient(circle at 15% 78%, rgba(68, 152, 82, 0.16) 0%, transparent 40%),
-    linear-gradient(180deg, #071209 0%, #0b1c0f 30%, #07130a 65%, #050d07 100%);
+    radial-gradient(circle at 75% 8%, rgba(245, 184, 46, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 18% 28%, rgba(34, 139, 64, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 82% 54%, rgba(217, 119, 6, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 15% 78%, rgba(34, 120, 56, 0.18) 0%, transparent 40%),
+    linear-gradient(180deg, #051007 0%, #09190d 32%, #061208 68%, #040b05 100%);
   color: var(--herb-text);
   position: relative;
   overflow-x: hidden;
@@ -176,10 +176,10 @@ a {
   position: sticky;
   top: 0;
   z-index: 1000;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  background: rgba(7, 18, 9, 0.82);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  background: rgba(5, 14, 7, 0.78);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.16);
   padding: 13px 38px;
   display: flex;
   align-items: center;
@@ -254,6 +254,33 @@ a {
   flex-shrink: 0;
 }
 
+.nav-icon-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  color: #f3f7f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.nav-icon-circle-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.nav-icon-circle-btn:hover {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #051007;
+  border-color: #fde047;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(245, 184, 46, 0.35);
+}
+
 /* Botón Modo Sol */
 .btn-sun-mode {
   background: rgba(255, 243, 176, 0.14);
@@ -295,25 +322,25 @@ a {
 }
 
 /* ==========================================================================
-   BOTONES ESTILO HERBORIA (LIME PILL & CIRCLE ARROW)
+   BOTONES ESTILO BOTÁNICO DORADO (AMBER/GOLD PILL & CIRCLE ARROW)
    ========================================================================== */
 .btn-herb-lime {
-  background: var(--herb-lime);
-  color: #08130a;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color: #071209;
   font-size: 0.96rem;
   font-weight: 800;
   padding: 13px 26px;
   border-radius: var(--radius-pill);
-  box-shadow: 0 8px 26px var(--herb-lime-glow);
+  box-shadow: 0 8px 26px var(--herb-lime-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
 
 .btn-herb-lime:hover {
-  background: var(--herb-lime-bright);
+  background: linear-gradient(135deg, #fef08a 0%, #fbbf24 100%);
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(200, 233, 84, 0.45);
+  box-shadow: 0 12px 32px rgba(245, 184, 46, 0.48);
 }
 
 .btn-herb-glass {
@@ -617,8 +644,8 @@ a {
   width: 112%;
   height: 76%;
   border-radius: 50%;
-  border: 2px solid rgba(180, 240, 200, 0.25);
-  background: linear-gradient(125deg, rgba(200, 233, 84, 0.08), rgba(145, 235, 210, 0.04), transparent);
+  border: 2px solid rgba(251, 191, 36, 0.28);
+  background: linear-gradient(125deg, rgba(251, 191, 36, 0.12), rgba(74, 222, 128, 0.05), transparent);
   transform: rotate(-14deg);
   pointer-events: none;
   z-index: 1;
@@ -631,9 +658,10 @@ a {
   max-width: 440px;
   border-radius: 230px 230px 32px 32px;
   overflow: hidden;
-  border: 2px solid rgba(200, 233, 84, 0.35);
+  border: 2px solid rgba(251, 191, 36, 0.4);
   background: var(--herb-glass-strong);
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(200, 233, 84, 0.14);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.68), inset 0 0 42px rgba(245, 184, 46, 0.14);
 }
 
 .herb-glass-dome img {
@@ -748,44 +776,54 @@ a {
 
 .herb-intention-cards-row {
   display: grid;
-  grid-template-columns: repeat(6, minmax(130px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(6, minmax(125px, 1fr));
+  gap: 16px;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding: 6px 4px 8px 4px;
 }
 
 .herb-intent-tile {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(212, 238, 117, 0.18);
-  border-radius: 20px;
-  padding: 12px 10px 14px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  padding: 8px 6px 10px 6px;
   text-align: center;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
 }
 
 .herb-intent-tile:hover {
-  transform: translateY(-4px);
-  border-color: var(--herb-lime);
-  background: rgba(200, 233, 84, 0.1);
+  transform: translateY(-6px);
+  border-color: rgba(251, 191, 36, 0.32);
+  background: rgba(245, 184, 46, 0.07);
 }
 
 .herb-intent-img-box {
-  width: 100%;
-  height: 82px;
-  border-radius: 14px;
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 4px;
+  background: linear-gradient(145deg, rgba(252, 211, 77, 0.72), rgba(20, 83, 45, 0.55));
+  border: 1.5px solid rgba(252, 211, 77, 0.75);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 22px rgba(245, 184, 46, 0.26);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.herb-intent-tile:hover .herb-intent-img-box {
+  transform: scale(1.06);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.6), 0 0 28px rgba(252, 211, 77, 0.45);
 }
 
 .herb-intent-img-box img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 50%;
 }
 
 .herb-intent-tile span.intent-sub {
@@ -2361,6 +2399,85 @@ a {
   color: var(--herb-text-soft);
 }
 
+/* ==========================================================================
+   8.5 BARRA CENTRALIZADA DE SUSCRIPCIÓN / RED COMUNITARIA (CÁPSULA CRISTAL)
+   ========================================================================== */
+.herb-subscribe-section {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 42px auto 48px auto;
+  padding: 0 36px;
+}
+
+.herb-subscribe-capsule {
+  background: linear-gradient(125deg, rgba(16, 40, 20, 0.82), rgba(9, 25, 12, 0.72), rgba(32, 54, 22, 0.78));
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1.5px solid rgba(251, 191, 36, 0.34);
+  border-radius: var(--radius-pill);
+  padding: 24px 36px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 26px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 38px rgba(245, 184, 46, 0.12);
+}
+
+.herb-subscribe-copy h3 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.herb-subscribe-copy p {
+  font-size: 0.84rem;
+  color: var(--herb-text-soft);
+  margin-top: 4px;
+}
+
+.herb-subscribe-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(5, 14, 7, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-pill);
+  padding: 6px 6px 6px 18px;
+}
+
+.herb-subscribe-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.herb-subscribe-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.herb-subscribe-input::placeholder {
+  color: var(--herb-text-muted);
+}
+
+.herb-subscribe-confirm {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fcd34d;
+  text-align: center;
+}
+
 .herb-trust-item span.t-ico {
   font-size: 1.35rem;
 }
@@ -2448,11 +2565,13 @@ a {
     box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.85), 0 0 10px #22c55e;
     opacity: 1;
   }
+
   70% {
     transform: scale(1.15);
     box-shadow: 0 0 0 9px rgba(74, 222, 128, 0), 0 0 16px #4ade80;
     opacity: 0.88;
   }
+
   100% {
     transform: scale(0.95);
     box-shadow: 0 0 0 0 rgba(74, 222, 128, 0), 0 0 10px #22c55e;
@@ -2920,6 +3039,41 @@ body.modo-sol-activo html {
   border: 3px solid #000000 !important;
 }
 
+.herb-app-root.modo-sol-activo .nav-icon-circle-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2.5px solid #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .herb-intent-img-box {
+  background: #fde047 !important;
+  border: 3px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+.herb-app-root.modo-sol-activo .herb-subscribe-capsule {
+  background: #ffffff !important;
+  border: 3px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+.herb-app-root.modo-sol-activo .herb-subscribe-copy h3,
+.herb-app-root.modo-sol-activo .herb-subscribe-copy p,
+.herb-app-root.modo-sol-activo .herb-subscribe-confirm {
+  color: #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .herb-subscribe-form {
+  background: #ffffff !important;
+  border: 2.5px solid #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .herb-subscribe-input {
+  background: transparent !important;
+  border: none !important;
+  color: #000000 !important;
+}
+
 /* ==========================================================================
    11. RESPONSIVE DESIGN
    ========================================================================== */
@@ -2953,6 +3107,13 @@ body.modo-sol-activo html {
   .herb-footer-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .herb-subscribe-capsule {
+    grid-template-columns: 1fr;
+    border-radius: 28px;
+    padding: 22px 24px;
+    text-align: center;
+  }
 }
 
 @media (max-width: 680px) {
@@ -2962,6 +3123,17 @@ body.modo-sol-activo html {
 
   .nav-herb-links {
     display: none;
+  }
+
+  .herb-subscribe-section {
+    padding: 0 16px;
+  }
+
+  .herb-subscribe-form {
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 12px;
+    align-items: stretch;
   }
 
   .herb-hero,
@@ -3065,6 +3237,20 @@ body.modo-sol-activo html {
       </div>
 
       <div class="nav-herb-actions">
+        <button type="button" class="nav-icon-circle-btn" onclick="irABusquedaHtml()" title="Buscar plantas o síntomas en el Botiquín" aria-label="Buscar plantas o síntomas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+
+        <button type="button" class="nav-icon-circle-btn" onclick="document.getElementById('comunidad-section').scrollIntoView({behavior:'smooth'})" title="Espacio Comunitario y Perfil de Aportantes" aria-label="Ir al Espacio Comunitario">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+        </button>
+
         <button id="btnModoSol" class="btn-sun-mode" onclick="toggleModoSol()" title="Activar o desactivar Modo Sol (Alto Contraste para exteriores)">
           <span id="icoModoSol">☀️</span>
           <span id="txtModoSol">Modo Sol</span>
@@ -3850,6 +4036,29 @@ body.modo-sol-activo html {
         <div class="herb-trust-item"><span class="t-ico">⏱️</span><span>Rutas Fluviales Exactas</span></div>
         <div class="herb-trust-item"><span class="t-ico">🩺</span><span>Protocolos MINSA</span></div>
         <div class="herb-trust-item"><span class="t-ico">☀️</span><span>Modo Sol Alto Contraste</span></div>
+      </div>
+    </section>
+
+    <!-- 9.5 BARRA CENTRALIZADA DE SUSCRIPCIÓN / RED COMUNITARIA -->
+    <section class="herb-subscribe-section" aria-label="Suscripción comunitaria">
+      <div class="herb-subscribe-capsule">
+        <div class="herb-subscribe-copy">
+          <h3>Únete a la Red Comunitaria</h3>
+          <p>Recibe nuevas fichas botánicas, alertas fluviales y actualizaciones de salud para tu cuenca.</p>
+        </div>
+        <div>
+          <form class="herb-subscribe-form" onsubmit="registrarSuscripcion(event)">
+            <div class="herb-subscribe-input-wrap">
+              <span aria-hidden="true">✉️</span>
+              <input id="txtSuscripcionContacto" type="text" class="herb-subscribe-input" placeholder="Ingresa tu correo o contacto comunitario..." required />
+            </div>
+            <button type="submit" class="btn-herb-lime">
+              <span>Suscribirme</span>
+              <span>→</span>
+            </button>
+          </form>
+          <div id="msgSuscripcionConfirm" class="herb-subscribe-confirm" style="display: none;"></div>
+        </div>
       </div>
     </section>
 
@@ -5242,6 +5451,33 @@ body.modo-sol-activo html {
         if (bTest) bTest.style.display = 'none';
         if (bMot) bMot.style.display = 'none';
         if (bRec) bRec.style.display = 'block';
+      }
+    }
+
+    function irABusquedaHtml() {
+      const sec = document.getElementById('botiquin-section');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        const inp = document.getElementById('inputBusquedaBotiquin');
+        if (inp) inp.focus();
+      }, 350);
+    }
+
+    function registrarSuscripcion(e) {
+      e.preventDefault();
+      const inp = document.getElementById('txtSuscripcionContacto');
+      const msg = document.getElementById('msgSuscripcionConfirm');
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      try {
+        const prev = JSON.parse(localStorage.getItem('guiaverde_suscriptores') || '[]');
+        localStorage.setItem('guiaverde_suscriptores', JSON.stringify([{ contacto: val, fecha: new Date().toISOString() }, ...prev]));
+      } catch {}
+      inp.value = '';
+      if (msg) {
+        msg.innerText = '¡Registro guardado! Recibirás boletines comunitarios y actualizaciones de la guía.';
+        msg.style.display = 'block';
       }
     }
 

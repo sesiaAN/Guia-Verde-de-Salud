@@ -1093,6 +1093,30 @@ export default function App() {
   // Filtros y Búsqueda del Botiquín Natural (30 Plantas y Remedios)
   const [botiquinFiltro, setBotiquinFiltro] = useState('todos');
   const [botiquinBusqueda, setBotiquinBusqueda] = useState('');
+  const botiquinSearchRef = useRef(null);
+
+  // Barra de Suscripción / Red Comunitaria Offline
+  const [suscripcionContacto, setSuscripcionContacto] = useState('');
+  const [suscripcionMensaje, setSuscripcionMensaje] = useState('');
+
+  const handleSuscripcion = (e) => {
+    e.preventDefault();
+    const val = suscripcionContacto.trim();
+    if (!val) return;
+    try {
+      const prev = JSON.parse(localStorage.getItem('guiaverde_suscriptores') || '[]');
+      localStorage.setItem('guiaverde_suscriptores', JSON.stringify([{ contacto: val, fecha: new Date().toISOString() }, ...prev]));
+    } catch {}
+    setSuscripcionContacto('');
+    setSuscripcionMensaje('¡Registro guardado! Recibirás boletines comunitarios y actualizaciones de la guía.');
+  };
+
+  const irABusqueda = () => {
+    scrollToId('botiquin-section');
+    setTimeout(() => {
+      if (botiquinSearchRef.current) botiquinSearchRef.current.focus();
+    }, 350);
+  };
 
   // Estados de la Calculadora Fluvial
   const [calcCuenca, setCalcCuenca] = useState('napo');
@@ -1229,6 +1253,32 @@ export default function App() {
         </div>
 
         <div className="nav-herb-actions">
+          <button
+            type="button"
+            className="nav-icon-circle-btn"
+            onClick={irABusqueda}
+            title="Buscar plantas o síntomas en el Botiquín"
+            aria-label="Buscar plantas o síntomas"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            className="nav-icon-circle-btn"
+            onClick={() => scrollToId('comunidad-section')}
+            title="Espacio Comunitario y Perfil de Aportantes"
+            aria-label="Ir al Espacio Comunitario"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 20a7 7 0 0 1 14 0" />
+            </svg>
+          </button>
+
           <button
             className="btn-sun-mode"
             onClick={() => setModoSol(prev => !prev)}
@@ -1638,6 +1688,7 @@ export default function App() {
           <div className="herb-search-box">
             <span className="herb-search-ico">🔍</span>
             <input
+              ref={botiquinSearchRef}
               type="text"
               placeholder="Buscar planta, síntoma (ej. kion, tos, fiebre, estómago, uña de gato)..."
               value={botiquinBusqueda}
@@ -2132,6 +2183,38 @@ export default function App() {
           <div className="herb-trust-item"><span className="t-ico">⏱️</span><span>Rutas Fluviales Exactas</span></div>
           <div className="herb-trust-item"><span className="t-ico">🩺</span><span>Protocolos MINSA</span></div>
           <div className="herb-trust-item"><span className="t-ico">☀️</span><span>Modo Sol Alto Contraste</span></div>
+        </div>
+      </section>
+
+      {/* 9.5 BARRA CENTRALIZADA DE SUSCRIPCIÓN / RED COMUNITARIA */}
+      <section className="herb-subscribe-section" aria-label="Suscripción comunitaria">
+        <div className="herb-subscribe-capsule">
+          <div className="herb-subscribe-copy">
+            <h3>Únete a la Red Comunitaria</h3>
+            <p>Recibe nuevas fichas botánicas, alertas fluviales y actualizaciones de salud para tu cuenca.</p>
+          </div>
+          <div>
+            <form className="herb-subscribe-form" onSubmit={handleSuscripcion}>
+              <div className="herb-subscribe-input-wrap">
+                <span aria-hidden="true">✉️</span>
+                <input
+                  type="text"
+                  className="herb-subscribe-input"
+                  placeholder="Ingresa tu correo o contacto comunitario..."
+                  value={suscripcionContacto}
+                  onChange={(e) => setSuscripcionContacto(e.target.value)}
+                  required
+                />
+              </div>
+              <button type="submit" className="btn-herb-lime">
+                <span>Suscribirme</span>
+                <span>→</span>
+              </button>
+            </form>
+            {suscripcionMensaje && (
+              <div className="herb-subscribe-confirm">{suscripcionMensaje}</div>
+            )}
+          </div>
         </div>
       </section>
 
