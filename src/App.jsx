@@ -702,23 +702,38 @@ const SABIOS_COMUNIDAD = [
 ];
 
 /**
- * Renderiza subtítulos con el diseño combinado de las 2 primeras letras botánicas:
- * palabras pares con el diseño menta + hojas (Imagen 1) y palabras impares con el diseño guacamayo + selva (Imagen 2).
+ * Renderiza subtítulos con el diseño de letras recortadas en papel verde estilo collage botánico (solo subtítulos).
  */
 function BotanicalSubtitle({ as: Tag = 'h2', text, size = 'md', icon = '', className = '' }) {
   const words = text.trim().split(/\s+/);
+  let globalIdx = 0;
+
   return (
     <Tag className={`subtitle-botanical subtitle-botanical-${size} ${className}`.trim()}>
-      {icon && <span className="sparkle-icon">{icon}</span>}
-      {words.map((word, idx) => (
-        <Fragment key={idx}>
-          <span className={idx % 2 === 0 ? 'sub-leaf-mint' : 'sub-leaf-macaw'}>
-            {word}
-          </span>
-          {idx < words.length - 1 ? ' ' : ''}
-        </Fragment>
+      {icon && <span className="sparkle-icon" aria-hidden="true">{icon}</span>}
+      {words.map((word, wIdx) => (
+        <span key={wIdx} className="sub-cutout-word">
+          {Array.from(word).map((ch, cIdx) => {
+            const isAlphaNum = /[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ0-9]/.test(ch);
+            if (!isAlphaNum) {
+              return (
+                <span key={cIdx} className="sub-cutout-punct">
+                  {ch}
+                </span>
+              );
+            }
+            const variant = globalIdx % 6;
+            const tilt = (globalIdx * 7 + wIdx) % 4;
+            globalIdx += 1;
+            return (
+              <span key={cIdx} className={`sub-cutout-char cut-v${variant} cut-tilt-${tilt}`}>
+                {ch}
+              </span>
+            );
+          })}
+        </span>
       ))}
-      {icon && <span className="sparkle-icon">{icon}</span>}
+      {icon && <span className="sparkle-icon" aria-hidden="true">{icon}</span>}
     </Tag>
   );
 }
