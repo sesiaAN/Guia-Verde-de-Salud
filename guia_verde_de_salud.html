@@ -3643,14 +3643,14 @@ a {
       position: fixed;
       top: 0;
       left: 0;
-      width: 44px;
-      height: 38px;
+      width: 42px;
+      height: 44px;
       pointer-events: none;
       z-index: 99999;
       opacity: 0;
       will-change: transform, opacity;
       transition: opacity 0.18s ease;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.36));
     }
 
     .sapito-cursor-follower.is-visible {
@@ -4712,7 +4712,7 @@ a {
     <div id="sapitoCursorLayer" class="sapito-cursor-layer" aria-hidden="true">
       <div id="sapitoTrailContainer" class="sapito-trail-container"></div>
       <div id="sapitoCursorFollower" class="sapito-cursor-follower">
-        <img src="images/sapito_cursor.png" alt="" draggable="false" />
+        <img src="images/sapito_frasco_cursor.png" alt="" draggable="false" />
       </div>
     </div>
   </div>
@@ -6281,6 +6281,23 @@ a {
     const SAPITO_FLOWER_PINK_HTML =
       '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fbcfe8" stroke="#be185d" stroke-width="0.75"><circle cx="12" cy="6.2" r="3.4"/><circle cx="17.5" cy="10.2" r="3.4"/><circle cx="15.4" cy="16.6" r="3.4"/><circle cx="8.6" cy="16.6" r="3.4"/><circle cx="6.5" cy="10.2" r="3.4"/></g><circle cx="12" cy="11.8" r="2.6" fill="#fef08a" stroke="#eab308" stroke-width="0.6"/></svg>';
 
+    const SAPITO_FLOWER_YELLOW_HTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fef08a" stroke="#ca8a04" stroke-width="0.8"><circle cx="12" cy="6.2" r="3.4"/><circle cx="17.5" cy="10.2" r="3.4"/><circle cx="15.4" cy="16.6" r="3.4"/><circle cx="8.6" cy="16.6" r="3.4"/><circle cx="6.5" cy="10.2" r="3.4"/></g><circle cx="12" cy="11.8" r="2.6" fill="#f97316" stroke="#c2410c" stroke-width="0.55"/></svg>';
+
+    const SAPITO_LEAF_GREEN_HTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5C12 5 6.5 9.2 6.5 15.8c0 1.2.4 2.4 1 3.2 6.6-.2 11.5-4.8 11.5-14Z" fill="#84cc16" stroke="#14532d" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.8 18.8c2.4-2.9 5.8-5.9 9.8-8.6" fill="none" stroke="#14532d" stroke-width="1.1" stroke-linecap="round"/></svg>';
+
+    const SAPITO_TRAIL_ITEMS_HTML = [
+      SAPITO_FLOWER_WHITE_HTML,
+      SAPITO_FLOWER_PINK_HTML,
+      SAPITO_FLOWER_YELLOW_HTML,
+      SAPITO_LEAF_GREEN_HTML,
+      SAPITO_FLOWER_PINK_HTML,
+      SAPITO_FLOWER_WHITE_HTML,
+      SAPITO_LEAF_GREEN_HTML,
+      SAPITO_FLOWER_YELLOW_HTML
+    ];
+
     function iniciarCursorSapito() {
       if (!window.matchMedia) return;
       const fineMouseQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -6337,7 +6354,7 @@ a {
         p.style.setProperty('--tx', `${driftX}px`);
         p.style.setProperty('--ty', `${driftY}px`);
         p.style.setProperty('--rot', `${rot}deg`);
-        p.innerHTML = flowerStep % 2 === 0 ? SAPITO_FLOWER_WHITE_HTML : SAPITO_FLOWER_PINK_HTML;
+        p.innerHTML = SAPITO_TRAIL_ITEMS_HTML[flowerStep % SAPITO_TRAIL_ITEMS_HTML.length];
         flowerStep += 1;
 
         trailEl.appendChild(p);

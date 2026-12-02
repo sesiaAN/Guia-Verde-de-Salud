@@ -3625,14 +3625,14 @@ a {
       position: fixed;
       top: 0;
       left: 0;
-      width: 44px;
-      height: 38px;
+      width: 42px;
+      height: 44px;
       pointer-events: none;
       z-index: 99999;
       opacity: 0;
       will-change: transform, opacity;
       transition: opacity 0.18s ease;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.36));
     }
 
     .sapito-cursor-follower.is-visible {

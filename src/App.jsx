@@ -983,6 +983,23 @@ const SAPITO_FLOWER_WHITE =
 const SAPITO_FLOWER_PINK =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fbcfe8" stroke="#be185d" stroke-width="0.75"><circle cx="12" cy="6.2" r="3.4"/><circle cx="17.5" cy="10.2" r="3.4"/><circle cx="15.4" cy="16.6" r="3.4"/><circle cx="8.6" cy="16.6" r="3.4"/><circle cx="6.5" cy="10.2" r="3.4"/></g><circle cx="12" cy="11.8" r="2.6" fill="#fef08a" stroke="#eab308" stroke-width="0.6"/></svg>';
 
+const SAPITO_FLOWER_YELLOW =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fef08a" stroke="#ca8a04" stroke-width="0.8"><circle cx="12" cy="6.2" r="3.4"/><circle cx="17.5" cy="10.2" r="3.4"/><circle cx="15.4" cy="16.6" r="3.4"/><circle cx="8.6" cy="16.6" r="3.4"/><circle cx="6.5" cy="10.2" r="3.4"/></g><circle cx="12" cy="11.8" r="2.6" fill="#f97316" stroke="#c2410c" stroke-width="0.55"/></svg>';
+
+const SAPITO_LEAF_GREEN =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5C12 5 6.5 9.2 6.5 15.8c0 1.2.4 2.4 1 3.2 6.6-.2 11.5-4.8 11.5-14Z" fill="#84cc16" stroke="#14532d" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.8 18.8c2.4-2.9 5.8-5.9 9.8-8.6" fill="none" stroke="#14532d" stroke-width="1.1" stroke-linecap="round"/></svg>';
+
+const SAPITO_TRAIL_ITEMS = [
+  SAPITO_FLOWER_WHITE,
+  SAPITO_FLOWER_PINK,
+  SAPITO_FLOWER_YELLOW,
+  SAPITO_LEAF_GREEN,
+  SAPITO_FLOWER_PINK,
+  SAPITO_FLOWER_WHITE,
+  SAPITO_LEAF_GREEN,
+  SAPITO_FLOWER_YELLOW
+];
+
 /**
  * Cursor personalizado con el sapito de referencia y estela mágica de flores blancas y rosadas.
  * Se desactiva automáticamente en dispositivos táctiles para no interferir con scroll ni toques.
@@ -1048,7 +1065,7 @@ function SapitoCursorTrail() {
       p.style.setProperty('--tx', `${driftX}px`);
       p.style.setProperty('--ty', `${driftY}px`);
       p.style.setProperty('--rot', `${rot}deg`);
-      p.innerHTML = flowerStep % 2 === 0 ? SAPITO_FLOWER_WHITE : SAPITO_FLOWER_PINK;
+      p.innerHTML = SAPITO_TRAIL_ITEMS[flowerStep % SAPITO_TRAIL_ITEMS.length];
       flowerStep += 1;
 
       trailEl.appendChild(p);
@@ -1151,7 +1168,7 @@ function SapitoCursorTrail() {
     <div className="sapito-cursor-layer" aria-hidden="true">
       <div ref={trailRef} className="sapito-trail-container" />
       <div ref={followerRef} className="sapito-cursor-follower">
-        <img src="images/sapito_cursor.png" alt="" draggable={false} />
+        <img src="images/sapito_frasco_cursor.png" alt="" draggable={false} />
       </div>
     </div>
   );
