@@ -682,13 +682,13 @@ function getParteBadges(parteText = '') {
   const txt = parteText.toLowerCase();
   const badges = [];
   if (/hoja|aérea|aerea|cogollo|flor/.test(txt)) {
-    badges.push({ tipo: 'hojas', icono: '🌿', etiqueta: txt.includes('aérea') ? 'Hojas / Aéreas' : 'Hojas' });
+    badges.push({ tipo: 'hojas', icono: '🌿', etiqueta: txt.includes('aérea') ? 'Hojas y partes aéreas' : 'Hojas' });
   }
   if (/corteza|raíz|raices|raíces|rizoma|tallo|resina/.test(txt)) {
-    badges.push({ tipo: 'corteza', icono: '🪵', etiqueta: txt.includes('rizoma') ? 'Rizoma / Raíz' : txt.includes('raíc') || txt.includes('raiz') ? 'Corteza y Raíz' : 'Corteza' });
+    badges.push({ tipo: 'corteza', icono: '🪵', etiqueta: txt.includes('rizoma') ? 'Rizoma' : (txt.includes('raíc') || txt.includes('raiz') ? 'Corteza y raíces' : 'Corteza') });
   }
   if (/fruto|semilla|pepa/.test(txt)) {
-    badges.push({ tipo: 'fruto', icono: '🍊', etiqueta: txt.includes('semilla') ? 'Semillas / Fruto' : 'Fruto' });
+    badges.push({ tipo: 'fruto', icono: '🍊', etiqueta: txt.includes('semilla') ? 'Semillas' : 'Fruto' });
   }
   if (badges.length === 0) {
     badges.push({ tipo: 'hojas', icono: '🌿', etiqueta: parteText });
@@ -2195,7 +2195,6 @@ export default function App() {
                               <span>{b.etiqueta}</span>
                             </span>
                           ))}
-                          <span style={{ fontSize: '0.78rem', opacity: 0.85 }}>{item.parte}</span>
                         </div>
                       </td>
                       <td>{item.uso}</td>
