@@ -605,10 +605,10 @@ function BotiquinDetailIcon({ kind }) {
     return (
       <span className="detail-vector-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5 10h14v4.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V10Z" />
-          <path d="M3.5 10h17" />
-          <path d="M9 5.5c0-.9.8-1.4.8-2.2M12 5.5c0-.9.8-1.4.8-2.2M15 5.5c0-.9.8-1.4.8-2.2" />
-          <path d="M7.5 21h9" />
+          <path d="M5 8.5h14v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-4Z" />
+          <path d="M3.5 8.5h17" />
+          <path d="M9.5 4.8c0-.9.7-1.4.7-2.1M14 4.8c0-.9.7-1.4.7-2.1" />
+          <path d="M12 18.2c-1.4 1.2-1.8 2.3-1.2 3.3M15.2 18.5c-.9 1-.9 2-.3 3M8.8 18.5c-.7 1-.6 2 .1 3" />
         </svg>
       </span>
     );
@@ -647,6 +647,57 @@ const RECETAS_COMUNITARIAS_INICIALES = [
     posologia: 'Aplicar 1 vez al día tras lavar la piel y dejar que seque al aire fresco.',
     precauciones: '¡NO APLICAR EN HERIDAS PROFUNDAS POR MACHETE NI MORDEDURAS! En cortes profundos se requiere sutura médica inmediata y vacuna antitetánica en la posta.',
     dieta: 'Mantener la zona limpia y seca. Consumir frutas ricas en vitamina C como camu camu o guayaba fresca para favorecer la cicatrización natural.'
+  }
+];
+
+function getParteBadges(parteText = '') {
+  const txt = parteText.toLowerCase();
+  const badges = [];
+  if (/hoja|aérea|aerea|cogollo|flor/.test(txt)) {
+    badges.push({ tipo: 'hojas', icono: '🌿', etiqueta: txt.includes('aérea') ? 'Hojas / Aéreas' : 'Hojas' });
+  }
+  if (/corteza|raíz|raices|raíces|rizoma|tallo|resina/.test(txt)) {
+    badges.push({ tipo: 'corteza', icono: '🪵', etiqueta: txt.includes('rizoma') ? 'Rizoma / Raíz' : txt.includes('raíc') || txt.includes('raiz') ? 'Corteza y Raíz' : 'Corteza' });
+  }
+  if (/fruto|semilla|pepa/.test(txt)) {
+    badges.push({ tipo: 'fruto', icono: '🍊', etiqueta: txt.includes('semilla') ? 'Semillas / Fruto' : 'Fruto' });
+  }
+  if (badges.length === 0) {
+    badges.push({ tipo: 'hojas', icono: '🌿', etiqueta: parteText });
+  }
+  return badges;
+}
+
+const SABIOS_COMUNIDAD = [
+  {
+    id: 'kukama',
+    nombre: 'Abuela Maruja Tapayuri',
+    rol: 'Sabia Tradicional y Partera — Pueblo Kukama (Río Marañón)',
+    dialecto: '🗣️ Kukama Kukamiria',
+    imagen: 'images/sabio_kukama.jpg',
+    fraseDialecto: '“Yaku purara tsapikama yumi tsikimari.” — Agua limpia y hervida cuida la vida.',
+    consejo: 'Para proteger a los wawas de la diarrea, hierve el agua del río aunque parezca clara y ofrece siempre suero oral o agua de coco fresca antes de usar cualquier infusión de hojas.',
+    audioTexto: 'Consejo de la Abuela Maruja Tapayuri en idioma Kukama Kukamiria: Yaku purara tsapikama yumi tsikimari. El agua limpia y hervida cuida la vida. Para proteger a nuestros niños de la diarrea, hierve el agua del río y ofrece siempre suero oral antes de cualquier planta.'
+  },
+  {
+    id: 'doctora',
+    nombre: 'Dra. Elena Vásquez Ríos',
+    rol: 'Médica Rural SERUMS — Posta Fluvial Santa Clotilde (Río Napo)',
+    dialecto: '🩺 Español & Kukama',
+    imagen: 'images/doctora_loreto.jpg',
+    fraseDialecto: '“Tupapari tsawa (fiebre alta) no se trata con aspirina ni ibuprofeno.”',
+    consejo: 'Si hay fiebre alta y dolor detrás de los ojos, puede ser dengue. Hidrátate bien, usa solo paracetamol según peso, coloca mosquitero y navega rápido a la posta si aparece dolor de barriga o sangrado.',
+    audioTexto: 'Consejo preventivo de la Doctora Elena Vásquez Ríos desde Santa Clotilde: Tupapari tsawa, fiebre alta, no se trata con aspirina ni ibuprofeno. Usa solo paracetamol, mantén buena hidratación bajo mosquitero y acude rápido en bote a la posta ante signos de alarma.'
+  },
+  {
+    id: 'ticuna',
+    nombre: 'Don Aurelio Ahuanari',
+    rol: 'Promotor de Salud Indígena — Pueblo Ticuna & Shipibo-Konibo',
+    dialecto: '🗣️ Ticuna & Shipibo',
+    imagen: 'images/sabio_ticuna.jpg',
+    fraseDialecto: '“Naãtü ngemaücü na i rü nane. Jene shinanbo.” — Protejamos la sangre y la calma.',
+    consejo: 'En faenas de monte, si ocurre mordedura de jergón o shushupe, mantén quieta la pierna con tablilla, no hagas cortes ni torniquetes, y traslada en menos de 4 horas para recibir suero antiofídico.',
+    audioTexto: 'Consejo de Don Aurelio Ahuanari en lengua Ticuna y Shipibo: Naãtü ngemaücü na i rü nane, Jene shinanbo. Protejamos la vida con calma. Ante mordedura de serpiente, inmoviliza sin hacer torniquetes ni cortes, y traslada de inmediato a la posta médica por suero antiofídico.'
   }
 ];
 
@@ -1093,7 +1144,23 @@ export default function App() {
   // Filtros y Búsqueda del Botiquín Natural (30 Plantas y Remedios)
   const [botiquinFiltro, setBotiquinFiltro] = useState('todos');
   const [botiquinBusqueda, setBotiquinBusqueda] = useState('');
+  const [tablaBusqueda, setTablaBusqueda] = useState('');
+  const [tablaFiltroParte, setTablaFiltroParte] = useState('todos');
   const botiquinSearchRef = useRef(null);
+
+  const especiesTablaFiltradas = useMemo(() => {
+    const term = tablaBusqueda.toLowerCase().trim();
+    return ESPECIES_LORETO_TABLA.filter((item) => {
+      const badges = getParteBadges(item.parte);
+      const matchParte = tablaFiltroParte === 'todos' || badges.some((b) => b.tipo === tablaFiltroParte);
+      const matchSearch =
+        !term ||
+        item.nombre.toLowerCase().includes(term) ||
+        item.parte.toLowerCase().includes(term) ||
+        item.uso.toLowerCase().includes(term);
+      return matchParte && matchSearch;
+    });
+  }, [tablaBusqueda, tablaFiltroParte]);
 
   // Barra de Suscripción / Red Comunitaria Offline
   const [suscripcionContacto, setSuscripcionContacto] = useState('');
@@ -1852,23 +1919,95 @@ export default function App() {
             Especies vegetales registradas en publicaciones sobre flora medicinal amazónica para incorporar a la biblioteca comunitaria. No todas cuentan con dosificación segura o indicación clínica comprobada.
           </p>
 
+          <div className="table-controls-row">
+            <div className="table-search-box">
+              <span aria-hidden="true">🔍</span>
+              <input
+                type="text"
+                placeholder="Filtrar especie, parte vegetal o uso (ej. abuta, corteza, fiebre)..."
+                value={tablaBusqueda}
+                onChange={(e) => setTablaBusqueda(e.target.value)}
+                aria-label="Buscar en catálogo complementario de Loreto"
+              />
+            </div>
+
+            <div className="table-filter-pills" role="group" aria-label="Filtrar tabla por parte vegetal">
+              <button
+                type="button"
+                className={`btn-table-filter ${tablaFiltroParte === 'todos' ? 'active' : ''}`}
+                onClick={() => setTablaFiltroParte('todos')}
+              >
+                Todas ({ESPECIES_LORETO_TABLA.length})
+              </button>
+              <button
+                type="button"
+                className={`btn-table-filter ${tablaFiltroParte === 'hojas' ? 'active' : ''}`}
+                onClick={() => setTablaFiltroParte('hojas')}
+              >
+                🌿 Hojas
+              </button>
+              <button
+                type="button"
+                className={`btn-table-filter ${tablaFiltroParte === 'corteza' ? 'active' : ''}`}
+                onClick={() => setTablaFiltroParte('corteza')}
+              >
+                🪵 Corteza / Raíz
+              </button>
+              <button
+                type="button"
+                className={`btn-table-filter ${tablaFiltroParte === 'fruto' ? 'active' : ''}`}
+                onClick={() => setTablaFiltroParte('fruto')}
+              >
+                🍊 Fruto / Semilla
+              </button>
+            </div>
+          </div>
+
           <div className="table-responsive-box">
             <table className="plantas-loreto-table">
               <thead>
                 <tr>
-                  <th style={{ width: '28%' }}>Nombre Popular</th>
-                  <th style={{ width: '28%' }}>Parte Vegetal</th>
+                  <th style={{ width: '26%' }}>Nombre Popular</th>
+                  <th style={{ width: '30%' }}>Parte Vegetal</th>
                   <th style={{ width: '44%' }}>Uso Tradicional Registrado</th>
                 </tr>
               </thead>
               <tbody>
-                {ESPECIES_LORETO_TABLA.map((item, idx) => (
-                  <tr key={idx}>
-                    <td style={{ fontWeight: 800, color: 'var(--herb-lime-bright)' }}>{item.nombre}</td>
-                    <td>{item.parte}</td>
-                    <td>{item.uso}</td>
+                {especiesTablaFiltradas.map((item, idx) => {
+                  const badges = getParteBadges(item.parte);
+                  return (
+                    <tr key={idx}>
+                      <td style={{ fontWeight: 800, color: 'var(--herb-lime-bright)' }}>{item.nombre}</td>
+                      <td>
+                        <div className="parte-pills-wrap">
+                          {badges.map((b, bIdx) => (
+                            <span key={bIdx} className={`parte-pill parte-pill--${b.tipo}`}>
+                              <span aria-hidden="true">{b.icono}</span>
+                              <span>{b.etiqueta}</span>
+                            </span>
+                          ))}
+                          <span style={{ fontSize: '0.78rem', opacity: 0.85 }}>{item.parte}</span>
+                        </div>
+                      </td>
+                      <td>{item.uso}</td>
+                    </tr>
+                  );
+                })}
+                {especiesTablaFiltradas.length === 0 && (
+                  <tr>
+                    <td colSpan={3} style={{ textAlign: 'center', padding: '22px' }}>
+                      No hay coincidencias con "{tablaBusqueda}".{' '}
+                      <button
+                        type="button"
+                        className="btn-table-filter active"
+                        style={{ marginLeft: '8px' }}
+                        onClick={() => { setTablaBusqueda(''); setTablaFiltroParte('todos'); }}
+                      >
+                        Mostrar todas
+                      </button>
+                    </td>
                   </tr>
-                ))}
+                )}
               </tbody>
             </table>
           </div>
@@ -1927,7 +2066,10 @@ export default function App() {
 
         <div className="community-nav-tabs">
           <button className={`btn-community-tab ${activeCommunityTab === 'todos' ? 'active' : ''}`} onClick={() => setActiveCommunityTab('todos')}>
-            🌐 Ver Todo ({testimonios.length + frases.length + recetas.length})
+            🌐 Ver Todo ({SABIOS_COMUNIDAD.length + testimonios.length + frases.length + recetas.length})
+          </button>
+          <button className={`btn-community-tab ${activeCommunityTab === 'sabios' ? 'active' : ''}`} onClick={() => setActiveCommunityTab('sabios')}>
+            👵 Sabios y Promotores ({SABIOS_COMUNIDAD.length})
           </button>
           <button className={`btn-community-tab ${activeCommunityTab === 'testimonios' ? 'active' : ''}`} onClick={() => setActiveCommunityTab('testimonios')}>
             💬 Opiniones ({testimonios.length})
@@ -1939,6 +2081,70 @@ export default function App() {
             🌿 Recetario ({recetas.length})
           </button>
         </div>
+
+        {(activeCommunityTab === 'todos' || activeCommunityTab === 'sabios') && (
+          <div className="sabios-block-wrap">
+            <div className="sabios-section-head">
+              <div>
+                <BotanicalSubtitle as="h3" text="Historias y Sabios Locales de Loreto" size="sm" icon="🗣️" />
+                <p>
+                  Promotores de salud, médicas rurales y sabias tradicionales comparten prevención en lenguas amazónicas (Kukama, Ticuna y Shipibo) con lectura en voz alta.
+                </p>
+              </div>
+            </div>
+
+            <div className="sabios-cards-grid">
+              {SABIOS_COMUNIDAD.map((s) => {
+                const sabioAudioId = `sabio-${s.id}`;
+                const isSabioSpeaking = speakingTargetId === sabioAudioId;
+                return (
+                  <article key={s.id} className={`sabio-card ${isSabioSpeaking ? 'is-speaking-card' : ''}`}>
+                    <div className="sabio-card-top">
+                      <div className="sabio-portrait-ring">
+                        <img src={s.imagen} alt={s.nombre} />
+                      </div>
+                      <div className="sabio-identity">
+                        <h4>{s.nombre}</h4>
+                        <span className="sabio-role-sub">{s.rol}</span>
+                      </div>
+                    </div>
+
+                    <span className="sabio-dialect-pill">{s.dialecto}</span>
+
+                    <div className="sabio-quote-dialect">{s.fraseDialecto}</div>
+
+                    <p className="sabio-quote-es">{s.consejo}</p>
+
+                    <button
+                      type="button"
+                      className={`btn-card-listen ${isSabioSpeaking ? 'is-speaking' : ''}`}
+                      aria-pressed={isSabioSpeaking}
+                      onClick={() => hablarTexto(s.audioTexto, sabioAudioId)}
+                    >
+                      {isSabioSpeaking ? (
+                        <>
+                          <span className="audio-wave-bars" aria-hidden="true">
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                            <span className="audio-wave-bar"></span>
+                          </span>
+                          <span>Escuchando consejo... (Detener)</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>🔊</span>
+                          <span>Escuchar Consejo en Voz Alta</span>
+                        </>
+                      )}
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {(activeCommunityTab === 'todos' || activeCommunityTab === 'testimonios') && (
           <div style={{ marginBottom: '48px' }}>

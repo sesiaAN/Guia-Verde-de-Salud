@@ -1622,764 +1622,1024 @@ a {
   flex: 1;
 }
 
-.botanical-detail-row {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 5px 8px;
-  border-radius: 10px;
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-
-.botanical-detail-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #ffffff;
-  font-size: 0.77rem;
-  font-weight: 800;
-}
-
-.detail-vector-icon {
-  width: 16px;
-  height: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--herb-lime-bright);
-  background: rgba(200, 233, 84, 0.14);
-  border: 1px solid rgba(200, 233, 84, 0.3);
-  border-radius: 5px;
-  padding: 2px;
-  flex-shrink: 0;
-}
-
-.detail-vector-icon svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.botanical-alert-box {
-  background: rgba(220, 38, 38, 0.16);
-  border: 1.5px solid rgba(248, 113, 113, 0.45);
-  border-radius: 12px;
-  padding: 9px 12px;
-  font-size: 0.78rem;
-  color: #fee2e2;
-  line-height: 1.38;
-}
-
-.botanical-alert-box strong {
-  color: #fca5a5;
-}
-
-.botanical-card-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 6px;
-}
-
-.btn-card-listen {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  justify-content: center;
-  transition: all 0.25s ease;
-}
-
-.btn-card-listen:hover {
-  background: rgba(200, 233, 84, 0.18);
-  border-color: var(--herb-lime);
-}
-
-.btn-card-listen.is-speaking {
-  background: linear-gradient(135deg, var(--herb-lime), #a3e635);
-  border-color: #ffffff;
-  color: #071209;
-  font-weight: 900;
-  box-shadow: 0 0 18px rgba(200, 233, 84, 0.48);
-}
-
-.audio-wave-bars {
-  display: inline-flex;
-  align-items: center;
-  gap: 2.5px;
-  height: 16px;
-}
-
-.audio-wave-bar {
-  width: 3px;
-  height: 6px;
-  border-radius: 99px;
-  background: currentColor;
-  animation: audioWavePulse 0.72s ease-in-out infinite;
-}
-
-.audio-wave-bar:nth-child(1) { animation-delay: 0s; height: 7px; }
-.audio-wave-bar:nth-child(2) { animation-delay: 0.14s; height: 14px; }
-.audio-wave-bar:nth-child(3) { animation-delay: 0.28s; height: 10px; }
-.audio-wave-bar:nth-child(4) { animation-delay: 0.42s; height: 15px; }
-.audio-wave-bar:nth-child(5) { animation-delay: 0.56s; height: 8px; }
-
-@keyframes audioWavePulse {
-  0%, 100% {
-    transform: scaleY(0.42);
-    opacity: 0.72;
+  .botanical-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    transition: background 0.25s ease, border-color 0.25s ease;
   }
-  50% {
-    transform: scaleY(1.15);
-    opacity: 1;
+
+  .botanical-detail-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+    font-size: 0.77rem;
+    font-weight: 800;
   }
-}
 
-.botanical-card.is-speaking-card,
-.recipe-botanical-card.is-speaking-card {
-  border-color: var(--herb-lime-bright) !important;
-  box-shadow: 0 0 0 2px rgba(200, 233, 84, 0.55), 0 18px 46px rgba(200, 233, 84, 0.22);
-  background: linear-gradient(160deg, rgba(24, 58, 30, 0.92), rgba(10, 26, 13, 0.94));
-}
+  .detail-vector-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--herb-lime-bright);
+    background: rgba(200, 233, 84, 0.14);
+    border: 1px solid rgba(200, 233, 84, 0.3);
+    border-radius: 5px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
 
-.botanical-card.is-speaking-card .botanical-details-list {
-  color: #ffffff;
-  background: rgba(200, 233, 84, 0.08);
-  border-left: 3px solid var(--herb-lime-bright);
-  border-radius: 12px;
-  padding: 6px 8px;
-}
+  .detail-vector-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    font-size: 0.76rem;
+  }
 
-.botanical-card.is-speaking-card .botanical-detail-row {
-  background: rgba(255, 255, 255, 0.05);
-}
+  .botanical-alert-box {
+    background: rgba(220, 38, 38, 0.16);
+    border: 1.5px solid rgba(248, 113, 113, 0.45);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 0.78rem;
+    color: #fee2e2;
+    line-height: 1.38;
+  }
 
-.recipe-botanical-card.is-speaking-card .recipe-detail-block,
-.recipe-botanical-card.is-speaking-card .recipe-diet-box {
-  color: #ffffff;
-  background: rgba(200, 233, 84, 0.08);
-  padding: 6px 10px;
-  border-radius: 10px;
-  border-left: 3px solid var(--herb-lime-bright);
-}
+  .botanical-alert-box strong {
+    color: #fca5a5;
+  }
 
-/* Tabla Especies Loreto (Sin N.°) */
-.botiquin-table-wrapper {
-  background: var(--herb-glass);
-  backdrop-filter: blur(18px);
-  border-radius: var(--radius-card);
-  border: 1.5px solid var(--herb-border);
-  padding: 28px;
-  margin-bottom: 30px;
-}
+  .botanical-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 6px;
+  }
 
-.botiquin-table-wrapper>p {
-  font-size: 0.88rem;
-  color: var(--herb-text-soft);
-  margin: 6px 0 18px 0;
-}
+  .btn-card-listen {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+    transition: all 0.25s ease;
+  }
 
-.table-responsive-box {
-  overflow-x: auto;
-}
+  .btn-card-listen:hover {
+    background: rgba(200, 233, 84, 0.18);
+    border-color: var(--herb-lime);
+  }
 
-.plantas-loreto-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
+  .btn-card-listen.is-speaking {
+    background: linear-gradient(135deg, var(--herb-lime), #a3e635);
+    border-color: #ffffff;
+    color: #071209;
+    font-weight: 900;
+    box-shadow: 0 0 18px rgba(200, 233, 84, 0.48);
+  }
 
-.plantas-loreto-table th {
-  background: rgba(200, 233, 84, 0.16);
-  color: var(--herb-lime-bright);
-  text-align: left;
-  padding: 12px 14px;
-  font-weight: 800;
-  border-bottom: 1.5px solid var(--herb-border);
-}
+  .audio-wave-bars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5px;
+    height: 16px;
+  }
 
-.plantas-loreto-table td {
-  padding: 11px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--herb-text-soft);
-}
+  .audio-wave-bar {
+    width: 3px;
+    height: 6px;
+    border-radius: 99px;
+    background: currentColor;
+    animation: audioWavePulse 0.72s ease-in-out infinite;
+  }
 
-.plantas-loreto-table tr:hover td {
-  background: rgba(255, 255, 255, 0.04);
-}
+  .audio-wave-bar:nth-child(1) {
+    animation-delay: 0s;
+    height: 7px;
+  }
 
-/* Cuadro Seguridad y Fuentes Bibliográficas */
-.safety-guidelines-box {
-  background: rgba(245, 158, 11, 0.09);
-  border: 1.5px solid rgba(251, 191, 36, 0.4);
-  border-radius: var(--radius-card);
-  padding: 28px;
-  margin-bottom: 26px;
-}
+  .audio-wave-bar:nth-child(2) {
+    animation-delay: 0.14s;
+    height: 14px;
+  }
 
-.safety-guidelines-box>p {
-  font-size: 0.9rem;
-  color: var(--herb-text-soft);
-  margin: 8px 0 18px 0;
-}
+  .audio-wave-bar:nth-child(3) {
+    animation-delay: 0.28s;
+    height: 10px;
+  }
 
-.safety-triad-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 18px;
-}
+  .audio-wave-bar:nth-child(4) {
+    animation-delay: 0.42s;
+    height: 15px;
+  }
 
-.safety-triad-item {
-  background: rgba(7, 18, 9, 0.65);
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  border-radius: 16px;
-  padding: 16px;
-}
+  .audio-wave-bar:nth-child(5) {
+    animation-delay: 0.56s;
+    height: 8px;
+  }
 
-.safety-triad-item h5 {
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: var(--herb-lime-bright);
-  margin-bottom: 6px;
-}
+  @keyframes audioWavePulse {
 
-.safety-triad-item p {
-  font-size: 0.82rem;
-  color: var(--herb-text-soft);
-}
+    0%,
+    100% {
+      transform: scaleY(0.42);
+      opacity: 0.72;
+    }
 
-.safety-rules-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.86rem;
-  color: #fef3c7;
-}
+    50% {
+      transform: scaleY(1.15);
+      opacity: 1;
+    }
+  }
 
-.sources-bibliography-box {
-  background: var(--herb-glass);
-  border: 1px solid var(--herb-border);
-  border-radius: 20px;
-  padding: 22px 26px;
-}
+  .botanical-card.is-speaking-card,
+  .recipe-botanical-card.is-speaking-card {
+    border-color: var(--herb-lime-bright) !important;
+    box-shadow: 0 0 0 2px rgba(200, 233, 84, 0.55), 0 18px 46px rgba(200, 233, 84, 0.22);
+    background: linear-gradient(160deg, rgba(24, 58, 30, 0.92), rgba(10, 26, 13, 0.94));
+  }
 
-.sources-bibliography-box h4 {
-  color: var(--herb-lime-bright);
-  margin-bottom: 10px;
-  font-size: 1rem;
-}
+  .botanical-card.is-speaking-card .botanical-details-list {
+    color: #ffffff;
+    background: rgba(200, 233, 84, 0.08);
+    border-left: 3px solid var(--herb-lime-bright);
+    border-radius: 12px;
+    padding: 6px 8px;
+  }
 
-.sources-ol {
-  padding-left: 20px;
-  font-size: 0.85rem;
-  color: var(--herb-text-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
+  .botanical-card.is-speaking-card .botanical-detail-row {
+    background: rgba(255, 255, 255, 0.05);
+  }
 
-/* ==========================================================================
+  .recipe-botanical-card.is-speaking-card .recipe-detail-block,
+  .recipe-botanical-card.is-speaking-card .recipe-diet-box {
+    color: #ffffff;
+    background: rgba(200, 233, 84, 0.08);
+    padding: 6px 10px;
+    border-radius: 10px;
+    border-left: 3px solid var(--herb-lime-bright);
+  }
+
+  /* Tabla Especies Loreto (Sin N.°) */
+  .botiquin-table-wrapper {
+    background: var(--herb-glass);
+    backdrop-filter: blur(18px);
+    border-radius: var(--radius-card);
+    border: 1.5px solid var(--herb-border);
+    padding: 28px;
+    margin-bottom: 30px;
+  }
+
+  .botiquin-table-wrapper>p {
+    font-size: 0.88rem;
+    color: var(--herb-text-soft);
+    margin: 6px 0 16px 0;
+  }
+
+  .table-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .table-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 280px;
+    max-width: 440px;
+    background: rgba(5, 14, 7, 0.72);
+    border: 1.5px solid rgba(251, 191, 36, 0.28);
+    border-radius: var(--radius-pill);
+    padding: 9px 16px;
+  }
+
+  .table-search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-family: inherit;
+  }
+
+  .table-search-box input::placeholder {
+    color: var(--herb-text-muted);
+  }
+
+  .table-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-table-filter {
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--herb-text-soft);
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+  }
+
+  .btn-table-filter:hover {
+    border-color: var(--herb-lime);
+    color: #ffffff;
+  }
+
+  .btn-table-filter.active {
+    background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+    color: #071209;
+    border-color: #fde047;
+    font-weight: 800;
+  }
+
+  .parte-pills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .parte-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    border: 1px solid transparent;
+  }
+
+  .parte-pill--hojas {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(74, 222, 128, 0.48);
+    color: #86efac;
+  }
+
+  .parte-pill--corteza {
+    background: rgba(180, 83, 9, 0.26);
+    border-color: rgba(217, 119, 6, 0.58);
+    color: #fcd34d;
+  }
+
+  .parte-pill--fruto {
+    background: rgba(249, 115, 22, 0.22);
+    border-color: rgba(251, 146, 60, 0.55);
+    color: #fdba74;
+  }
+
+  .table-responsive-box {
+    overflow-x: auto;
+  }
+
+  .plantas-loreto-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .plantas-loreto-table th {
+    background: rgba(200, 233, 84, 0.16);
+    color: var(--herb-lime-bright);
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 800;
+    border-bottom: 1.5px solid var(--herb-border);
+  }
+
+  .plantas-loreto-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--herb-text-soft);
+  }
+
+  .plantas-loreto-table tr:hover td {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  /* Cuadro Seguridad y Fuentes Bibliográficas */
+  .safety-guidelines-box {
+    background: rgba(245, 158, 11, 0.09);
+    border: 1.5px solid rgba(251, 191, 36, 0.4);
+    border-radius: var(--radius-card);
+    padding: 28px;
+    margin-bottom: 26px;
+  }
+
+  .safety-guidelines-box>p {
+    font-size: 0.9rem;
+    color: var(--herb-text-soft);
+    margin: 8px 0 18px 0;
+  }
+
+  .safety-triad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .safety-triad-item {
+    background: rgba(7, 18, 9, 0.65);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .safety-triad-item h5 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--herb-lime-bright);
+    margin-bottom: 6px;
+  }
+
+  .safety-triad-item p {
+    font-size: 0.82rem;
+    color: var(--herb-text-soft);
+  }
+
+  .safety-rules-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: #fef3c7;
+  }
+
+  .sources-bibliography-box {
+    background: var(--herb-glass);
+    border: 1px solid var(--herb-border);
+    border-radius: 20px;
+    padding: 22px 26px;
+  }
+
+  .sources-bibliography-box h4 {
+    color: var(--herb-lime-bright);
+    margin-bottom: 10px;
+    font-size: 1rem;
+  }
+
+  .sources-ol {
+    padding-left: 20px;
+    font-size: 0.85rem;
+    color: var(--herb-text-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* ==========================================================================
    7. ESPACIO COMUNITARIO ("LOVED BY HOME COOKS" + BANNER MOTIVACIÓN + RECETARIO)
    ========================================================================== */
-.herb-community-section {
-  position: relative;
-  z-index: 2;
-  max-width: 1280px;
-  margin: 0 auto 65px auto;
-  padding: 20px 36px;
-}
+  .herb-community-section {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin: 0 auto 65px auto;
+    padding: 20px 36px;
+  }
 
-.community-header-wrap {
-  text-align: center;
-  max-width: 780px;
-  margin: 0 auto 28px auto;
-}
+  .community-header-wrap {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 28px auto;
+  }
 
-.community-header-wrap p {
-  font-size: 0.95rem;
-  color: var(--herb-text-soft);
-  margin-top: 8px;
-}
+  .community-header-wrap p {
+    font-size: 0.95rem;
+    color: var(--herb-text-soft);
+    margin-top: 8px;
+  }
 
-.community-nav-tabs {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 36px;
-}
+  .community-nav-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
 
-.btn-community-tab {
-  padding: 10px 20px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  color: var(--herb-text-soft);
-  font-size: 0.86rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
+  .btn-community-tab {
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    color: var(--herb-text-soft);
+    font-size: 0.86rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
 
-.btn-community-tab.active,
-.btn-community-tab:hover {
-  background: var(--herb-lime);
-  color: #071209;
-  border-color: var(--herb-lime);
-}
+  .btn-community-tab.active,
+  .btn-community-tab:hover {
+    background: var(--herb-lime);
+    color: #071209;
+    border-color: var(--herb-lime);
+  }
 
-/* Testimonios Layout (Izquierda titulo + Derecha 3 tarjetas estilo Aisha/Daniel/Sara) */
-.herb-testimonials-row {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 28px;
-  align-items: start;
-  margin-bottom: 42px;
-}
+  /* Testimonios Layout (Izquierda titulo + Derecha 3 tarjetas estilo Aisha/Daniel/Sara) */
+  .herb-testimonials-row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 28px;
+    align-items: start;
+    margin-bottom: 42px;
+  }
 
-.testimonials-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
+  .testimonials-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
 
-.testimonial-display-card {
-  background: var(--herb-glass);
-  backdrop-filter: blur(18px);
-  border: 1.5px solid var(--herb-border);
-  border-radius: 20px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+  .testimonial-display-card {
+    background: var(--herb-glass);
+    backdrop-filter: blur(18px);
+    border: 1.5px solid var(--herb-border);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
 
-.testimonial-card-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+  .testimonial-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
-.testimonial-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--herb-lime), #15803d);
-  color: #071209;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
+  .testimonial-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--herb-lime), #15803d);
+    color: #071209;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
 
-.testimonial-meta h5 {
-  font-size: 0.94rem;
-  color: #ffffff;
-  font-weight: 800;
-}
+  /* Historias y Sabios Locales (Comunidad Bilingüe con Retratos y Audio) */
+  .sabios-block-wrap {
+    margin-bottom: 48px;
+  }
 
-.testimonial-meta small {
-  font-size: 0.72rem;
-  color: var(--herb-text-muted);
-}
+  .sabios-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
 
-.testimonial-stars-display {
-  color: var(--herb-lime);
-  font-size: 0.9rem;
-  letter-spacing: 2px;
-}
+  .sabios-section-head p {
+    font-size: 0.9rem;
+    color: var(--herb-text-soft);
+    max-width: 620px;
+  }
 
-.testimonial-card-text {
-  font-size: 0.84rem;
-  color: var(--herb-text-soft);
-  font-style: italic;
-  line-height: 1.5;
-}
+  .sabios-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
 
-.testimonial-verified-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #4ade80;
-}
+  .sabio-card {
+    background: var(--herb-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(251, 191, 36, 0.26);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
 
-/* Formularios Comunitarios */
-.community-form-card,
-.recipe-form-container {
-  background: var(--herb-glass-strong);
-  border: 1.5px solid var(--herb-border);
-  border-radius: var(--radius-card);
-  padding: 24px;
-  margin-bottom: 32px;
-}
+  .sabio-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--herb-lime-bright);
+  }
 
-.community-form-card>p,
-.recipe-form-container>p {
-  font-size: 0.84rem;
-  color: var(--herb-text-soft);
-  margin: 6px 0 16px 0;
-}
+  .sabio-card.is-speaking-card {
+    border-color: var(--herb-lime-bright) !important;
+    box-shadow: 0 0 0 2px rgba(252, 211, 77, 0.52), 0 18px 46px rgba(245, 184, 46, 0.24);
+    background: linear-gradient(160deg, rgba(24, 58, 30, 0.92), rgba(10, 26, 13, 0.94));
+  }
 
-.form-field-group {
-  margin-bottom: 14px;
-}
+  .sabio-card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
 
-.form-field-group label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--herb-lime);
-  margin-bottom: 5px;
-}
+  .sabio-portrait-ring {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(145deg, #fde047, #15803d);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 16px rgba(245, 184, 46, 0.22);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
 
-.form-field-input,
-.form-field-textarea {
-  width: 100%;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: rgba(7, 18, 9, 0.88);
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 0.9rem;
-  outline: none;
-}
+  .sabio-portrait-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
 
-.form-field-input:focus,
-.form-field-textarea:focus {
-  border-color: var(--herb-lime);
-}
+  .sabio-identity h4 {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+  }
 
-.stars-rating-selector {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+  .sabio-role-sub {
+    font-size: 0.76rem;
+    color: var(--herb-text-soft);
+    display: block;
+    margin-top: 2px;
+  }
 
-.star-btn {
-  background: rgba(255, 255, 255, 0.08);
-  color: #64748b;
-  font-size: 1.3rem;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-}
+  .sabio-dialect-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: rgba(245, 184, 46, 0.16);
+    border: 1px solid rgba(252, 211, 77, 0.4);
+    color: #fde047;
+    width: fit-content;
+  }
 
-.star-btn.active {
-  background: rgba(200, 233, 84, 0.2);
-  color: var(--herb-lime);
-}
+  .sabio-quote-dialect {
+    background: rgba(5, 14, 7, 0.62);
+    border-left: 3px solid var(--herb-lime);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #fef08a;
+    line-height: 1.45;
+  }
 
-.star-rating-label {
-  font-size: 0.78rem;
-  color: var(--herb-lime-bright);
-  font-weight: 700;
-  margin-left: 6px;
-}
+  .sabio-quote-es {
+    font-size: 0.85rem;
+    color: var(--herb-text-soft);
+    line-height: 1.5;
+    flex: 1;
+  }
 
-.recipe-fields-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
+  .sabio-card.is-speaking-card .sabio-quote-es {
+    color: #ffffff;
+    background: rgba(245, 184, 46, 0.08);
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
 
-.recipe-field-full {
-  grid-column: 1 / -1;
-}
+  .testimonial-meta h5 {
+    font-size: 0.94rem;
+    color: #ffffff;
+    font-weight: 800;
+  }
 
-/* RINCÓN DE LA MOTIVACIÓN (BANNER CÁPSULA CRISTAL "JOIN THE CIRCLE") */
-.herb-motivation-capsule {
-  background: linear-gradient(120deg, rgba(22, 48, 26, 0.78), rgba(14, 34, 18, 0.65), rgba(32, 66, 36, 0.72));
-  backdrop-filter: blur(22px);
-  border: 1.5px solid rgba(200, 233, 84, 0.38);
-  border-radius: 44px;
-  padding: 36px 40px;
-  margin: 46px 0;
-  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), inset 0 0 35px rgba(200, 233, 84, 0.12);
-  text-align: center;
-}
+  .testimonial-meta small {
+    font-size: 0.72rem;
+    color: var(--herb-text-muted);
+  }
 
-.motivation-pill-tag {
-  display: inline-block;
-  background: rgba(200, 233, 84, 0.16);
-  border: 1px solid var(--herb-lime);
-  color: var(--herb-lime-bright);
-  padding: 5px 16px;
-  border-radius: var(--radius-pill);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  margin-bottom: 14px;
-}
+  .testimonial-stars-display {
+    color: var(--herb-lime);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+  }
 
-.motivation-quote-text {
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 700;
-  color: #ffffff;
-  max-width: 860px;
-  margin: 0 auto 10px auto;
-  line-height: 1.4;
-}
+  .testimonial-card-text {
+    font-size: 0.84rem;
+    color: var(--herb-text-soft);
+    font-style: italic;
+    line-height: 1.5;
+  }
 
-.motivation-author-tag {
-  display: block;
-  font-size: 0.88rem;
-  color: var(--herb-lime);
-  font-weight: 700;
-  margin-bottom: 18px;
-}
+  .testimonial-verified-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #4ade80;
+  }
 
-.motivation-actions-row {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
+  /* Formularios Comunitarios */
+  .community-form-card,
+  .recipe-form-container {
+    background: var(--herb-glass-strong);
+    border: 1.5px solid var(--herb-border);
+    border-radius: var(--radius-card);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
 
-.motivation-form-expand {
-  max-width: 640px;
-  margin: 24px auto 0 auto;
-  text-align: left;
-  background: rgba(7, 18, 9, 0.8);
-  border: 1px solid var(--herb-border);
-  border-radius: 20px;
-  padding: 20px;
-}
+  .community-form-card>p,
+  .recipe-form-container>p {
+    font-size: 0.84rem;
+    color: var(--herb-text-soft);
+    margin: 6px 0 16px 0;
+  }
 
-/* Recetario Colaborativo */
-.recetario-top-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 24px;
-}
+  .form-field-group {
+    margin-bottom: 14px;
+  }
 
-.recipes-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
+  .form-field-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--herb-lime);
+    margin-bottom: 5px;
+  }
 
-.recipe-botanical-card {
-  background: var(--herb-glass);
-  border: 1.5px solid var(--herb-border);
-  border-radius: var(--radius-card);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+  .form-field-input,
+  .form-field-textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(7, 18, 9, 0.88);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+  }
 
-.recipe-card-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
+  .form-field-input:focus,
+  .form-field-textarea:focus {
+    border-color: var(--herb-lime);
+  }
 
-.recipe-icon-orb {
-  width: 54px;
-  height: 54px;
-  border-radius: 15px;
-  background: rgba(200, 233, 84, 0.14);
-  border: 1.5px solid var(--herb-lime);
-  color: var(--herb-lime-bright);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  flex-shrink: 0;
-}
+  .stars-rating-selector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
 
-.recipe-icon-orb svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
+  .star-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #64748b;
+    font-size: 1.3rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
 
-.recipe-orb--hoja {
-  background: rgba(34, 197, 94, 0.16);
-  border-color: #4ade80;
-  color: #86efac;
-}
+  .star-btn.active {
+    background: rgba(200, 233, 84, 0.2);
+    color: var(--herb-lime);
+  }
 
-.recipe-orb--fruto {
-  background: rgba(249, 115, 22, 0.18);
-  border-color: #fb923c;
-  color: #fdba74;
-}
+  .star-rating-label {
+    font-size: 0.78rem;
+    color: var(--herb-lime-bright);
+    font-weight: 700;
+    margin-left: 6px;
+  }
 
-.recipe-orb--corteza {
-  background: rgba(217, 119, 6, 0.18);
-  border-color: #f59e0b;
-  color: #fcd34d;
-}
+  .recipe-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
 
-.recipe-orb--infusion {
-  background: rgba(20, 184, 166, 0.18);
-  border-color: #2dd4bf;
-  color: #5eead4;
-}
+  .recipe-field-full {
+    grid-column: 1 / -1;
+  }
 
-.recipe-orb--emplasto {
-  background: rgba(163, 230, 53, 0.16);
-  border-color: #a3e635;
-  color: #d9f99d;
-}
+  /* RINCÓN DE LA MOTIVACIÓN (BANNER CÁPSULA CRISTAL "JOIN THE CIRCLE") */
+  .herb-motivation-capsule {
+    background: linear-gradient(120deg, rgba(22, 48, 26, 0.78), rgba(14, 34, 18, 0.65), rgba(32, 66, 36, 0.72));
+    backdrop-filter: blur(22px);
+    border: 1.5px solid rgba(200, 233, 84, 0.38);
+    border-radius: 44px;
+    padding: 36px 40px;
+    margin: 46px 0;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), inset 0 0 35px rgba(200, 233, 84, 0.12);
+    text-align: center;
+  }
 
-.recipe-header-title-box h4 {
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
-  color: #ffffff;
-}
+  .motivation-pill-tag {
+    display: inline-block;
+    background: rgba(200, 233, 84, 0.16);
+    border: 1px solid var(--herb-lime);
+    color: var(--herb-lime-bright);
+    padding: 5px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
+  }
 
-.recipe-header-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 4px;
-}
+  .motivation-quote-text {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #ffffff;
+    max-width: 860px;
+    margin: 0 auto 10px auto;
+    line-height: 1.4;
+  }
 
-.recipe-type-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 9px;
-  border-radius: var(--radius-pill);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #f8fafc;
-}
+  .motivation-author-tag {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--herb-lime);
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
 
-.recipe-community-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--herb-lime);
-}
+  .motivation-actions-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 
-.recipe-icon-selector {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 4px;
-}
+  .motivation-form-expand {
+    max-width: 640px;
+    margin: 24px auto 0 auto;
+    text-align: left;
+    background: rgba(7, 18, 9, 0.8);
+    border: 1px solid var(--herb-border);
+    border-radius: 20px;
+    padding: 20px;
+  }
 
-.recipe-icon-option {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 10px 8px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  color: var(--herb-text-soft);
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
+  /* Recetario Colaborativo */
+  .recetario-top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
 
-.recipe-icon-option svg {
-  width: 24px;
-  height: 24px;
-  color: var(--herb-lime);
-}
+  .recipes-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
 
-.recipe-icon-option:hover {
-  border-color: var(--herb-lime);
-  background: rgba(200, 233, 84, 0.1);
-  color: #ffffff;
-}
+  .recipe-botanical-card {
+    background: var(--herb-glass);
+    border: 1.5px solid var(--herb-border);
+    border-radius: var(--radius-card);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 
-.recipe-icon-option.active {
-  background: rgba(200, 233, 84, 0.2);
-  border-color: var(--herb-lime-bright);
-  color: #ffffff;
-  box-shadow: 0 0 0 1px rgba(200, 233, 84, 0.45);
-}
+  .recipe-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
 
-.recipe-icon-option.active svg {
-  color: var(--herb-lime-bright);
-}
+  .recipe-icon-orb {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: rgba(200, 233, 84, 0.14);
+    border: 1px solid var(--herb-lime);
+    border: 1.5px solid var(--herb-lime);
+    color: var(--herb-lime-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    padding: 10px;
+    flex-shrink: 0;
+  }
 
-.recipe-detail-block {
-  font-size: 0.84rem;
-  color: var(--herb-text-soft);
-  line-height: 1.5;
-}
+  .recipe-icon-orb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
 
-.recipe-detail-block strong {
-  color: #ffffff;
-}
+  .recipe-orb--hoja {
+    background: rgba(34, 197, 94, 0.16);
+    border-color: #4ade80;
+    color: #86efac;
+  }
 
-.recipe-alert-warning {
-  background: rgba(220, 38, 38, 0.18);
-  border: 1.5px solid rgba(248, 113, 113, 0.5);
-  border-radius: 12px;
-  padding: 10px 14px;
-  font-size: 0.8rem;
-  color: #fee2e2;
-}
+  .recipe-orb--fruto {
+    background: rgba(249, 115, 22, 0.18);
+    border-color: #fb923c;
+    color: #fdba74;
+  }
 
-.recipe-diet-box {
-  background: rgba(200, 233, 84, 0.1);
-  border: 1px solid rgba(200, 233, 84, 0.3);
-  border-radius: 12px;
-  padding: 10px 14px;
-  font-size: 0.8rem;
-  color: var(--herb-mint);
-}
+  .recipe-orb--corteza {
+    background: rgba(217, 119, 6, 0.18);
+    border-color: #f59e0b;
+    color: #fcd34d;
+  }
 
-/* ==========================================================================
+  .recipe-orb--infusion {
+    background: rgba(20, 184, 166, 0.18);
+    border-color: #2dd4bf;
+    color: #5eead4;
+  }
+
+  .recipe-orb--emplasto {
+    background: rgba(163, 230, 53, 0.16);
+    border-color: #a3e635;
+    color: #d9f99d;
+  }
+
+  .recipe-header-title-box h4 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: #ffffff;
+  }
+
+  .recipe-header-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .recipe-type-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+  }
+
+  .recipe-community-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--herb-lime);
+  }
+
+  .recipe-icon-selector {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .recipe-icon-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 8px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    color: var(--herb-text-soft);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .recipe-icon-option svg {
+    width: 24px;
+    height: 24px;
+    color: var(--herb-lime);
+  }
+
+  .recipe-icon-option:hover {
+    border-color: var(--herb-lime);
+    background: rgba(200, 233, 84, 0.1);
+    color: #ffffff;
+  }
+
+  .recipe-icon-option.active {
+    background: rgba(200, 233, 84, 0.2);
+    border-color: var(--herb-lime-bright);
+    color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(200, 233, 84, 0.45);
+  }
+
+  .recipe-icon-option.active svg {
+    color: var(--herb-lime-bright);
+  }
+
+  .recipe-detail-block {
+    font-size: 0.84rem;
+    color: var(--herb-text-soft);
+    line-height: 1.5;
+  }
+
+  .recipe-detail-block strong {
+    color: #ffffff;
+  }
+
+  .recipe-alert-warning {
+    background: rgba(220, 38, 38, 0.18);
+    border: 1.5px solid rgba(248, 113, 113, 0.5);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    color: #fee2e2;
+  }
+
+  .recipe-diet-box {
+    background: rgba(200, 233, 84, 0.1);
+    border: 1px solid rgba(200, 233, 84, 0.3);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    color: var(--herb-mint);
+  }
+
+  /* ==========================================================================
    8. FRANJA DE CONFIANZA 5 ICONOS & FOOTER HERBORIA
    ========================================================================== */
-.herb-trust-strip {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(5, 14, 7, 0.6);
-  padding: 26px 36px;
-}
+  .herb-trust-strip {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(5, 14, 7, 0.6);
+    padding: 26px 36px;
+  }
 
-.herb-trust-grid {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 18px;
-}
+  .herb-trust-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
 
-.herb-trust-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--herb-text-soft);
-}
+  .herb-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--herb-text-soft);
+  }
 
 /* ==========================================================================
    8.5 BARRA CENTRALIZADA DE SUSCRIPCIÓN / RED COMUNITARIA (CÁPSULA CRISTAL)
@@ -2460,566 +2720,566 @@ a {
   text-align: center;
 }
 
-.herb-trust-item span.t-ico {
-  font-size: 1.35rem;
-}
-
-.herb-footer {
-  background: linear-gradient(180deg, #050d07 0%, #030804 100%);
-  border-top: 1.5px solid rgba(200, 233, 84, 0.22);
-  padding: 56px 36px 28px 36px;
-}
-
-.herb-footer-grid {
-  max-width: 1280px;
-  margin: 0 auto 32px auto;
-  display: grid;
-  grid-template-columns: 1.35fr 0.9fr 1.25fr 1fr;
-  gap: 32px;
-}
-
-.herb-footer-col h5 {
-  font-size: 0.86rem;
-  font-weight: 800;
-  color: var(--herb-lime);
-  margin-bottom: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.9px;
-}
-
-.herb-footer-col ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  font-size: 0.86rem;
-  color: var(--herb-text-soft);
-}
-
-.footer-nav-link {
-  background: none;
-  color: var(--herb-text-soft);
-  font-size: 0.86rem;
-  font-weight: 600;
-  text-align: left;
-  padding: 2px 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.footer-nav-link:hover {
-  color: var(--herb-lime-bright);
-  transform: translateX(4px);
-}
-
-/* Indicador Visual Destacado de Estado Offline */
-.footer-offline-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  margin-top: 16px;
-  padding: 11px 16px;
-  border-radius: 14px;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1.5px solid #34d399;
-  color: #ecfdf5;
-  font-size: 0.84rem;
-  font-weight: 800;
-  line-height: 1.3;
-  box-shadow: 0 0 22px rgba(52, 211, 153, 0.2);
-}
-
-.footer-offline-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.85), 0 0 12px #4ade80;
-  flex-shrink: 0;
-  animation: footerOfflinePulse 1.6s infinite ease-in-out;
-}
-
-@keyframes footerOfflinePulse {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.85), 0 0 10px #22c55e;
-    opacity: 1;
+  .herb-trust-item span.t-ico {
+    font-size: 1.35rem;
   }
 
-  70% {
-    transform: scale(1.15);
-    box-shadow: 0 0 0 9px rgba(74, 222, 128, 0), 0 0 16px #4ade80;
-    opacity: 0.88;
+  .herb-footer {
+    background: linear-gradient(180deg, #050d07 0%, #030804 100%);
+    border-top: 1.5px solid rgba(200, 233, 84, 0.22);
+    padding: 56px 36px 28px 36px;
   }
 
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0), 0 0 10px #22c55e;
-    opacity: 1;
+  .herb-footer-grid {
+    max-width: 1280px;
+    margin: 0 auto 32px auto;
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr 1.25fr 1fr;
+    gap: 32px;
   }
-}
 
-.herb-footer-legal-box {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 14px 16px;
-  font-size: 0.82rem;
-  color: var(--herb-text-soft);
-  line-height: 1.55;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+  .herb-footer-col h5 {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--herb-lime);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+  }
 
-.herb-footer-emergency-box {
-  background: rgba(220, 38, 38, 0.16);
-  border: 1.5px solid #ef4444;
-  border-radius: 16px;
-  padding: 14px 16px;
-}
+  .herb-footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 0.86rem;
+    color: var(--herb-text-soft);
+  }
 
-.herb-emergency-num {
-  font-size: 1.5rem;
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: 0.5px;
-}
+  .footer-nav-link {
+    background: none;
+    color: var(--herb-text-soft);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-align: left;
+    padding: 2px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
 
-.herb-footer-copy {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-size: 0.8rem;
-  color: var(--herb-text-muted);
-}
+  .footer-nav-link:hover {
+    color: var(--herb-lime-bright);
+    transform: translateX(4px);
+  }
 
-/* ==========================================================================
+  /* Indicador Visual Destacado de Estado Offline */
+  .footer-offline-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 16px;
+    padding: 11px 16px;
+    border-radius: 14px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1.5px solid #34d399;
+    color: #ecfdf5;
+    font-size: 0.84rem;
+    font-weight: 800;
+    line-height: 1.3;
+    box-shadow: 0 0 22px rgba(52, 211, 153, 0.2);
+  }
+
+  .footer-offline-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.85), 0 0 12px #4ade80;
+    flex-shrink: 0;
+    animation: footerOfflinePulse 1.6s infinite ease-in-out;
+  }
+
+  @keyframes footerOfflinePulse {
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.85), 0 0 10px #22c55e;
+      opacity: 1;
+    }
+
+    70% {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 9px rgba(74, 222, 128, 0), 0 0 16px #4ade80;
+      opacity: 0.88;
+    }
+
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0), 0 0 10px #22c55e;
+      opacity: 1;
+    }
+  }
+
+  .herb-footer-legal-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.82rem;
+    color: var(--herb-text-soft);
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .herb-footer-emergency-box {
+    background: rgba(220, 38, 38, 0.16);
+    border: 1.5px solid #ef4444;
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+
+  .herb-emergency-num {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+  }
+
+  .herb-footer-copy {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--herb-text-muted);
+  }
+
+  /* ==========================================================================
    9. MODAL INTERACTIVO CON VOZ
    ========================================================================== */
-.herb-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(3, 10, 4, 0.86);
-  backdrop-filter: blur(12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
+  .herb-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(3, 10, 4, 0.86);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
 
-.herb-modal-card {
-  background: #0c1f10;
-  border: 2px solid var(--herb-lime);
-  border-radius: 26px;
-  max-width: 680px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 28px;
-  position: relative;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
-}
+  .herb-modal-card {
+    background: #0c1f10;
+    border: 2px solid var(--herb-lime);
+    border-radius: 26px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    position: relative;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+  }
 
-.btn-modal-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-weight: 800;
-}
+  .btn-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-weight: 800;
+  }
 
-.modal-header-with-img {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 10px 0 18px 0;
-}
+  .modal-header-with-img {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 10px 0 18px 0;
+  }
 
-.modal-thumb-box {
-  width: 86px;
-  height: 86px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 2px solid var(--herb-lime);
-  flex-shrink: 0;
-}
+  .modal-thumb-box {
+    width: 86px;
+    height: 86px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid var(--herb-lime);
+    flex-shrink: 0;
+  }
 
-.modal-thumb-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+  .modal-thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 
-.modal-box-positive {
-  background: rgba(22, 163, 74, 0.16);
-  border: 1.5px solid rgba(74, 222, 128, 0.4);
-  padding: 16px;
-  border-radius: 16px;
-  margin-bottom: 14px;
-}
+  .modal-box-positive {
+    background: rgba(22, 163, 74, 0.16);
+    border: 1.5px solid rgba(74, 222, 128, 0.4);
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
 
-.modal-box-negative {
-  background: rgba(220, 38, 38, 0.16);
-  border: 1.5px solid rgba(248, 113, 113, 0.45);
-  padding: 16px;
-  border-radius: 16px;
-  margin-bottom: 14px;
-}
+  .modal-box-negative {
+    background: rgba(220, 38, 38, 0.16);
+    border: 1.5px solid rgba(248, 113, 113, 0.45);
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
 
-.modal-box-alert {
-  background: rgba(245, 158, 11, 0.16);
-  border: 1.5px solid rgba(251, 191, 36, 0.5);
-  padding: 14px;
-  border-radius: 14px;
-  font-size: 0.88rem;
-  color: #fef3c7;
-}
+  .modal-box-alert {
+    background: rgba(245, 158, 11, 0.16);
+    border: 1.5px solid rgba(251, 191, 36, 0.5);
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    color: #fef3c7;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    10. MODO SOL (ALTO CONTRASTE DIURNO PARA RÍOS Y SOL INTENSO)
    Elimina fondos oscuros, blur y sombras suaves; texto negro puro #000000
    con bordes nítidos y alertas de emergencia ultra visibles.
    ========================================================================== */
-.herb-app-root.modo-sol-activo,
-body.modo-sol-activo,
-body.modo-sol-activo html {
-  background: #ffffff !important;
-  color: #000000 !important;
-}
+  .herb-app-root.modo-sol-activo,
+  body.modo-sol-activo,
+  body.modo-sol-activo html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo * {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
-}
+  .herb-app-root.modo-sol-activo * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
 
-.herb-app-root.modo-sol-activo .herb-corner-leaf {
-  display: none !important;
-}
+  .herb-app-root.modo-sol-activo .herb-corner-leaf {
+    display: none !important;
+  }
 
-.herb-app-root.modo-sol-activo .top-offline-strip {
-  background: #fef08a !important;
-  color: #000000 !important;
-  border-bottom: 2px solid #000000 !important;
-  font-weight: 800 !important;
-}
+  .herb-app-root.modo-sol-activo .top-offline-strip {
+    background: #fef08a !important;
+    color: #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+    font-weight: 800 !important;
+  }
 
-.herb-app-root.modo-sol-activo .herb-navbar {
-  background: #ffffff !important;
-  border-bottom: 3px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .herb-navbar {
+    background: #ffffff !important;
+    border-bottom: 3px solid #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .brand-herb-icon {
-  background: #dcfce7 !important;
-  border: 2px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .brand-herb-icon {
+    background: #dcfce7 !important;
+    border: 2px solid #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .brand-herb-text h1,
-.herb-app-root.modo-sol-activo .brand-herb-text small,
-.herb-app-root.modo-sol-activo .nav-herb-link {
-  color: #000000 !important;
-  font-weight: 800 !important;
-}
+  .herb-app-root.modo-sol-activo .brand-herb-text h1,
+  .herb-app-root.modo-sol-activo .brand-herb-text small,
+  .herb-app-root.modo-sol-activo .nav-herb-link {
+    color: #000000 !important;
+    font-weight: 800 !important;
+  }
 
-.herb-app-root.modo-sol-activo .nav-herb-link:hover {
-  background: #fde047 !important;
-}
+  .herb-app-root.modo-sol-activo .nav-herb-link:hover {
+    background: #fde047 !important;
+  }
 
-.herb-app-root.modo-sol-activo .btn-sun-mode {
-  background: #000000 !important;
-  color: #fde047 !important;
-  border: 2.5px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .btn-sun-mode {
+    background: #000000 !important;
+    color: #fde047 !important;
+    border: 2.5px solid #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .btn-emergency-nav,
-.herb-app-root.modo-sol-activo .btn-emergency-high-contrast {
-  background: #dc2626 !important;
-  color: #ffffff !important;
-  border: 3px solid #000000 !important;
-  font-weight: 900 !important;
-}
+  .herb-app-root.modo-sol-activo .btn-emergency-nav,
+  .herb-app-root.modo-sol-activo .btn-emergency-high-contrast {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border: 3px solid #000000 !important;
+    font-weight: 900 !important;
+  }
 
-.herb-app-root.modo-sol-activo .btn-herb-lime {
-  background: #fde047 !important;
-  color: #000000 !important;
-  border: 2.5px solid #000000 !important;
-  font-weight: 900 !important;
-}
+  .herb-app-root.modo-sol-activo .btn-herb-lime {
+    background: #fde047 !important;
+    color: #000000 !important;
+    border: 2.5px solid #000000 !important;
+    font-weight: 900 !important;
+  }
 
-.herb-app-root.modo-sol-activo .btn-herb-glass,
-.herb-app-root.modo-sol-activo .btn-herb-tab,
-.herb-app-root.modo-sol-activo .btn-community-tab,
-.herb-app-root.modo-sol-activo .btn-card-listen,
-.herb-app-root.modo-sol-activo .herb-round-nav-btn {
-  background: #ffffff !important;
-  color: #000000 !important;
-  border: 2.5px solid #000000 !important;
-  font-weight: 800 !important;
-}
+  .herb-app-root.modo-sol-activo .btn-herb-glass,
+  .herb-app-root.modo-sol-activo .btn-herb-tab,
+  .herb-app-root.modo-sol-activo .btn-community-tab,
+  .herb-app-root.modo-sol-activo .btn-card-listen,
+  .herb-app-root.modo-sol-activo .herb-round-nav-btn {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2.5px solid #000000 !important;
+    font-weight: 800 !important;
+  }
 
-.herb-app-root.modo-sol-activo .btn-herb-tab.active,
-.herb-app-root.modo-sol-activo .btn-community-tab.active {
-  background: #000000 !important;
-  color: #fde047 !important;
-}
+  .herb-app-root.modo-sol-activo .btn-herb-tab.active,
+  .herb-app-root.modo-sol-activo .btn-community-tab.active {
+    background: #000000 !important;
+    color: #fde047 !important;
+  }
 
-.herb-app-root.modo-sol-activo .herb-eyebrow,
-.herb-app-root.modo-sol-activo .bundle-sub-tag,
-.herb-app-root.modo-sol-activo .bundle-time-badge,
-.herb-app-root.modo-sol-activo .calc-input-group label,
-.herb-app-root.modo-sol-activo .form-field-group label {
-  color: #000000 !important;
-  background: #fef9c3;
-  padding: 2px 8px;
-  border-radius: 6px;
-  border: 1px solid #000000;
-  width: fit-content;
-}
+  .herb-app-root.modo-sol-activo .herb-eyebrow,
+  .herb-app-root.modo-sol-activo .bundle-sub-tag,
+  .herb-app-root.modo-sol-activo .bundle-time-badge,
+  .herb-app-root.modo-sol-activo .calc-input-group label,
+  .herb-app-root.modo-sol-activo .form-field-group label {
+    color: #000000 !important;
+    background: #fef9c3;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid #000000;
+    width: fit-content;
+  }
 
-.herb-app-root.modo-sol-activo .herb-intention-bar,
-.herb-app-root.modo-sol-activo .herb-intent-tile,
-.herb-app-root.modo-sol-activo .herb-glass-dome,
-.herb-app-root.modo-sol-activo .herb-dome-overlay,
-.herb-app-root.modo-sol-activo .herb-telemetry-card,
-.herb-app-root.modo-sol-activo .herb-pillar-item,
-.herb-app-root.modo-sol-activo .bundle-card,
-.herb-app-root.modo-sol-activo .herb-calc-panel,
-.herb-app-root.modo-sol-activo .herb-map-card,
-.herb-app-root.modo-sol-activo .herb-leaf-pod,
-.herb-app-root.modo-sol-activo .botanical-card,
-.herb-app-root.modo-sol-activo .botiquin-table-wrapper,
-.herb-app-root.modo-sol-activo .sources-bibliography-box,
-.herb-app-root.modo-sol-activo .testimonial-display-card,
-.herb-app-root.modo-sol-activo .community-form-card,
-.herb-app-root.modo-sol-activo .recipe-form-container,
-.herb-app-root.modo-sol-activo .herb-motivation-capsule,
-.herb-app-root.modo-sol-activo .motivation-form-expand,
-.herb-app-root.modo-sol-activo .recipe-botanical-card,
-.herb-app-root.modo-sol-activo .herb-trust-strip,
-.herb-app-root.modo-sol-activo .herb-footer,
-.herb-app-root.modo-sol-activo .herb-footer-legal-box,
-.herb-app-root.modo-sol-activo .herb-modal-card,
-.herb-app-root.modo-sol-activo .safety-triad-item {
-  background: #ffffff !important;
-  border: 2.5px solid #000000 !important;
-  color: #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .herb-intention-bar,
+  .herb-app-root.modo-sol-activo .herb-intent-tile,
+  .herb-app-root.modo-sol-activo .herb-glass-dome,
+  .herb-app-root.modo-sol-activo .herb-dome-overlay,
+  .herb-app-root.modo-sol-activo .herb-telemetry-card,
+  .herb-app-root.modo-sol-activo .herb-pillar-item,
+  .herb-app-root.modo-sol-activo .bundle-card,
+  .herb-app-root.modo-sol-activo .herb-calc-panel,
+  .herb-app-root.modo-sol-activo .herb-map-card,
+  .herb-app-root.modo-sol-activo .herb-leaf-pod,
+  .herb-app-root.modo-sol-activo .botanical-card,
+  .herb-app-root.modo-sol-activo .botiquin-table-wrapper,
+  .herb-app-root.modo-sol-activo .sources-bibliography-box,
+  .herb-app-root.modo-sol-activo .testimonial-display-card,
+  .herb-app-root.modo-sol-activo .community-form-card,
+  .herb-app-root.modo-sol-activo .recipe-form-container,
+  .herb-app-root.modo-sol-activo .herb-motivation-capsule,
+  .herb-app-root.modo-sol-activo .motivation-form-expand,
+  .herb-app-root.modo-sol-activo .recipe-botanical-card,
+  .herb-app-root.modo-sol-activo .herb-trust-strip,
+  .herb-app-root.modo-sol-activo .herb-footer,
+  .herb-app-root.modo-sol-activo .herb-footer-legal-box,
+  .herb-app-root.modo-sol-activo .herb-modal-card,
+  .herb-app-root.modo-sol-activo .safety-triad-item {
+    background: #ffffff !important;
+    border: 2.5px solid #000000 !important;
+    color: #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo p,
-.herb-app-root.modo-sol-activo span,
-.herb-app-root.modo-sol-activo small,
-.herb-app-root.modo-sol-activo strong,
-.herb-app-root.modo-sol-activo li,
-.herb-app-root.modo-sol-activo td,
-.herb-app-root.modo-sol-activo th,
-.herb-app-root.modo-sol-activo h4,
-.herb-app-root.modo-sol-activo h5 {
-  color: #000000 !important;
-  font-weight: 700;
-}
+  .herb-app-root.modo-sol-activo p,
+  .herb-app-root.modo-sol-activo span,
+  .herb-app-root.modo-sol-activo small,
+  .herb-app-root.modo-sol-activo strong,
+  .herb-app-root.modo-sol-activo li,
+  .herb-app-root.modo-sol-activo td,
+  .herb-app-root.modo-sol-activo th,
+  .herb-app-root.modo-sol-activo h4,
+  .herb-app-root.modo-sol-activo h5 {
+    color: #000000 !important;
+    font-weight: 700;
+  }
 
-.herb-app-root.modo-sol-activo .herb-hero-desc,
-.herb-app-root.modo-sol-activo .botanical-details-list,
-.herb-app-root.modo-sol-activo .testimonial-card-text,
-.herb-app-root.modo-sol-activo .motivation-quote-text {
-  color: #000000 !important;
-  font-weight: 700 !important;
-}
+  .herb-app-root.modo-sol-activo .herb-hero-desc,
+  .herb-app-root.modo-sol-activo .botanical-details-list,
+  .herb-app-root.modo-sol-activo .testimonial-card-text,
+  .herb-app-root.modo-sol-activo .motivation-quote-text {
+    color: #000000 !important;
+    font-weight: 700 !important;
+  }
 
-/* Mantener letras botánicas legibles y con contorno nítido en Modo Sol */
-.herb-app-root.modo-sol-activo .hero-leaf-line {
-  -webkit-text-stroke: 3.5px #000000 !important;
-  filter: none !important;
-}
+  /* Mantener letras botánicas legibles y con contorno nítido en Modo Sol */
+  .herb-app-root.modo-sol-activo .hero-leaf-line {
+    -webkit-text-stroke: 3.5px #000000 !important;
+    filter: none !important;
+  }
 
-.herb-app-root.modo-sol-activo .sub-leaf-mint,
-.herb-app-root.modo-sol-activo .sub-leaf-macaw {
-  -webkit-text-stroke: 2px #000000 !important;
-  filter: none !important;
-}
+  .herb-app-root.modo-sol-activo .sub-leaf-mint,
+  .herb-app-root.modo-sol-activo .sub-leaf-macaw {
+    -webkit-text-stroke: 2px #000000 !important;
+    filter: none !important;
+  }
 
-.herb-app-root.modo-sol-activo .hero-leaf-title-wrapper {
-  background: #f0fdf4 !important;
-  border: 2.5px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .hero-leaf-title-wrapper {
+    background: #f0fdf4 !important;
+    border: 2.5px solid #000000 !important;
+  }
 
-/* Inputs en Modo Sol */
-.herb-app-root.modo-sol-activo input,
-.herb-app-root.modo-sol-activo select,
-.herb-app-root.modo-sol-activo textarea {
-  background: #ffffff !important;
-  color: #000000 !important;
-  border: 2.5px solid #000000 !important;
-  font-weight: 700 !important;
-}
+  /* Inputs en Modo Sol */
+  .herb-app-root.modo-sol-activo input,
+  .herb-app-root.modo-sol-activo select,
+  .herb-app-root.modo-sol-activo textarea {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2.5px solid #000000 !important;
+    font-weight: 700 !important;
+  }
 
-/* Alertas Críticas & Emergencias Ultra Nítidas en Modo Sol */
-.herb-app-root.modo-sol-activo .bundle-pill-alert,
-.herb-app-root.modo-sol-activo .botanical-alert-box,
-.herb-app-root.modo-sol-activo .recipe-alert-warning,
-.herb-app-root.modo-sol-activo .modal-box-negative,
-.herb-app-root.modo-sol-activo .herb-footer-emergency-box {
-  background: #fef2f2 !important;
-  border: 3px solid #dc2626 !important;
-  color: #000000 !important;
-}
+  /* Alertas Críticas & Emergencias Ultra Nítidas en Modo Sol */
+  .herb-app-root.modo-sol-activo .bundle-pill-alert,
+  .herb-app-root.modo-sol-activo .botanical-alert-box,
+  .herb-app-root.modo-sol-activo .recipe-alert-warning,
+  .herb-app-root.modo-sol-activo .modal-box-negative,
+  .herb-app-root.modo-sol-activo .herb-footer-emergency-box {
+    background: #fef2f2 !important;
+    border: 3px solid #dc2626 !important;
+    color: #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .bundle-pill-alert {
-  background: #dc2626 !important;
-  color: #ffffff !important;
-}
+  .herb-app-root.modo-sol-activo .bundle-pill-alert {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+  }
 
-.herb-app-root.modo-sol-activo .bundle-pill-alert,
-.herb-app-root.modo-sol-activo .btn-emergency-nav span,
-.herb-app-root.modo-sol-activo .btn-emergency-high-contrast span {
-  color: #ffffff !important;
-  font-weight: 900 !important;
-}
+  .herb-app-root.modo-sol-activo .bundle-pill-alert,
+  .herb-app-root.modo-sol-activo .btn-emergency-nav span,
+  .herb-app-root.modo-sol-activo .btn-emergency-high-contrast span {
+    color: #ffffff !important;
+    font-weight: 900 !important;
+  }
 
-.herb-app-root.modo-sol-activo .safety-guidelines-box,
-.herb-app-root.modo-sol-activo .modal-box-alert,
-.herb-app-root.modo-sol-activo .calc-result-banner {
-  background: #fef9c3 !important;
-  border: 3px solid #000000 !important;
-  color: #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .safety-guidelines-box,
+  .herb-app-root.modo-sol-activo .modal-box-alert,
+  .herb-app-root.modo-sol-activo .calc-result-banner {
+    background: #fef9c3 !important;
+    border: 3px solid #000000 !important;
+    color: #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .calc-time-big,
-.herb-app-root.modo-sol-activo .herb-emergency-num {
-  color: #dc2626 !important;
-  font-weight: 900 !important;
-}
+  .herb-app-root.modo-sol-activo .calc-time-big,
+  .herb-app-root.modo-sol-activo .herb-emergency-num {
+    color: #dc2626 !important;
+    font-weight: 900 !important;
+  }
 
-.herb-app-root.modo-sol-activo .plantas-loreto-table th {
-  background: #fde047 !important;
-  border: 2px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .plantas-loreto-table th {
+    background: #fde047 !important;
+    border: 2px solid #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .plantas-loreto-table td {
-  border: 1.5px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .plantas-loreto-table td {
+    border: 1.5px solid #000000 !important;
+  }
 
-/* Mapa Fluvial en Modo Sol */
-.herb-app-root.modo-sol-activo .herb-map-svg-wrap {
-  background: #ecfdf5 !important;
-  border: 2.5px solid #000000 !important;
-}
+  /* Mapa Fluvial en Modo Sol */
+  .herb-app-root.modo-sol-activo .herb-map-svg-wrap {
+    background: #ecfdf5 !important;
+    border: 2.5px solid #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .map-land-bg {
-  fill: #f0fdf4 !important;
-}
+  .herb-app-root.modo-sol-activo .map-land-bg {
+    fill: #f0fdf4 !important;
+  }
 
-.herb-app-root.modo-sol-activo .map-jungle-patch {
-  fill: #dcfce7 !important;
-  stroke: #166534 !important;
-}
+  .herb-app-root.modo-sol-activo .map-jungle-patch {
+    fill: #dcfce7 !important;
+    stroke: #166534 !important;
+  }
 
-.herb-app-root.modo-sol-activo .map-river-base {
-  stroke: #0369a1 !important;
-}
+  .herb-app-root.modo-sol-activo .map-river-base {
+    stroke: #0369a1 !important;
+  }
 
-.herb-app-root.modo-sol-activo .map-river-active-core {
-  stroke: #ea580c !important;
-  filter: none !important;
-}
+  .herb-app-root.modo-sol-activo .map-river-active-core {
+    stroke: #ea580c !important;
+    filter: none !important;
+  }
 
-.herb-app-root.modo-sol-activo .map-river-flow-dashes {
-  stroke: #fef08a !important;
-}
+  .herb-app-root.modo-sol-activo .map-river-flow-dashes {
+    stroke: #fef08a !important;
+  }
 
-.herb-app-root.modo-sol-activo .map-town-label,
-.herb-app-root.modo-sol-activo .map-river-label {
-  fill: #000000 !important;
-  stroke: #ffffff !important;
-}
+  .herb-app-root.modo-sol-activo .map-town-label,
+  .herb-app-root.modo-sol-activo .map-river-label {
+    fill: #000000 !important;
+    stroke: #ffffff !important;
+  }
 
-.herb-app-root.modo-sol-activo .herb-map-speed-badge {
-  background: #fde047 !important;
-  color: #000000 !important;
-  border: 2px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .herb-map-speed-badge {
+    background: #fde047 !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .footer-offline-status-badge {
-  background: #dcfce7 !important;
-  color: #000000 !important;
-  border: 2.5px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .footer-offline-status-badge {
+    background: #dcfce7 !important;
+    color: #000000 !important;
+    border: 2.5px solid #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .footer-nav-link {
-  color: #000000 !important;
-  font-weight: 800 !important;
-}
+  .herb-app-root.modo-sol-activo .footer-nav-link {
+    color: #000000 !important;
+    font-weight: 800 !important;
+  }
 
-.herb-app-root.modo-sol-activo .detail-vector-icon {
-  background: #dcfce7 !important;
-  color: #000000 !important;
-  border: 1.5px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .detail-vector-icon {
+    background: #dcfce7 !important;
+    color: #000000 !important;
+    border: 1.5px solid #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .btn-card-listen.is-speaking {
-  background: #fde047 !important;
-  color: #000000 !important;
-  border: 3px solid #000000 !important;
-  box-shadow: none !important;
-}
+  .herb-app-root.modo-sol-activo .btn-card-listen.is-speaking {
+    background: #fde047 !important;
+    color: #000000 !important;
+    border: 3px solid #000000 !important;
+    box-shadow: none !important;
+  }
 
-.herb-app-root.modo-sol-activo .botanical-card.is-speaking-card,
-.herb-app-root.modo-sol-activo .recipe-botanical-card.is-speaking-card {
-  background: #fef9c3 !important;
-  border: 3.5px solid #000000 !important;
-  box-shadow: none !important;
-}
+  .herb-app-root.modo-sol-activo .botanical-card.is-speaking-card,
+  .herb-app-root.modo-sol-activo .recipe-botanical-card.is-speaking-card {
+    background: #fef9c3 !important;
+    border: 3.5px solid #000000 !important;
+    box-shadow: none !important;
+  }
 
-.herb-app-root.modo-sol-activo .botanical-card.is-speaking-card .botanical-details-list,
-.herb-app-root.modo-sol-activo .recipe-botanical-card.is-speaking-card .recipe-detail-block,
-.herb-app-root.modo-sol-activo .recipe-botanical-card.is-speaking-card .recipe-diet-box {
-  background: #ffffff !important;
-  border: 2px solid #000000 !important;
-  border-left: 5px solid #15803d !important;
-  color: #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .botanical-card.is-speaking-card .botanical-details-list,
+  .herb-app-root.modo-sol-activo .recipe-botanical-card.is-speaking-card .recipe-detail-block,
+  .herb-app-root.modo-sol-activo .recipe-botanical-card.is-speaking-card .recipe-diet-box {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+    border-left: 5px solid #15803d !important;
+    color: #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .recipe-icon-orb {
-  background: #dcfce7 !important;
-  border: 2.5px solid #000000 !important;
-  color: #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .recipe-icon-orb {
+    background: #dcfce7 !important;
+    border: 2.5px solid #000000 !important;
+    color: #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .recipe-type-pill {
-  background: #fde047 !important;
-  color: #000000 !important;
-  border: 1.5px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .recipe-type-pill {
+    background: #fde047 !important;
+    color: #000000 !important;
+    border: 1.5px solid #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .recipe-icon-option {
-  background: #ffffff !important;
-  color: #000000 !important;
-  border: 2px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .recipe-icon-option {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .recipe-icon-option svg {
-  color: #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .recipe-icon-option svg {
+    color: #000000 !important;
+  }
 
-.herb-app-root.modo-sol-activo .recipe-icon-option.active {
-  background: #fde047 !important;
-  color: #000000 !important;
-  border: 3px solid #000000 !important;
-}
+  .herb-app-root.modo-sol-activo .recipe-icon-option.active {
+    background: #fde047 !important;
+    color: #000000 !important;
+    border: 3px solid #000000 !important;
+  }
 
 .herb-app-root.modo-sol-activo .nav-icon-circle-btn {
   background: #ffffff !important;
@@ -3056,56 +3316,129 @@ body.modo-sol-activo html {
   color: #000000 !important;
 }
 
-/* ==========================================================================
-   11. RESPONSIVE DESIGN
-   ========================================================================== */
-@media (max-width: 1080px) {
-
-  .herb-hero,
-  .herb-science-showcase,
-  .herb-sourcing-grid,
-  .herb-botiquin-header,
-  .herb-testimonials-row {
-    grid-template-columns: 1fr;
-  }
-
-  .herb-intention-bar {
-    grid-template-columns: 1fr;
-  }
-
-  .bundles-3grid,
-  .botiquin-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .testimonials-cards-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .herb-trust-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .herb-footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .herb-subscribe-capsule {
-    grid-template-columns: 1fr;
-    border-radius: 28px;
-    padding: 22px 24px;
-    text-align: center;
-  }
+.herb-app-root.modo-sol-activo .table-search-box {
+  background: #ffffff !important;
+  border: 2.5px solid #000000 !important;
 }
 
-@media (max-width: 680px) {
-  .herb-navbar {
-    padding: 12px 16px;
+.herb-app-root.modo-sol-activo .table-search-box input {
+  border: none !important;
+  background: transparent !important;
+  color: #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .btn-table-filter {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .btn-table-filter.active {
+  background: #fde047 !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .parte-pill {
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+.herb-app-root.modo-sol-activo .parte-pill--hojas {
+  background: #bbf7d0 !important;
+}
+
+.herb-app-root.modo-sol-activo .parte-pill--corteza {
+  background: #fde68a !important;
+}
+
+.herb-app-root.modo-sol-activo .parte-pill--fruto {
+  background: #fed7aa !important;
+}
+
+.herb-app-root.modo-sol-activo .sabio-card {
+  background: #ffffff !important;
+  border: 2.5px solid #000000 !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+.herb-app-root.modo-sol-activo .sabio-card.is-speaking-card {
+  background: #fef9c3 !important;
+  border: 3.5px solid #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .sabio-portrait-ring {
+  background: #fde047 !important;
+  border: 2.5px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+.herb-app-root.modo-sol-activo .sabio-dialect-pill {
+  background: #fde047 !important;
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
+}
+
+.herb-app-root.modo-sol-activo .sabio-quote-dialect {
+  background: #f0fdf4 !important;
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
+  border-left: 5px solid #15803d !important;
+}
+
+  /* ==========================================================================
+   11. RESPONSIVE DESIGN
+   ========================================================================== */
+  @media (max-width: 1080px) {
+
+    .herb-hero,
+    .herb-science-showcase,
+    .herb-sourcing-grid,
+    .herb-botiquin-header,
+    .herb-testimonials-row {
+      grid-template-columns: 1fr;
+    }
+
+    .herb-intention-bar {
+      grid-template-columns: 1fr;
+    }
+
+    .bundles-3grid,
+    .botiquin-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .testimonials-cards-grid,
+    .sabios-cards-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .herb-trust-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .herb-footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .herb-subscribe-capsule {
+      grid-template-columns: 1fr;
+      border-radius: 28px;
+      padding: 22px 24px;
+      text-align: center;
+    }
   }
 
-  .nav-herb-links {
-    display: none;
-  }
+  @media (max-width: 680px) {
+    .herb-navbar {
+      padding: 12px 16px;
+    }
+
+    .nav-herb-links {
+      display: none;
+    }
 
   .herb-subscribe-section {
     padding: 0 16px;
@@ -3118,65 +3451,65 @@ body.modo-sol-activo html {
     align-items: stretch;
   }
 
-  .herb-hero,
-  .herb-intention-section,
-  .herb-science-section,
-  .herb-sourcing-section,
-  .herb-botiquin-section,
-  .herb-community-section {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
+    .herb-hero,
+    .herb-intention-section,
+    .herb-science-section,
+    .herb-sourcing-section,
+    .herb-botiquin-section,
+    .herb-community-section {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
 
-  .hero-leaf-title {
-    font-size: 1.95rem;
-  }
+    .hero-leaf-title {
+      font-size: 1.95rem;
+    }
 
-  .subtitle-botanical-lg {
-    font-size: 1.85rem;
-  }
+    .subtitle-botanical-lg {
+      font-size: 1.85rem;
+    }
 
-  .subtitle-botanical-md {
-    font-size: 1.65rem;
-  }
+    .subtitle-botanical-md {
+      font-size: 1.65rem;
+    }
 
-  .subtitle-botanical-sm {
-    font-size: 1.22rem;
-  }
+    .subtitle-botanical-sm {
+      font-size: 1.22rem;
+    }
 
-  .bundles-3grid,
-  .botiquin-cards-grid,
-  .safety-triad-grid,
-  .recipes-cards-grid,
-  .recipe-fields-grid,
-  .herb-trust-grid,
-  .herb-footer-grid {
-    grid-template-columns: 1fr;
-  }
+    .bundles-3grid,
+    .botiquin-cards-grid,
+    .safety-triad-grid,
+    .recipes-cards-grid,
+    .recipe-fields-grid,
+    .herb-trust-grid,
+    .herb-footer-grid {
+      grid-template-columns: 1fr;
+    }
 
-  .recipe-icon-selector {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+    .recipe-icon-selector {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
-  .herb-sphere-telemetry {
-    flex-direction: column;
-  }
+    .herb-sphere-telemetry {
+      flex-direction: column;
+    }
 
-  .herb-telemetry-card {
-    margin-left: 0;
-    margin-top: -28px;
-  }
+    .herb-telemetry-card {
+      margin-left: 0;
+      margin-top: -28px;
+    }
 
-  .herb-arched-photo {
-    height: 240px;
-  }
+    .herb-arched-photo {
+      height: 240px;
+    }
 
-  .herb-motivation-capsule {
-    padding: 24px 18px;
-    border-radius: 26px;
-  }
+    .herb-motivation-capsule {
+      padding: 24px 18px;
+      border-radius: 26px;
+    }
 
-  .motivation-quote-text {
-    font-size: 1.25rem;
+    .motivation-quote-text {
+      font-size: 1.25rem;
+    }
   }
-}
