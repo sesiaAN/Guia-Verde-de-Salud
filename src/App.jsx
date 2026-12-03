@@ -447,16 +447,16 @@ const CATALOGO_BOTIQUIN_20 = [
 ];
 
 const ESPECIES_LORETO_TABLA = [
-  { num: 21, nombre: 'Malva', parte: 'Hojas', uso: 'Refrescante en fiebres leves y lavados dérmicos.' },
-  { num: 22, nombre: 'Amor seco', parte: 'Hojas y partes aéreas', uso: 'Inflamaciones leves y molestias urinarias tradicionales.' },
-  { num: 23, nombre: 'Abuta', parte: 'Corteza y raíces', uso: 'Cólicos menstruales y dolores de espalda en el bosque.' },
-  { num: 24, nombre: 'Clavo huasca', parte: 'Corteza', uso: 'Macerados tradicionales vigorizantes y dolor muscular.' },
+  { num: 21, nombre: 'Malva', imagen: 'images/plantas/21_malva.jpg', parte: 'Hojas', uso: 'Refrescante en fiebres leves y lavados dérmicos.' },
+  { num: 22, nombre: 'Amor seco', imagen: 'images/plantas/22_amor_seco.jpg', parte: 'Hojas y partes aéreas', uso: 'Inflamaciones leves y molestias urinarias tradicionales.' },
+  { num: 23, nombre: 'Abuta', imagen: 'images/plantas/23_abuta.jpg', parte: 'Corteza y raíces', uso: 'Cólicos menstruales y dolores de espalda en el bosque.' },
+  { num: 24, nombre: 'Clavo huasca', imagen: 'images/plantas/24_clavo_huasca.jpg', parte: 'Corteza', uso: 'Macerados tradicionales vigorizantes y dolor muscular.' },
   { num: 25, nombre: 'Amasisa', imagen: 'images/plantas/20_amasisa.jpg', parte: 'Corteza y hojas', uso: 'Baños corporales externos y cicatrización de contusiones.' },
-  { num: 26, nombre: 'Ayahuma', parte: 'Fruto', uso: 'Emplastos tradicionales y baños contra dolores reumáticos.' },
-  { num: 27, nombre: 'Huito (Jagua)', parte: 'Fruto', uso: 'Tinte protector contra zancudos y cuidado dérmico y capilar.' },
-  { num: 28, nombre: 'Azúcar huayo', parte: 'Corteza', uso: 'Afecciones bronquiales y debilidad física general.' },
-  { num: 29, nombre: 'Achira', parte: 'Rizoma', uso: 'Emplastos emolientes en quemaduras superficiales y llagas.' },
-  { num: 30, nombre: 'Algodón', parte: 'Hojas y semillas', uso: 'Emplastos tradicionales en picaduras y afecciones de oídos.' }
+  { num: 26, nombre: 'Ayahuma', imagen: 'images/plantas/26_ayahuma.jpg', parte: 'Fruto', uso: 'Emplastos tradicionales y baños contra dolores reumáticos.' },
+  { num: 27, nombre: 'Huito (Jagua)', imagen: 'images/plantas/27_huito.jpg', parte: 'Fruto', uso: 'Tinte protector contra zancudos y cuidado dérmico y capilar.' },
+  { num: 28, nombre: 'Azúcar huayo', imagen: 'images/plantas/28_azucar_huayo.jpg', parte: 'Corteza', uso: 'Afecciones bronquiales y debilidad física general.' },
+  { num: 29, nombre: 'Achira', imagen: 'images/plantas/29_achira.jpg', parte: 'Rizoma', uso: 'Emplastos emolientes en quemaduras superficiales y llagas.' },
+  { num: 30, nombre: 'Algodón', imagen: 'images/plantas/30_algodon.jpg', parte: 'Hojas y semillas', uso: 'Emplastos tradicionales en picaduras y afecciones de oídos.' }
 ];
 
 const FUENTES_BIBLIOGRAFICAS = [
