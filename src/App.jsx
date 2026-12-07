@@ -1499,9 +1499,9 @@ export default function App() {
     <div
       className={`herb-app-root ${modoSol ? 'modo-sol-activo' : ''}`}
       style={{
-        '--leaf-title-tex': "url('images/textura-titulo-hoja.jpg')",
-        '--leaf-sub-tex': "url('images/textura-subtitulos-hojas.jpg')",
-        '--leaf-macaw-tex': "url('images/textura-subtitulo-guacamayo.jpg')"
+        '--leaf-title-tex': "url('/images/textura-titulo-hoja.jpg')",
+        '--leaf-sub-tex': "url('/images/textura-subtitulos-hojas.jpg')",
+        '--leaf-macaw-tex': "url('/images/textura-subtitulo-guacamayo.jpg')"
       }}
     >
       {/* Hojas ambientales en las esquinas (Modelo Herboria) */}
