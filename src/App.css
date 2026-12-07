@@ -3131,9 +3131,15 @@ a {
     background: #fde047 !important;
   }
 
+  .herb-app-root.modo-sol-activo .btn-sun-mode,
+  .herb-app-root.modo-sol-activo .btn-sun-mode span {
+    background: #fef08a !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+    font-weight: 900 !important;
+  }
+
   .herb-app-root.modo-sol-activo .btn-sun-mode {
-    background: #000000 !important;
-    color: #fde047 !important;
     border: 2.5px solid #000000 !important;
   }
 
@@ -3145,11 +3151,15 @@ a {
     font-weight: 900 !important;
   }
 
-  .herb-app-root.modo-sol-activo .btn-herb-lime {
+  .herb-app-root.modo-sol-activo .btn-herb-lime,
+  .herb-app-root.modo-sol-activo .btn-herb-lime span {
     background: #fde047 !important;
     color: #000000 !important;
-    border: 2.5px solid #000000 !important;
     font-weight: 900 !important;
+  }
+
+  .herb-app-root.modo-sol-activo .btn-herb-lime {
+    border: 2.5px solid #000000 !important;
   }
 
   .herb-app-root.modo-sol-activo .btn-herb-glass,
@@ -3164,9 +3174,12 @@ a {
   }
 
   .herb-app-root.modo-sol-activo .btn-herb-tab.active,
-  .herb-app-root.modo-sol-activo .btn-community-tab.active {
+  .herb-app-root.modo-sol-activo .btn-community-tab.active,
+  .herb-app-root.modo-sol-activo .btn-herb-tab.active span,
+  .herb-app-root.modo-sol-activo .btn-community-tab.active span {
     background: #000000 !important;
     color: #fde047 !important;
+    font-weight: 900 !important;
   }
 
   .herb-app-root.modo-sol-activo .herb-eyebrow,
@@ -3232,16 +3245,61 @@ a {
     font-weight: 700 !important;
   }
 
-  /* Mantener letras botánicas legibles y con contorno nítido en Modo Sol */
+  /* Mantener título y subtítulos totalmente nítidos y sin contornos gruesos en Modo Sol */
   .herb-app-root.modo-sol-activo .hero-leaf-line {
-    -webkit-text-stroke: 3.5px #000000 !important;
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: #000000 !important;
+    color: #000000 !important;
+    -webkit-text-stroke: 0 !important;
     filter: none !important;
+    font-weight: 900 !important;
   }
 
   .herb-app-root.modo-sol-activo .eco-sub-text {
-    background-image: linear-gradient(180deg, #4ade80 0%, #22c55e 45%, #15803d 100%) !important;
-    -webkit-text-stroke: 2.2px #000000 !important;
-    filter: drop-shadow(1px 1.5px 0 #000000) !important;
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: #000000 !important;
+    color: #000000 !important;
+    -webkit-text-stroke: 0 !important;
+    filter: none !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.2px !important;
+  }
+
+  .herb-app-root.modo-sol-activo .card-cat-badge,
+  .herb-app-root.modo-sol-activo .herb-mini-pill,
+  .herb-app-root.modo-sol-activo .motivation-pill-tag {
+    background: #fef9c3 !important;
+    color: #000000 !important;
+    border: 1.5px solid #000000 !important;
+  }
+
+  .herb-app-root.modo-sol-activo .herb-dome-badge {
+    background: #fde047 !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+  }
+
+  .herb-app-root.modo-sol-activo .telemetry-pct,
+  .herb-app-root.modo-sol-activo .motivation-author-tag,
+  .herb-app-root.modo-sol-activo .herb-footer-copy div,
+  .herb-app-root.modo-sol-activo .herb-scroll-cue {
+    color: #000000 !important;
+    font-weight: 800 !important;
+  }
+
+  .herb-app-root.modo-sol-activo .herb-scroll-mouse {
+    border-color: #000000 !important;
+  }
+
+  .herb-app-root.modo-sol-activo .herb-scroll-mouse::after {
+    background: #000000 !important;
   }
 
   .herb-app-root.modo-sol-activo .recipe-photo-banner,
