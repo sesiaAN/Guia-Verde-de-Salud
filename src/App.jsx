@@ -1177,6 +1177,7 @@ function SapitoCursorTrail() {
 export default function App() {
   const [activeModalItem, setActiveModalItem] = useState(null);
   const [speakingTargetId, setSpeakingTargetId] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const speechTimerRef = useRef(null);
   const isSpeaking = speakingTargetId !== null;
 
@@ -1489,6 +1490,7 @@ export default function App() {
   }, []);
 
   const scrollToId = (id) => {
+    setMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
@@ -1569,7 +1571,7 @@ export default function App() {
             aria-pressed={modoSol}
           >
             <span>{modoSol ? '🌙' : '☀️'}</span>
-            <span>{modoSol ? 'Modo Selva' : 'Modo Sol'}</span>
+            <span className="sun-mode-text">{modoSol ? 'Modo Selva' : 'Modo Sol'}</span>
           </button>
 
           <button
@@ -1579,8 +1581,51 @@ export default function App() {
             <span>🚨</span>
             <span>SAMU 106</span>
           </button>
+
+          <button
+            type="button"
+            className="btn-mobile-menu"
+            onClick={() => setMobileMenuOpen(prev => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+          >
+            {mobileMenuOpen ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            )}
+          </button>
         </div>
       </nav>
+
+      {/* Menú Desplegable Móvil (solo visible en pantallas pequeñas/tablets) */}
+      <div className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`} role="navigation" aria-label="Menú móvil">
+        <button type="button" className="mobile-nav-link-btn" onClick={() => scrollToId('hero-section')}>
+          <span>🏠 Inicio</span><span>›</span>
+        </button>
+        <button type="button" className="mobile-nav-link-btn" onClick={() => scrollToId('collection-section')}>
+          <span>⚡ Guías Rápidas por Síntoma</span><span>›</span>
+        </button>
+        <button type="button" className="mobile-nav-link-btn" onClick={() => scrollToId('bundles-section')}>
+          <span>🚑 Primeros Auxilios Inmediatos</span><span>›</span>
+        </button>
+        <button type="button" className="mobile-nav-link-btn" onClick={() => scrollToId('calc-section')}>
+          <span>🚤 Rutas Fluviales y Mapa</span><span>›</span>
+        </button>
+        <button type="button" className="mobile-nav-link-btn" onClick={() => scrollToId('botiquin-section')}>
+          <span>🌿 Botiquín Natural (20 Plantas)</span><span>›</span>
+        </button>
+        <button type="button" className="mobile-nav-link-btn" onClick={() => scrollToId('comunidad-section')}>
+          <span>💬 Comunidad, Sabios y Recetario</span><span>›</span>
+        </button>
+        <button type="button" className="mobile-nav-link-btn" onClick={() => { setMobileMenuOpen(false); irABusqueda(); }}>
+          <span>🔍 Buscar Planta o Síntoma</span><span>›</span>
+        </button>
+      </div>
 
       {/* 3. HERO SECTION (MODELO HERBORIA DOME GLASS) */}
       <header id="hero-section" className="herb-hero">
